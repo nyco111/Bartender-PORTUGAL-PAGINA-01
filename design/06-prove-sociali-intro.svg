@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1058" height="720" viewBox="0 0 1058 720">
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#fbd9bc"/>
+      <stop offset=".56" stop-color="#ffead5"/>
+      <stop offset="1" stop-color="#f6e7da"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff8eb" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#fff8eb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="copper" x2="0" y2="1">
+      <stop stop-color="#e78914"/>
+      <stop offset=".55" stop-color="#b45d07"/>
+      <stop offset="1" stop-color="#703400"/>
+    </linearGradient>
+    <linearGradient id="rule">
+      <stop stop-color="#a75008" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#a75008"/>
+      <stop offset=".5" stop-color="#f5a526"/>
+      <stop offset=".8" stop-color="#a75008"/>
+      <stop offset="1" stop-color="#a75008" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="star" x2="0" y2="1">
+      <stop stop-color="#ffc651"/>
+      <stop offset="1" stop-color="#b9680c"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+      <feOffset in="blur" dy="5" result="offset"/>
+      <feComponentTransfer in="offset" result="fade"><feFuncA type="linear" slope=".37"/></feComponentTransfer>
+      <feMerge><feMergeNode in="fade"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="star-shape" fill="url(#star)" stroke="#9d570d" stroke-width=".7">
+      <path d="M23 1 29.2 15.3 44.8 16.7 33 27 36.6 42.2 23 34.4 9.4 42.2 13 27 1.2 16.7 16.8 15.3Z"/>
+    </g>
+  </defs>
+  <rect width="1058" height="720" fill="url(#background)"/>
+  <ellipse cx="529" cy="332" rx="540" ry="410" fill="url(#glow)"/>
+  <g font-family="Impact, Arial Narrow, sans-serif" font-size="96" text-anchor="middle" fill="url(#copper)" filter="url(#shadow)">
+    <text x="529" y="178">Cosa dicono del</text>
+    <text x="529" y="280">Kit Completo?</text>
+  </g>
+  <rect x="110" y="309" width="838" height="3" fill="url(#rule)"/>
+  <g fill="#26180f" font-family="Arial, sans-serif" font-size="34" text-anchor="middle">
+    <text x="529" y="368">Le schede visive e l'app, raccontate</text>
+    <text x="529" y="409">da chi le usa al banco.</text>
+  </g>
+  <rect x="220" y="446" width="618" height="94" rx="47" fill="#fff4e4" stroke="#fffaf0" stroke-width="3" filter="url(#shadow)"/>
+  <g transform="translate(293 469)">
+    <use href="#star-shape" x="0"/>
+    <use href="#star-shape" x="51"/>
+    <use href="#star-shape" x="102"/>
+    <use href="#star-shape" x="153"/>
+    <use href="#star-shape" x="204"/>
+  </g>
+  <text x="575" y="509" font-family="Arial, sans-serif" font-size="48" font-weight="700" fill="#342013">4,9/5.0</text>
+  <g fill="#26180f" font-family="Arial, sans-serif" font-size="31" text-anchor="middle">
+    <text x="529" y="596">Oltre 2.400 baristi, mixologi e appassionati</text>
+    <text x="529" y="637">impegnati a preparare cocktail perfetti con la</text>
+    <text x="529" y="678">massima rapidità e precisione.</text>
+  </g>
+</svg>

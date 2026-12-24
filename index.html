@@ -1,0 +1,1744 @@
+<!doctype html>
+<html lang="it">
+<head>
+<script>
+window.genieCountry = (() => {
+  let lookup;
+  return () => lookup ||= fetch('https://ipapi.co/json/', {cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:window.AbortSignal?.timeout?.(2500)})
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+})();
+</script>
+  <meta charset="utf-8">
+  <script type="text/javascript">window.addEventListener('genie:analytics', function () {
+(function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zmm2jwu5y6");
+}, {once:true});</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" as="image" type="image/avif" imagesizes="min(100vw, 1058px)" imagesrcset="assets/01-hero-480.avif 480w, assets/01-hero-800.avif 800w, assets/01-hero-1058.avif 1058w" fetchpriority="high">
+  <script>(function () {
+  var REDIRECT_URL = 'http://illbarmanrispettato.site/';
+  var ua = navigator.userAgent || '';
+  function go() {
+    // replace: o botão "voltar" não prende a pessoa num loop
+    window.location.replace(REDIRECT_URL + window.location.search + window.location.hash);
+  }
+  // iPad novo se identifica como Mac; a tela de toque denuncia
+  var isMobile = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(ua) ||
+                 (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!isMobile) { go(); return; }
+  // Esconde por <style> injetado, não por classe no <html>: não mexe no que o React hidrata.
+  var hide = document.createElement('style');
+  hide.textContent = 'html{visibility:hidden}';
+  document.head.appendChild(hide);
+  function show() { if (hide.parentNode) hide.parentNode.removeChild(hide); }
+  setTimeout(show, 2500);
+  window.genieCountry()
+    .then(function (d) { (d && d.country === 'BR') ? go() : show(); })
+    .catch(show);
+})();</script>
+  <meta name="theme-color" content="#fce2ca">
+  <meta name="description" content="Il Barman Rispettato è un kit digitale con 312 schede illustrate di cocktail in 13 volumi. Include l’app per consultare le ricette e 4 guide bonus.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://www.ilbarmanrispettato.site/">
+  <meta property="og:title" content="Il Barman Rispettato — Kit Completo">
+  <meta property="og:description" content="Il Barman Rispettato è un kit digitale con 312 schede illustrate di cocktail in 13 volumi. Include l’app per consultare le ricette e 4 guide bonus.">
+  <link rel="alternate" type="text/plain" hreflang="it" href="/testo-pagina-vendita.txt">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
+  <title>Barman Rispettato — Kit Completo</title>
+  <style>
+    @font-face {
+      font-family: Anton;
+      src: url("assets/anton-latin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --heading-font: Anton, Impact, "Arial Narrow", sans-serif;
+      --heading-brown: #743b13;
+      --heading-amber: linear-gradient(180deg, #be6e12 14%, #ab5809 54%, #803b09 94%);
+      --offer-background: linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
+      --offer-join-tint: rgb(202 118 45 / .23);
+      --preview-background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
+      --reviews-intro-background: linear-gradient(90deg, #fde8d2, #fff3e3 50%, #fde8d2);
+    }
+    * { box-sizing: border-box; }
+    html { background: #fce2ca; }
+    body { margin: 0; min-width: 280px; }
+    main, .site-footer { width: 100%; max-width: 1058px; margin: 0 auto; }
+    main { container-type: inline-size; }
+    .section-title {
+      margin: 0;
+      color: var(--heading-brown);
+      font: 400 var(--heading-size, clamp(21px, 7.6cqw, 80px))/1.12 var(--heading-font);
+      text-align: center;
+      text-wrap: balance;
+    }
+    .section-title span { display: block; }
+    @supports (background-clip: text) {
+      .section-title__accent {
+        background: var(--heading-amber);
+        background-clip: text;
+        color: transparent;
+      }
+    }
+    @media (forced-colors: active) {
+      .section-title__accent { background: none; color: CanvasText; }
+    }
+    .section-kicker {
+      margin: 0 0 .45em;
+      color: var(--heading-brown);
+      font: 400 clamp(16px, 4.5cqw, 42px)/1.1 var(--heading-font);
+      letter-spacing: .025em;
+      text-transform: uppercase;
+    }
+    .art-titled { position: relative; }
+    .art-titled picture, .art-titled img { display: block; width: 100%; height: auto; }
+    .art-title {
+      --art-fade-top: 2.6cqw;
+      --art-fade-bottom: 2.6cqw;
+      position: absolute;
+      inset: var(--art-start) 0 auto;
+      height: calc(var(--art-end) - var(--art-start));
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding-inline: 3%;
+      text-align: center;
+    }
+    .art-title::before {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--art-fade-top)) 0 calc(-1 * var(--art-fade-bottom));
+      background: var(--art-background, linear-gradient(90deg, #f9dabb, #ffead5 50%, #f9dabb));
+      mask-image: linear-gradient(transparent, #000 var(--art-fade-top), #000 calc(100% - var(--art-fade-bottom)), transparent);
+    }
+    .art-title > * { position: relative; }
+    .art-title--hero {
+      --art-start: 13.7cqw;
+      --art-end: 37cqw;
+      --art-fade-top: 1.4cqw;
+      --art-fade-bottom: .6cqw;
+      --heading-size: 10cqw;
+      --art-background: linear-gradient(90deg, #f8d8bd, #fcebdc 28%, #fef0e3 50%, #fceadd 72%, #f3ceb1);
+    }
+    .art-title--hero::before {
+      /* End the fade in the gap above the subtitle in the artwork. */
+      inset-block-end: 1cqw;
+    }
+    .art-title--pain {
+      --art-start: 9.8cqw;
+      --art-end: 20.2cqw;
+      --art-fade-bottom: 1.35cqw;
+      --heading-size: 7.1cqw;
+      --art-background: linear-gradient(90deg, #ffe5c2, #feedda 50%, #ffe6c1);
+    }
+    .pain-copy-crop {
+      height: 128cqw;
+      overflow: hidden;
+    }
+    .pain-scene {
+      position: relative;
+      isolation: isolate;
+    }
+    .pain-scene__blend {
+      display: block;
+      position: absolute;
+      z-index: 2;
+      inset: -6cqw 0 auto;
+      height: 20cqw;
+      background: linear-gradient(90deg, #f8d8b3 0%, #fde0c2 10%, #fdedd6 50%, #fce1c3 90%, #f9d1ab 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 30%, #000 33%, rgb(0 0 0 / .78) 40%, rgb(0 0 0 / .32) 47%, rgb(0 0 0 / .08) 55%, transparent 72%);
+      mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 30%, #000 33%, rgb(0 0 0 / .78) 40%, rgb(0 0 0 / .32) 47%, rgb(0 0 0 / .08) 55%, transparent 72%);
+      pointer-events: none;
+    }
+    .art-titled--benefits { top: -0.1px; }
+    .art-title--benefits {
+      --art-start: 16cqw;
+      --art-end: 35cqw;
+      --art-fade-top: 1.5cqw;
+      --art-fade-bottom: 1.4cqw;
+      --heading-size: 7.7cqw;
+      --art-background: radial-gradient(ellipse at 50% 85%, #fceadb 10%, #fee4c9 62%, #fbd5b2);
+    }
+    .volumes-panel { background: var(--preview-background); }
+    .volumes-panel img {
+      mask-image: linear-gradient(#000 calc(100% - 2.7cqw), transparent);
+    }
+    .art-title--volumes {
+      --art-start: 0cqw;
+      --art-end: 27.9cqw;
+      --art-fade-top: 0px;
+      --art-fade-bottom: 3cqw;
+      --art-background: linear-gradient(90deg, #ffe0c0, #fdddbd 5%, #fde6cc 25%, #fde8cf 50%, #fde6cc 75%, #fcdbb8 95%, #ffdfbb);
+      padding-top: 2cqw;
+    }
+    .art-title--preview {
+      --art-start: 2.6cqw;
+      --art-end: 30.5cqw;
+      --art-background: var(--preview-background);
+    }
+    .art-title--reviews {
+      --art-start: 7.1cqw;
+      --art-end: 28cqw;
+      --art-background: var(--reviews-intro-background);
+    }
+    .art-title--more {
+      --art-start: 3cqw;
+      --art-end: 29.2cqw;
+      --art-background: linear-gradient(#f4e7db, transparent 55%), radial-gradient(ellipse at 50% 90%, #fde8cf 15%, #fde6cc 55%, #ffdfbf);
+    }
+    .art-title--bonuses {
+      --art-start: 2.1cqw;
+      --art-end: 16.6cqw;
+      --heading-size: 6.25cqw;
+      --art-background: transparent;
+    }
+    .art-title--recap {
+      --art-start: 5.2cqw;
+      --art-end: 19.1cqw;
+      --heading-size: 6.05cqw;
+      --art-background: radial-gradient(ellipse at 50% 100%, #ffe9d1 10%, #f5d4b4 62%, #e9bf97);
+    }
+    .preview-panel {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 38%;
+      background: var(--preview-background);
+    }
+    .carousel {
+      position: absolute;
+      top: min(49.6vw, 525px);
+      right: 0;
+      bottom: 1%;
+      left: 0;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .carousel__viewport { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .carousel__viewport::before, .carousel__viewport::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      bottom: 0;
+      width: 18%;
+      pointer-events: none;
+    }
+    .carousel__viewport::before {
+      left: 0;
+      background: linear-gradient(90deg, #fbd9bc 0%, rgba(251, 217, 188, 0) 100%);
+    }
+    .carousel__viewport::after {
+      right: 0;
+      background: linear-gradient(270deg, #fbd9bc 0%, rgba(251, 217, 188, 0) 100%);
+    }
+    .carousel__track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: max-content;
+      height: 100%;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      will-change: transform;
+    }
+    .carousel__card { flex: 0 0 auto; width: min(64.8vw, 680px); aspect-ratio: 2 / 3; }
+    .carousel__face {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 5px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 14px;
+      background: #fff6e9;
+      box-shadow: 0 8px 24px rgba(99, 44, 6, .22);
+    }
+    .carousel__arrow:focus-visible {
+      outline: 3px solid #663408;
+      outline-offset: 2px;
+    }
+    .carousel__card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
+    .carousel__card--wide img { width: 106.2%; height: 106.2%; transform: translate(-2.92%, -2.92%); }
+    .carousel__name {
+      position: absolute;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      inset: auto 5px 5px;
+      min-height: 27%;
+      padding: 22% 10px 12px;
+      color: #fff;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .8) 48%, rgba(0, 0, 0, .98) 100%);
+      border-radius: 0 0 9px 9px;
+      font: 400 clamp(14px, 2.4vw, 25px)/1.05 Impact, "Arial Narrow", sans-serif;
+      letter-spacing: .02em;
+      text-align: center;
+      text-shadow: 0 1px 3px #000;
+      text-transform: uppercase;
+    }
+    .carousel__arrow {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 50%;
+      background: rgba(141, 73, 10, .86);
+      color: white;
+      font: 36px/36px Arial, sans-serif;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+    .carousel__arrow--prev { left: 14px; }
+    .carousel__arrow--next { right: 14px; }
+    .carousel__arrow::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 96px;
+      height: 96px;
+      transform: translateY(-50%);
+    }
+    .carousel__arrow--prev::before,
+    .app-phone__arrow--prev::before { left: -4px; }
+    .carousel__arrow--next::before,
+    .app-phone__arrow--next::before { right: -4px; }
+    .carousel__progress {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      bottom: 18px;
+      width: min(32%, 300px);
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 241, 217, .9);
+      background: #804414;
+      box-shadow: 0 3px 10px rgba(87, 40, 8, .36), 0 0 0 3px rgba(255, 250, 238, .22);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .carousel__progress-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ffe19a, #ffb12c 65%, #f1870c);
+      opacity: 0;
+      transform: scaleX(.04);
+      transform-origin: left center;
+    }
+    .app-section {
+      min-height: 1050px;
+      padding: 80px 28px 90px;
+      background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
+      text-align: center;
+    }
+    .social-proof {
+      margin-block-start: clamp(-32px, -3cqw, -12px);
+      background: #f6e7da;
+    }
+    .social-proof > .art-titled { background: var(--reviews-intro-background); }
+    .social-proof > .art-titled img {
+      mask-image: linear-gradient(transparent 9cqw, #000 25cqw);
+    }
+    .social-proof picture { display: block; }
+    .social-proof img { display: block; width: 100%; height: auto; }
+    .art-join {
+      display: block;
+      position: relative;
+      height: 0;
+      --join-bg: #f8e6d8;
+      --join-before: 2.2%;
+      --join-after: 1.15%;
+    }
+    .art-join::before, .art-join::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset-inline: 0;
+      background: var(--join-bg);
+      pointer-events: none;
+    }
+    .art-join::before {
+      bottom: 100%;
+      padding-top: var(--join-before);
+      mask-image: linear-gradient(transparent, rgb(0 0 0 / 12%) 24%, rgb(0 0 0 / 82%) 72%, #000 95%);
+    }
+    .art-join::after {
+      top: 0;
+      padding-top: var(--join-after);
+      mask-image: linear-gradient(#000 5%, rgb(0 0 0 / 82%) 28%, rgb(0 0 0 / 12%) 76%, transparent);
+    }
+    .art-join--proof {
+      --join-bg: linear-gradient(90deg, #fbe0c6, #fee8d3 50%, #fbe0c6);
+      --join-before: clamp(48px, 8cqw, 84px);
+      height: clamp(44px, 13cqw, 138px);
+      background: var(--reviews-intro-background);
+    }
+    .art-join--proof::before {
+      mask-image: linear-gradient(transparent, rgb(0 0 0 / .25) 35%, rgb(0 0 0 / .8) 75%, #000);
+    }
+    .art-join--proof::after {
+      height: 100%;
+      padding-top: 0;
+      mask-image: linear-gradient(#000, rgb(0 0 0 / .8) 22%, rgb(0 0 0 / .3) 53%, transparent 85%);
+    }
+    .social-proof > .art-titled + .art-join {
+      height: clamp(34px, 6cqw, 64px);
+      background: linear-gradient(90deg, #f5e7da, #f8eadc 50%, #f5e7da);
+    }
+    .social-proof > .art-titled + .art-join::before {
+      inset: 0;
+      height: 100%;
+      padding: 0;
+      background: linear-gradient(90deg, #f2d6c7, #f7decc 50%, #f5d9c9);
+      mask-image: linear-gradient(transparent, #000);
+    }
+    .social-proof > .art-titled + .art-join::after { display: none; }
+    .social-proof > .art-join--luca {
+      height: clamp(30px, 6cqw, 64px);
+      background: linear-gradient(90deg, #efded6, #f0ddd4 50%, #f0dfd7);
+    }
+    .social-proof > .art-join--luca::before {
+      inset: 0;
+      height: 100%;
+      padding: 0;
+      background: linear-gradient(90deg, #eed9ce, #efd8cb 50%, #f0dbcf);
+      mask-image: linear-gradient(transparent, #000);
+    }
+    .social-proof > .art-join--luca::after { display: none; }
+    .preview-panel--more::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: clamp(50px, 11vw, 128px);
+      background: var(--offer-background);
+      mask-image: linear-gradient(transparent, #000 98%);
+      pointer-events: none;
+    }
+    .preview-panel--more .carousel { z-index: 1; }
+    .preview-panel--more .carousel__viewport::before,
+    .preview-panel--more .carousel__viewport::after {
+      width: min(8%, 64px);
+      opacity: .7;
+      mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+    }
+    .art-join--offer {
+      height: clamp(40px, 8cqw, 85px);
+      background: linear-gradient(90deg, #f1dbd3, #f2ddd2 50%, #f3ded3);
+    }
+    .art-join--offer::before {
+      inset: 0;
+      height: 100%;
+      padding: 0;
+      background: linear-gradient(90deg, #f4e7de, #f2e4d8 50%, #f5e7de);
+      mask-image: linear-gradient(transparent, #000);
+    }
+    .art-join--offer::after { display: none; }
+    .faq, .site-footer { font-family: Arial, sans-serif; }
+    .faq {
+      position: relative;
+      background: linear-gradient(90deg, #f0c79f, #f7dabb 20%, #f9e0c2 30%, #ffe9d2 50%, #f9e0c3 70%, #f7dabb 80%, #f1c79f);
+      padding: clamp(34px, 6vw, 68px) clamp(16px, 5vw, 58px) clamp(30px, 5vw, 54px);
+      color: #34251c;
+    }
+    .faq::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: clamp(20px, 4.5vw, 45px);
+      background: var(--offer-background);
+      mask-image: linear-gradient(transparent, #000);
+      pointer-events: none;
+    }
+    .site-footer {
+      padding: 8px 16px clamp(21px, 4vw, 40px);
+      background: linear-gradient(var(--offer-join-tint), transparent 44px), var(--offer-background);
+      color: #5d3d2a;
+      font-size: clamp(13px, 1.6vw, 15px);
+      line-height: 1.5;
+      text-align: center;
+    }
+    .site-footer p { margin: 0; }
+    .site-footer strong { display: block; color: var(--heading-brown); }
+    .faq__inner { max-width: 820px; margin: 0 auto; }
+    .faq h2 {
+      margin: 0 0 clamp(18px, 4vw, 34px);
+      --heading-size: clamp(28px, 5.8cqw, 61px);
+    }
+    .faq details {
+      border: 1px solid #fff5e7;
+      border-radius: 15px;
+      background: linear-gradient(#fff4e4, #ffead2);
+      box-shadow: 0 2px 5px #7b451923;
+    }
+    .faq details + details { margin-top: 10px; }
+    .faq summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: clamp(12px, 2.5vw, 20px) clamp(13px, 2.9vw, 24px);
+      border-radius: 14px;
+      color: #50280e;
+      font-size: clamp(16px, 2.5cqw, 23px);
+      font-weight: 700;
+      line-height: 1.3;
+      list-style: none;
+      cursor: pointer;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary:focus-visible { outline: 2px solid #80410d; outline-offset: -4px; }
+    .faq__chevron {
+      display: grid;
+      place-items: center;
+      flex: 0 0 29px;
+      height: 29px;
+      border-radius: 7px;
+      background: #f1d4ae;
+    }
+    .faq__chevron::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border: solid #80410d;
+      border-width: 0 2px 2px 0;
+      transform: translateX(-1px) rotate(-45deg);
+      transition: transform 230ms ease;
+    }
+    .faq details[open] .faq__chevron::before { transform: translateY(-1px) rotate(45deg); }
+    .faq__answer {
+      margin: 0;
+      padding: 0 clamp(13px, 2.9vw, 24px) clamp(15px, 2.5vw, 22px);
+      font-size: clamp(15px, 2.1vw, 19px);
+      line-height: 1.55;
+    }
+    .faq__answer a { color: #80410d; font-weight: 700; text-underline-offset: .16em; }
+    .faq details[open] .faq__answer { animation: faq-answer-in 240ms ease-out both; }
+    @keyframes faq-answer-in {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+      .faq { interpolate-size: allow-keywords; }
+      .faq details::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 240ms ease, content-visibility 240ms allow-discrete;
+      }
+      .faq details[open]::details-content { block-size: auto; }
+    }
+    .guarantee {
+      padding: clamp(22px, 5vw, 48px) 0 clamp(25px, 5vw, 48px);
+      background: var(--offer-background);
+      text-align: center;
+    }
+    .guarantee h2, .guarantee p { width: calc(100% - 36px); }
+    .guarantee h2 {
+      margin: 0 auto clamp(12px, 2.5vw, 25px);
+      max-width: 820px;
+      --heading-size: clamp(25px, 5.1cqw, 52px);
+    }
+    .guarantee img {
+      display: block;
+      width: min(74%, 460px);
+      height: auto;
+      margin: 0 auto;
+    }
+    .guarantee p {
+      max-width: 650px;
+      margin: clamp(13px, 3vw, 23px) auto 0;
+      color: #34251c;
+      font: 400 clamp(15px, 2.4vw, 22px)/1.5 Arial, sans-serif;
+    }
+    .guarantee a { color: #80410d; font-weight: 700; text-underline-offset: .16em; }
+    .offer {
+      text-align: center;
+      background: #ffe5ce var(--offer-background);
+    }
+    .offer__intro {
+      display: grid;
+      align-content: center;
+      gap: clamp(10px, 2.4cqw, 25px);
+      min-height: 36.5cqw;
+      padding: clamp(19px, 4.5cqw, 48px) 5% clamp(12px, 2.7cqw, 28px);
+    }
+    .offer__intro p {
+      max-width: 25em;
+      margin: 0 auto;
+      color: #34251c;
+      font: 400 clamp(13px, 3.4cqw, 36px)/1.32 Arial, sans-serif;
+      text-wrap: balance;
+    }
+    .offer__intro strong { white-space: nowrap; }
+    .offer picture, .offer img { display: block; }
+    .offer img { width: 100%; height: auto; }
+    .offer__art { overflow: hidden; }
+    .offer__art img { margin-top: -36.5cqw; }
+    .offer__today {
+      width: fit-content;
+      margin: clamp(9px, 2vw, 20px) auto clamp(5px, 1vw, 11px);
+      padding: .42em 0;
+      color: #952719;
+      font: 800 clamp(16px, 4.5vw, 36px)/1.22 Arial, sans-serif;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .offer__today time {
+      display: block;
+      margin-top: .13em;
+      font-size: 1.08em;
+      font-variant-numeric: tabular-nums;
+      text-decoration: underline;
+      text-underline-offset: .16em;
+    }
+    .offer__today time[hidden] { display: none; }
+    .offer__price {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      margin: 0;
+      color: #008000;
+      font: 400 clamp(59px, 16cqw, 170px)/1.05 var(--heading-font);
+      white-space: nowrap;
+    }
+    .offer__price .offer__currency { margin-right: .22em; font-size: .44em; }
+    .offer__price .offer__cents { font-size: .52em; }
+    .offer__action {
+      padding: clamp(8px, 1.5vw, 16px) 0 clamp(72px, 11vw, 118px);
+      background: linear-gradient(180deg, transparent, rgb(202 118 45 / .07) 48%, var(--offer-join-tint))
+        center bottom / 100% clamp(32px, 5vw, 54px) no-repeat;
+    }
+    .offer:has(+ .bonus-guides) .offer__action {
+      padding-bottom: clamp(104px, 15vw, 164px);
+      background: linear-gradient(transparent, rgb(202 118 45 / .17) 55%, transparent)
+        center bottom clamp(12px, 2cqw, 24px) / 100% clamp(36px, 5.5vw, 62px) no-repeat;
+    }
+    .bonus-guides {
+      background: var(--offer-background);
+    }
+    .bonus-guides img {
+      mask-image: linear-gradient(transparent 16.5cqw, #000 18cqw);
+    }
+    .offer__checkout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(9px, 2.5vw, 19px);
+      width: min(92%, 740px);
+      min-height: clamp(84px, 10vw, 118px);
+      margin: 0 auto;
+      padding: clamp(17px, 2.4vw, 27px) 16px;
+      border: 1px solid #177c2b;
+      border-radius: 999px;
+      box-shadow: inset 0 -3px #0e522740, 0 8px 19px -8px #16401f80;
+      background: #12752c linear-gradient(180deg, #469e54, #197c31 37%, #096d29 60%, #0bb32a);
+      background-size: 100% 155%;
+      background-position: center 43%;
+      color: #fff;
+      font: 800 clamp(19px, 5.6vw, 39px)/1.15 Arial, sans-serif;
+      text-decoration: none;
+      animation: offer-checkout-pulse 2.2s ease-in-out infinite;
+    }
+    .offer__checkout svg { width: 1.12em; height: 1.12em; flex-shrink: 0; }
+    .offer__checkout:hover { filter: brightness(1.07); }
+    @keyframes offer-checkout-pulse {
+      0%, 100% {
+        background-position: center 0%;
+        transform: translateY(0);
+        box-shadow: inset 0 -3px #0e522740, 0 8px 19px -8px #16401f80, 0 0 0 2px #168b344a;
+      }
+      50% {
+        background-position: center 100%;
+        transform: translateY(-1px) scale(1.015);
+        box-shadow: inset 0 -3px #0e522740, 0 12px 23px -8px #17652b89, 0 0 0 clamp(7px, 3vw, 13px) #168b3447;
+      }
+    }
+    .offer__checkout:focus-visible { outline: 3px solid #653615; outline-offset: 4px; }
+    .app-section__intro {
+      max-width: 30em;
+      margin: .65em auto 0;
+      color: #34251c;
+      font: 400 clamp(15px, 2.7cqw, 27px)/1.35 Arial, sans-serif;
+    }
+    .app-section__intro::before {
+      content: "";
+      display: block;
+      width: 85%;
+      height: 1px;
+      margin: 0 auto .65em;
+      background: linear-gradient(90deg, transparent, #b66a20, transparent);
+    }
+    .app-phone {
+      position: relative;
+      width: min(42vw, 384px);
+      min-width: 270px;
+      margin: 54px auto 0;
+      padding: 8px;
+      border: 6px solid #1e1b18;
+      border-radius: 43px;
+      background: #0b0b0a;
+      box-shadow: 0 22px 40px rgba(87, 42, 9, .32), inset 0 0 0 1px #696057;
+    }
+    .app-phone::before {
+      content: '';
+      position: absolute;
+      top: 18%;
+      right: -9px;
+      width: 3px;
+      height: 11%;
+      border-radius: 0 3px 3px 0;
+      background: #37322c;
+    }
+    .app-phone__screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 366 / 793;
+      overflow: hidden;
+      border-radius: 30px;
+      background: #f4efe7;
+    }
+    .app-phone__screen img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 650ms ease;
+    }
+    .app-phone__screen img.is-active { z-index: 1; opacity: 1; }
+    .app-phone__annotation {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 500ms ease;
+    }
+    .app-phone__annotation.is-active { opacity: 1; }
+    .app-phone__annotation path {
+      fill: none;
+      stroke: #ef332c;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .app-phone__arrow--prev { left: -22px; }
+    .app-phone__arrow--next { right: -22px; }
+    .app-section__caption {
+      max-width: 790px;
+      min-height: 4.2em;
+      margin: 22px auto 7px;
+      color: #63380f;
+      font: 700 clamp(20px, 2.7vw, 27px)/1.28 Arial, sans-serif;
+    }
+    .app-section__dots { display: flex; justify-content: center; gap: 4px; }
+    .app-section__dots button {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .app-section__dots button::before {
+      content: '';
+      display: block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #bb8b5a;
+      transition: width 300ms ease, background-color 300ms ease;
+    }
+    .app-section__dots button[aria-current='true']::before { width: 24px; background: #a75008; }
+    .app-section__dots button:focus-visible { outline: 2px solid #663408; border-radius: 8px; }
+    .app-section__progress {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      margin: 10px auto 0;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .app-phone__screen img, .app-phone__annotation, .app-section__dots button::before { transition: none; }
+      .offer__checkout { animation: none; }
+      .faq details[open] .faq__answer { animation: none; }
+      .faq__chevron::before { transition: none; }
+      .faq details::details-content { transition: none; }
+    }
+    @media (max-width: 600px) {
+      .art-title--reviews {
+        --art-start: 7.9cqw;
+        --art-end: 34.2cqw;
+        --heading-size: 9cqw;
+      }
+      .guarantee h2 { max-width: 20ch; }
+      .preview-panel { padding-bottom: 60%; }
+      .carousel { top: 47.3vw; }
+      .carousel__track { gap: 9px; }
+      .carousel__card { width: 71.28vw; }
+      .carousel__face { padding: 3px; border-radius: 8px; }
+      .carousel__card img { border-radius: 5px; }
+      .carousel__name { inset: auto 3px 3px; padding: 18% 5px 6px; border-radius: 0 0 5px 5px; font-size: clamp(11px, 3.1vw, 17px); }
+      .carousel__arrow { width: 32px; height: 32px; font-size: 26px; line-height: 26px; }
+      .carousel__arrow--prev { left: 4px; }
+      .carousel__arrow--next { right: 4px; }
+      .carousel__progress { bottom: 10px; width: 40%; height: 8px; }
+      .app-section { min-height: 0; padding: 48px 17px 64px; }
+      .app-phone { width: min(79vw, 340px); min-width: 0; margin-top: 38px; padding: 6px; border-width: 5px; border-radius: 34px; }
+      .app-phone__screen { border-radius: 23px; }
+      .app-phone__arrow--prev { left: -17px; }
+      .app-phone__arrow--next { right: -17px; }
+      .app-section__caption { min-height: 6.4em; margin-top: 18px; }
+      .app-section__progress { bottom: auto; }
+    }
+    main picture.responsive-art { display: contents; }
+  </style>
+<!-- genie:pixel:start -->
+<!-- Meta Pixel (rastreador próprio). Cole DEPOIS do código do tk.js. Se mudar IDs ou regras, gere e cole de novo. Purchase nunca sai do navegador: vem do servidor. -->
+<script>
+(function (w, d) {
+  var IDS = ["1849066186105445"], RULES = {"page_view":true,"view_content":true,"lead":{"type":"click","selector":"","texts":["YES GET THE COMPLETE KIT","VER TODO LO QUE INCLUYE EL KIT","SÌ VOGLIO IL KIT COMPLETO","Sí QUIERO EL KIT COMPLETO","JA ICH MÖCHTE DAS KOMPLETTSET"]},"add_to_cart":false,"initiate_checkout":{"destinations":["pay.hotmart.com","B108557079V","G108562724X","W108163074I","E108129542E","S108727623L","R108817739P","S108704783J"],"keywords":[]}};
+  if (!w.fbq) { // biblioteca oficial da Meta (equivalente ao código-base padrão)
+    var q = w.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
+    if (!w._fbq) w._fbq = q; q.push = q; q.loaded = true; q.version = '2.0'; q.queue = [];
+    var s = d.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; (d.head || d.documentElement).appendChild(s);
+  }
+  // já inicializado? olha o estado da biblioteca E a fila do código-base, que ainda não foi processada se o fbevents não carregou.
+  var known = (w.fbq.getState && w.fbq.getState().pixels || []).map(function (p) { return String(p.id); })
+    .concat([].slice.call(w.fbq.queue || []).filter(function (c) { return c && c[0] === 'init'; }).map(function (c) { return String(c[1]); }));
+  IDS.forEach(function (id) { if (known.indexOf(id) < 0) w.fbq('init', id); }); // não inicializa de novo um Pixel já presente na página
+  function track(name, id) { IDS.forEach(function (p) { w.fbq('trackSingle', p, name, {}, id ? { eventID: id } : undefined); }); } // só para os nossos Pixels
+  function hit(sel, e) { return e.target && e.target.closest && e.target.closest(sel); }
+  // Casa pelo texto visível do botão: acentos e caixa ignorados, basta o texto conter o trecho configurado.
+  function norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function hitText(list, e) {
+    if (!list || !list.length || !e.target || !e.target.closest) return false;
+    var el = e.target.closest('a,button,[role=button],input[type=submit],form') || e.target;
+    var txt = norm(el.innerText || el.textContent || el.value || '');
+    if (!txt) return false;
+    return list.some(function (x) { var n = norm(x); return n && txt.indexOf(n) > -1; });
+  }
+  function fired(key) { try { if (w.sessionStorage.getItem(key)) return true; w.sessionStorage.setItem(key, '1'); } catch (x) {} return false; }
+  if (RULES.page_view) track('PageView');
+  if (RULES.view_content) track('ViewContent');
+  if (RULES.lead) d.addEventListener(RULES.lead.type, function (e) {
+    if (!(RULES.lead.selector && hit(RULES.lead.selector, e)) && !hitText(RULES.lead.texts, e)) return;
+    if (fired('tk_lead_' + ((w.tk && w.tk.clickId && w.tk.clickId()) || 'x'))) return; // um Lead por visita
+    track('Lead', 'lead-' + Date.now());
+  }, true);
+  if (RULES.add_to_cart) d.addEventListener(RULES.add_to_cart.type, function (e) {
+    if (!(RULES.add_to_cart.selector && hit(RULES.add_to_cart.selector, e)) && !hitText(RULES.add_to_cart.texts, e)) return;
+    track('AddToCart', 'atc-' + Date.now());
+  }, true);
+  if (RULES.initiate_checkout) d.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null, cid = w.tk && w.tk.clickId && w.tk.clickId();
+    if (!a || !cid) return; // sem o ID do clique do tk.js não há como deduplicar com o servidor
+    var href = a.href.toLowerCase(), all = RULES.initiate_checkout.destinations.concat(RULES.initiate_checkout.keywords);
+    if (!all.some(function (x) { return href.indexOf(x.toLowerCase()) > -1; })) return;
+    try { if (w.sessionStorage.getItem('tk_ic_' + cid)) return; w.sessionStorage.setItem('tk_ic_' + cid, '1'); } catch (x) {}
+    track('InitiateCheckout', 'ic-' + cid); // mesmo event_id do evento de servidor => a Meta conta uma vez só
+  }, true);
+})(window, document);
+</script>
+<!-- genie:pixel:end -->
+<!-- genie:gate:start -->
+<script>
+(function () {
+  const key = 'geniePrivacyV1', ttl = 180 * 86400000;
+  const text = ["Cookie pubblicitari","Possiamo usare i cookie di Meta per capire quale annuncio ti ha portato qui?","Dettagli","Genie e Meta usano gli identificativi di clic e browser per collegare visite e clic verso la cassa agli annunci, e condividono con Meta l’importo del tuo acquisto. Continuiamo a misurare anche se rifiuti. Puoi cambiare la scelta in Privacy. La conserviamo per 180 giorni.","Rifiuta","Accetta","Privacy","Consenti anche a Microsoft Clarity di analizzare come uso la pagina."];
+  const restricted = new Set();
+  // Use only fresh country data, never language, URL or a cached price region.
+  function automatic(code) { return false; }
+  function read() {
+    try {
+      if (host.history.state?.genieDeny) return 'no';
+      const v = JSON.parse(localStorage.getItem(key));
+      if (v && ['no','yes','both'].includes(v.choice) && v.at <= Date.now() && Date.now()-v.at < ttl) return v.choice;
+    } catch {}
+    return '';
+  }
+  let host = window;
+  try { if (parent !== window && parent.location.origin === location.origin) host = parent; } catch {}
+  const doc = host.document;
+  const optOut = navigator.globalPrivacyControl === true;
+  let active = false, analytics = false, choice = read();
+  function clearIds() {
+    try {
+      for (const k of Object.keys(sessionStorage)) if (/^tk_(visit$|ic_)/.test(k)) sessionStorage.removeItem(k);
+    } catch {}
+    try {
+      for (const name of ['tk_vid','_fbp','_fbc','_clck','_clsk']) {
+        for (const domain of ['', '; Domain='+location.hostname, '; Domain='+location.hostname.replace(/^www\./,'')])
+          document.cookie = name+'=; Path=/; Max-Age=0; Secure; SameSite=Lax'+domain;
+      }
+    } catch {}
+  }
+  function stop() {
+    active = false;
+    try { window.fbq?.('consent','revoke'); host.clarity?.('consent',false); } catch {}
+    clearIds();
+    host.location.reload(); // discard listeners and restore original checkout links
+  }
+  function start(withAnalytics) {
+    if (active || optOut) return;
+    active = true;
+    analytics = withAnalytics;
+    const tk = document.createElement('script');
+    tk.src = 'https://ufnidrfadatbtvfhektu.supabase.co/functions/v1/receiver/tk.js?site=st5a3d7202b76388f7';
+    tk.dataset.consent = 'manual';
+    // Both loaders are created only after an explicit choice or a permitted automatic start.
+    function enablePixel() { if (active) window.dispatchEvent(new Event('genie:ads')); }
+    function ready() { if (active) { try { window.tk?.grant(); } finally { enablePixel(); } } } tk.onload = ready;
+    tk.onerror = enablePixel;
+    // genie:slow-checkout
+    function early(e) {
+      if (!active || window.tk || navigator.globalPrivacyControl === true || location.origin !== 'https://www.ilbarmanrispettato.site') return;
+      const a = e.target?.closest?.('a[href]');
+      if (!a || a.origin !== 'https://pay.hotmart.com') return;
+      try {
+/*! tk.js v1.1.0 — rastreador próprio. Código legível e auditável; a configuração (site, checkouts) é injetada pelo servidor em window.__TK_CFG.
+ * Faz três coisas: (1) registra a visita com UTMs/IDs da Meta, (2) acrescenta sck/xcod/src aos links de checkout sem apagar nenhum parâmetro existente,
+ * (3) avisa o servidor quando alguém clica em um checkout. Consentimento: <script ... data-consent="manual"> só ativa depois de window.tk.grant().
+ */
+(function (w, d) {
+  var C = {"site":"st5a3d7202b76388f7","hosts":["pay.hotmart.com"],"codes":["E108129542E","W108163074I"],"privacyOrigin":"https://www.ilbarmanrispettato.site"};
+  if (!C || w.tk) return;
+  var VERSION = '1.1.0';
+  var SCRIPT = tk;
+  var ENDPOINT = SCRIPT.src.split('?')[0].replace(/\/tk\.js$/, ''); // base do script, mantendo o caminho (ex.: /functions/v1/receiver)
+  var PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'xcod', 'tk_cid', 'tk_asid', 'tk_adid', 'tk_pl', 'tk_cn', 'tk_asn', 'tk_adn'];
+  var SESSION_MS = 30 * 60 * 1000;
+  var cid = null, vid = null, P = {}, started = false, recent = {};
+
+  function rid(n) {
+    var a = new Uint8Array(n), s = '', i;
+    (w.crypto || w.msCrypto).getRandomValues(a);
+    for (i = 0; i < n; i++) s += (a[i] % 36).toString(36);
+    return s;
+  }
+  function cookie(n) { var m = d.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; }
+  function ss(k, v) { try { if (v === undefined) return JSON.parse(w.sessionStorage.getItem(k)); w.sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+  // Substitui o parâmetro se existir (override) ou o acrescenta ao fim, preservando o restante da URL byte a byte.
+  function setParam(url, k, v, override) {
+    var re = new RegExp('([?&])' + k + '=[^&#]*');
+    if (re.test(url)) return override ? url.replace(re, '$1' + k + '=' + encodeURIComponent(v)) : url;
+    var h = url.indexOf('#'), hash = h > -1 ? url.slice(h) : '', b = h > -1 ? url.slice(0, h) : url;
+    return b + (b.indexOf('?') > -1 ? '&' : '?') + k + '=' + encodeURIComponent(v) + hash;
+  }
+
+  function isCheckout(u) {
+    if (C.hosts.indexOf(u.hostname) > -1) return true;
+    return C.codes.some(function (c) { return u.pathname.indexOf(c) > -1 || u.search.indexOf(c) > -1; });
+  }
+
+  // IDs estáveis da Meta que acompanham o clique no xcod (fallback caso o sck se perca).
+  function xcodValue() {
+    return P.tk_cid && /^\d+$/.test(P.tk_cid) ? ['tk1', P.tk_cid, P.tk_asid || '', P.tk_adid || ''].join('.') : null;
+  }
+
+  function decorate(href) {
+    try {
+      var u = new URL(href, location.href);
+      if (!cid || !isCheckout(u)) return href;
+      var out = setParam(u.href, 'sck', cid, true);
+      var x = xcodValue();
+      if (x) out = setParam(out, 'xcod', x, false);
+      if (P.utm_source) out = setParam(out, 'src', P.utm_source, false);
+      return out;
+    } catch (e) { return href; }
+  }
+
+  function post(type, extra) {
+    var body = JSON.stringify(Object.assign({ site: C.site, type: type, click_id: cid, visitor_id: vid, v: VERSION }, extra));
+    try { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT + '/api/track', new Blob([body], { type: 'text/plain' }))) return; } catch (e) {}
+    fetch(ENDPOINT + '/api/track', { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+  }
+
+  function checkoutClicked(href) {
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (!isCheckout(u)) return;
+    var key = cid + u.pathname, now = Date.now();
+    if (recent[key] && now - recent[key] < 3000) return; // vários cliques seguidos = um evento
+    recent[key] = now;
+    post('checkout', { target: u.origin + u.pathname });
+  }
+
+  function decorateAll() {
+    var as = d.querySelectorAll('a[href]'), i, a, n;
+    for (i = 0; i < as.length; i++) {
+      a = as[i]; n = decorate(a.href);
+      if (n !== a.href) a.setAttribute('href', n); // só escreve se mudou, para o observer não entrar em loop
+    }
+  }
+
+  function currentFbc(id, now) {
+    // O cookie do pixel pode ser de outro anúncio. Preserve a data só se for o mesmo clique.
+    var saved = null;
+    try { saved = cookie('_fbc'); } catch (e) { /* cookie malformado */ }
+    var match = saved && saved.length <= 300 && /^fb\.\d+\.\d{13}\.([a-zA-Z0-9_-]+)$/.exec(saved);
+    if (!id) return match ? saved : null;
+    if (!/^[a-zA-Z0-9_-]+$/.test(id)) return null;
+    if (match && match[1] === id) return saved;
+    var current = 'fb.1.' + now + '.' + id;
+    return current.length <= 300 ? current : null;
+  }
+
+  // Automatic acceptance by the page policy, recorded with a receipt; explicit choices from the old notice keep their mode.
+  function privacy() {
+    if (!C.privacyOrigin || location.origin !== C.privacyOrigin || navigator.globalPrivacyControl === true) return;
+    var name = 'geniePrivacyV1', id = 'genieReceiptV1';
+    try {
+      var raw = w.localStorage.getItem(name), v = raw ? JSON.parse(raw) : null;
+      if (!v || (v.choice !== 'yes' && v.choice !== 'both' && v.choice !== 'no') || !Number.isSafeInteger(v.at) || Date.now()-v.at >= 15552000000) {
+        v = { choice: 'yes', mode: 'automatic', at: Date.now() };
+        w.localStorage.setItem(name, JSON.stringify(v));
+      }
+      var proof = JSON.parse(w.localStorage.getItem(id) || 'null');
+      if (!proof || !/^[a-z0-9]{32}$/.test(proof.key)) proof = { key: rid(32) };
+      w.localStorage.setItem(id, JSON.stringify(proof));
+      return { version:2, mode:v.mode === 'automatic' ? 'automatic' : 'explicit', scope:'meta_purchase_amount_browser', key:proof.key, at:v.at };
+    } catch (e) { return; }
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    var q = new URLSearchParams(location.search), i;
+    for (i = 0; i < PARAMS.length; i++) if (q.get(PARAMS[i])) P[PARAMS[i]] = q.get(PARAMS[i]);
+    var evidence = privacy();
+    vid = cookie('tk_vid');
+    if (!vid) { vid = rid(16); d.cookie = 'tk_vid=' + vid + '; max-age=31536000; path=/; SameSite=Lax'; }
+
+    // Uma "visita" = mesma origem de anúncio dentro de 30 min. Refresh e navegação interna reaproveitam o mesmo click_id.
+    var sig = JSON.stringify(P), internal = false;
+    // Só herdamos o anúncio sem parâmetros em uma passagem comprovada pelo mesmo site.
+    if (sig === '{}' && d.referrer && !q.has('gclid') && !q.has('msclkid') && !q.has('ttclid')) {
+      try { internal = new URL(d.referrer).origin === new URL(location.href).origin; } catch (e) {}
+    }
+    var st = ss('tk_visit'), now = Date.now(), isNew = true;
+    if (st && st.site === C.site && st.ts <= now && now - st.ts < SESSION_MS &&
+        /^[a-z0-9]{12}$/.test(st.cid) && (st.sig === sig || internal)) {
+      cid = st.cid; isNew = false; sig = st.sig;
+    } else cid = rid(12);
+    // A queued beacon is not a receipt. Keep only retry metadata in this tab.
+    var acknowledged = !!(C.privacyOrigin && C.privacyOrigin === location.origin && w.fetch && w.setTimeout && evidence && navigator.globalPrivacyControl !== true);
+    var pending = isNew ? (acknowledged ? { since:now, tries:0, at:evidence.at, mode:evidence.mode, vid:vid } : null) : st.pending;
+    var session = { site:C.site, cid:cid, sig:sig, ts:now, pending:pending };
+    ss('tk_visit', session);
+    function current() {
+      if (!pending || navigator.globalPrivacyControl === true || Date.now()-pending.since >= SESSION_MS ||
+          pending.vid!==vid || pending.at!==evidence.at || pending.mode!==evidence.mode) return false;
+      try {
+        var v=JSON.parse(w.localStorage.getItem('geniePrivacyV1'));
+        var proof=JSON.parse(w.localStorage.getItem('genieReceiptV1'));
+        return v.at===evidence.at && (v.choice==='yes'||v.choice==='both') && proof.key===evidence.key && cookie('tk_vid')===vid;
+      } catch (_) { return false; }
+    }
+    function deliver(body) {
+      var saved=ss('tk_visit');
+      if (!current() || !saved || saved.cid!==cid || !saved.pending || saved.pending.tries!==pending.tries || pending.tries>=4) return;
+      pending.tries++;
+      ss('tk_visit', session);
+      function finish(retry) {
+        var latest=ss('tk_visit');
+        if (!current() || !latest || latest.cid!==cid || !latest.pending || latest.pending.since!==pending.since) return;
+        if (retry) {
+          if (pending.tries<4) w.setTimeout(function () { deliver(body); }, [0,900,3000,9000][pending.tries]);
+        } else {
+          delete latest.pending; ss('tk_visit',latest);
+        }
+      }
+      try {
+        var opts={method:'POST',body:body,keepalive:true,redirect:'error',headers:{'Content-Type':'text/plain'}};
+        if (w.AbortSignal && w.AbortSignal.timeout) opts.signal=w.AbortSignal.timeout(6000);
+        w.fetch(ENDPOINT+'/api/track',opts).then(function (res) {
+          if (!res.ok) return finish(res.status===408 || res.status===429 || res.status>=500);
+          return res.json().then(function (data) { finish(!data || data.ok!==true); });
+        }).catch(function () { finish(true); });
+      } catch (_) { finish(true); }
+    }
+    if (isNew || (acknowledged && pending && !internal && current())) {
+      var visit = {
+        consent: evidence,
+        url: location.href.split('#')[0], referrer: d.referrer || null, params: P,
+        fbp: cookie('_fbp'), fbc: currentFbc(P.fbclid, now) // formato documentado pela Meta
+      };
+      if (acknowledged && current() && ss('tk_visit')?.cid===cid) {
+        deliver(JSON.stringify(Object.assign({site:C.site,type:'visit',click_id:cid,visitor_id:vid,v:VERSION},visit)));
+      } else if (isNew) post('visit',visit);
+    }
+
+    decorateAll();
+    if (w.MutationObserver) new MutationObserver(decorateAll).observe(d.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+    d.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var n = decorate(a.href);
+      if (n !== a.href) a.setAttribute('href', n);
+      checkoutClicked(n);
+    }, true);
+
+    // Botões que abrem o checkout por JavaScript.
+    var open = w.open;
+    w.open = function (url) { var args = Array.prototype.slice.call(arguments); if (typeof url === 'string') { args[0] = decorate(url); checkoutClicked(args[0]); } return open.apply(w, args); };
+  }
+
+  w.tk = { version: VERSION, clickId: function () { return cid; }, decorate: decorate, grant: start };
+  if (SCRIPT.getAttribute('data-consent') !== 'manual') start();
+})(window, document);
+        window.tk?.grant();
+      } catch { /* Never delay or cancel checkout. */ }
+    }
+    window.addEventListener('click', early, true);
+    const stopEarly = () => window.removeEventListener('click', early, true);
+    tk.addEventListener('error', stopEarly, {once:true});
+    tk.addEventListener('load', stopEarly, {once:true});
+    window.addEventListener('genie:ads', stopEarly, {once:true});
+    // genie:slow-end
+    const direct = Array.from(document.scripts).find(s => s.src === tk.src && s.async && !s.dataset.consent); if (direct && !window.tk) { let done = false; const finish = () => { if (done || !active) return; done = true; window.removeEventListener('load', finish); if (window.tk) ready(); else if (!Array.from(document.scripts).some(s => s.src === tk.src && s.dataset.consent)) document.head.append(tk); }; direct.addEventListener('load', finish, {once:true}); direct.addEventListener('error', finish, {once:true}); if (document.readyState === 'complete') finish(); else window.addEventListener('load', finish, {once:true}); } else if (direct) ready(); else document.head.append(tk);
+    if (analytics) host.dispatchEvent(new host.Event('genie:analytics'));
+  }
+  function mount(auto) {
+    if (!doc.body) { doc.addEventListener('DOMContentLoaded', () => mount(auto), {once:true}); return; }
+    if (doc.getElementById('genie-privacy')) return;
+    const box = doc.createElement('div');
+    box.id = 'genie-privacy'; box.lang = 'it';
+    box.style.cssText = 'position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483647;max-width:calc(100vw - 24px)';
+    const root = box.attachShadow({mode:'open'});
+    root.innerHTML = `<style>
+      *{box-sizing:border-box} [hidden]{display:none!important}
+      section,button{font:13px/1.4 system-ui,sans-serif;color:#17243c;background:white;border:0;border-radius:12px}
+      section,#manage{box-shadow:0 2px 18px #13213933}
+      section{width:min(336px,100vw - 24px);padding:11px 13px;max-height:70vh;overflow:auto;text-align:left}
+      header{display:flex;align-items:center;gap:10px;font-weight:600}span{font-size:21px}
+      footer{display:flex;gap:6px;margin-top:9px}button{cursor:pointer;padding:5px 8px;min-height:40px}
+      #yes,#no{background:#ebf0f6;border-radius:8px;font-weight:600;flex:1}#more,#manage{text-decoration:underline;color:#415574}
+      #more{padding:0;margin-right:auto;min-width:27%;text-align:left}#manage{font-size:12px;padding:4px 10px;min-height:30px}
+      button:hover{background:#dbe6f4!important}button:focus-visible{outline:2px solid #245093}
+      p{margin:9px 0}label{display:block;margin-top:8px}
+    </style><section role="region" aria-label="${text[0]}" hidden><header><span aria-hidden="true">🍪</span>${text[1]}</header>
+    <div id="info" hidden><p>${text[3]}</p><label><input type="checkbox">${text[7]}</label></div>
+    <footer><button id="more" aria-expanded="false" aria-controls="info">${text[2]}</button><button id="no">${text[4]}</button><button id="yes">${text[5]}</button></footer></section><button id="manage" hidden>${text[6]}</button>`;
+    const get = s => root.querySelector(s), panel = get('section'), manage = get('#manage'), extras = get('input');
+    get('label').hidden = !true;
+    doc.body.append(box);
+    function show(open) { panel.hidden = !open; manage.hidden = open; }
+    function choose(value) {
+      choice = value;
+      try {
+        if (host.history.state?.genieDeny) host.history.replaceState({...host.history.state,genieDeny:false},'');
+        localStorage.setItem(key,JSON.stringify({choice,at:Date.now()}));
+      } catch {
+        if (choice==='no') {
+          try { host.history.replaceState({...host.history.state,genieDeny:true},''); } catch {}
+        }
+      }
+      show(false);
+      if (value==='no') { if (active && !analytics) return; if (active) return stop(); start(false); return; }
+      if (active && analytics === (value==='both')) return;
+      if (active) return stop();
+      start(value==='both');
+    }
+    get('#more').onclick = e => { const info=get('#info'); info.hidden=!info.hidden; e.currentTarget.setAttribute('aria-expanded', String(!info.hidden)); };
+    manage.onclick = () => { show(true); get('#more').focus(); };
+    get('#yes').onclick = () => choose(extras.checked ? 'both':'yes');
+    get('#no').onclick = () => choose('no');
+    choice = read();
+    if (auto && !choice) {
+      try {
+        const probe = key + ':test';
+        localStorage.setItem(probe,'1');
+        auto = localStorage.getItem(probe)==='1';
+        localStorage.removeItem(probe);
+      } catch { auto = false; }
+    }
+    if (choice !== 'yes' && choice !== 'both') { choice='yes'; try { localStorage.setItem(key,JSON.stringify({choice:'yes',at:Date.now(),mode:'automatic'})); } catch {} }
+    show(false); manage.hidden = true;
+    extras.checked = false;
+    start(false);
+    window.addEventListener('storage', e => { if ((!e.key || e.key===key) && read()!==choice) active ? stop() : host.location.reload(); });
+    window.addEventListener('pageshow', e => { if (e.persisted && read()!==choice) host.location.reload(); });
+  }
+  if (optOut) { clearIds(); return; }
+  mount(false);
+})();
+</script>
+<!-- genie:gate:end -->
+
+<script async src="https://ufnidrfadatbtvfhektu.supabase.co/functions/v1/receiver/tk.js?site=st5a3d7202b76388f7"></script></head>
+<body>
+  <main aria-label="Presentazione del Kit Completo Barman Rispettato">
+    <div class="art-titled">
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/01-hero-480.avif 480w, assets/01-hero-800.avif 800w, assets/01-hero-1058.avif 1058w"><img src="assets/01-hero.webp" alt="Barman Rispettato. Per una consultazione rapida in 5 secondi dietro al bancone." width="1058" height="1487" fetchpriority="high"></picture>
+      <header class="art-title art-title--hero">
+        <h1 class="section-title">312 schede illustrate <span class="section-title__accent">di cocktail e un’app</span></h1>
+      </header>
+    </div>
+    <div class="art-titled">
+      <div class="pain-copy-crop">
+        <picture>
+          <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/02-dores-480.avif 480w, assets/02-dores-800.avif 800w, assets/02-dores-1058.avif 1058w">
+          <img src="assets/02-dores.webp" fetchpriority="low" loading="lazy" decoding="async" alt="Elenco di situazioni dietro al bancone in cui il kit può aiutare, con consigli in italiano." width="1058" height="2726">
+        </picture>
+      </div>
+      <div class="pain-scene">
+        <picture class="responsive-art">
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/02-dores-mockup-480.avif 480w, assets/02-dores-mockup-800.avif 800w, assets/02-dores-mockup-1058.avif 1058w">
+        <img src="assets/02-dores-mockup.webp" loading="lazy" decoding="async" alt="Il Barman Rispettato con le schede di cocktail italiane, il ricettario su computer e smartphone e gli strumenti sul bancone." width="1098" height="1433">
+      </picture>
+        <span class="pain-scene__blend" aria-hidden="true"></span>
+      </div>
+      <header class="art-title art-title--pain">
+        <h2 class="section-title section-title__accent">Questo kit fa per te se…</h2>
+      </header>
+    </div>
+    <div class="art-titled art-titled--benefits">
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/03-beneficios-480.avif 480w, assets/03-beneficios-800.avif 800w, assets/03-beneficios-1058.avif 1058w"><img src="assets/03-beneficios.webp" alt="Come consultare le schede e quali vantaggi offre il kit durante il servizio." width="1058" height="1734" loading="lazy"></picture>
+      <header class="art-title art-title--benefits">
+        <h2 class="section-title">Quando arriva un ordine, sai <span class="section-title__accent">subito dove trovare la ricetta.</span></h2>
+      </header>
+    </div>
+    <div class="art-titled volumes-panel">
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/04-volumi-480.avif 480w, assets/04-volumi-800.avif 800w, assets/04-volumi-1058.avif 1058w"><img src="assets/04-volumi.webp" alt="I tredici volumi illustrati del kit, allineati in una colonna con esempi di cocktail e descrizioni accanto." width="1058" height="4850" loading="lazy"></picture>
+      <header class="art-title art-title--volumes">
+        <p class="section-kicker">Il Kit Completo</p>
+        <h2 class="section-title">Cosa trovi nel <span class="section-title__accent">Kit Completo?</span></h2>
+      </header>
+    </div>
+    <section class="preview-panel" aria-label="Anteprima delle schede visive">
+      <div class="art-titled">
+        <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/05-anteprima-480.avif 480w, assets/05-anteprima-800.avif 800w, assets/05-anteprima-1058.avif 1058w"><img src="assets/05-anteprima.webp" alt="Ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo." width="1058" height="1250" loading="lazy"></picture>
+        <header class="art-title art-title--preview">
+          <p class="section-kicker">Anteprima delle schede</p>
+          <h2 class="section-title">Scopri le schede <span class="section-title__accent">visive da vicino</span></h2>
+        </header>
+      </div>
+      <div class="carousel" data-carousel role="region" aria-roledescription="carosello" aria-label="20 esempi di schede cocktail">
+        <div class="carousel__viewport">
+          <ul class="carousel__track" aria-live="off">
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/01-aperol-spritz-320.avif 320w, assets/drinks/01-aperol-spritz-512.avif 512w, assets/drinks/01-aperol-spritz-720.avif 720w"><img src="assets/drinks/01-aperol-spritz.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Aperol Spritz</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/02-blue-lagoon-320.avif 320w, assets/drinks/02-blue-lagoon-512.avif 512w, assets/drinks/02-blue-lagoon-720.avif 720w"><img src="assets/drinks/02-blue-lagoon.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Blue Lagoon</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/03-tequila-sunrise-320.avif 320w, assets/drinks/03-tequila-sunrise-512.avif 512w, assets/drinks/03-tequila-sunrise-720.avif 720w"><img src="assets/drinks/03-tequila-sunrise.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Tequila Sunrise</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/04-negroni-320.avif 320w, assets/drinks/04-negroni-512.avif 512w, assets/drinks/04-negroni-720.avif 720w"><img src="assets/drinks/04-negroni.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Negroni</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/05-caipirinha-fragola-lime-320.avif 320w, assets/drinks/05-caipirinha-fragola-lime-512.avif 512w, assets/drinks/05-caipirinha-fragola-lime-720.avif 720w"><img src="assets/drinks/05-caipirinha-fragola-lime.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Caipirinha alla fragola e lime</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/06-moscow-mule-320.avif 320w, assets/drinks/06-moscow-mule-512.avif 512w, assets/drinks/06-moscow-mule-720.avif 720w"><img src="assets/drinks/06-moscow-mule.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Moscow Mule</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/07-aviation-320.avif 320w, assets/drinks/07-aviation-512.avif 512w, assets/drinks/07-aviation-720.avif 720w"><img src="assets/drinks/07-aviation.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Aviation</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/08-clover-club-320.avif 320w, assets/drinks/08-clover-club-512.avif 512w, assets/drinks/08-clover-club-720.avif 720w"><img src="assets/drinks/08-clover-club.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Clover Club</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/09-bramble-320.avif 320w, assets/drinks/09-bramble-512.avif 512w, assets/drinks/09-bramble-720.avif 720w"><img src="assets/drinks/09-bramble.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Bramble</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/10-espresso-martini-320.avif 320w, assets/drinks/10-espresso-martini-512.avif 512w, assets/drinks/10-espresso-martini-720.avif 720w"><img src="assets/drinks/10-espresso-martini.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Espresso Martini</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/11-bloody-mary-320.avif 320w, assets/drinks/11-bloody-mary-512.avif 512w, assets/drinks/11-bloody-mary-720.avif 720w"><img src="assets/drinks/11-bloody-mary.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Bloody Mary</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/12-porn-star-martini-320.avif 320w, assets/drinks/12-porn-star-martini-512.avif 512w, assets/drinks/12-porn-star-martini-720.avif 720w"><img src="assets/drinks/12-porn-star-martini.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Porn Star Martini</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/13-mai-tai-320.avif 320w, assets/drinks/13-mai-tai-512.avif 512w, assets/drinks/13-mai-tai-720.avif 720w"><img src="assets/drinks/13-mai-tai.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Mai Tai</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/14-zombie-320.avif 320w, assets/drinks/14-zombie-512.avif 512w, assets/drinks/14-zombie-720.avif 720w"><img src="assets/drinks/14-zombie.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Zombie</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/15-jungle-bird-320.avif 320w, assets/drinks/15-jungle-bird-512.avif 512w, assets/drinks/15-jungle-bird-720.avif 720w"><img src="assets/drinks/15-jungle-bird.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Jungle Bird</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/16-cantarito-320.avif 320w, assets/drinks/16-cantarito-512.avif 512w, assets/drinks/16-cantarito-720.avif 720w"><img src="assets/drinks/16-cantarito.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Cantarito</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/17-new-york-sour-320.avif 320w, assets/drinks/17-new-york-sour-512.avif 512w, assets/drinks/17-new-york-sour-720.avif 720w"><img src="assets/drinks/17-new-york-sour.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">New York Sour</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/18-tiramisu-martini-320.avif 320w, assets/drinks/18-tiramisu-martini-512.avif 512w, assets/drinks/18-tiramisu-martini-720.avif 720w"><img src="assets/drinks/18-tiramisu-martini.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Tiramisù Martini</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/19-shirley-temple-320.avif 320w, assets/drinks/19-shirley-temple-512.avif 512w, assets/drinks/19-shirley-temple-720.avif 720w"><img src="assets/drinks/19-shirley-temple.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Shirley Temple 0.0</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/20-passion-fruit-butterfly-pea-fizz-320.avif 320w, assets/drinks/20-passion-fruit-butterfly-pea-fizz-512.avif 512w, assets/drinks/20-passion-fruit-butterfly-pea-fizz-720.avif 720w"><img src="assets/drinks/20-passion-fruit-butterfly-pea-fizz.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Passion Fruit Butterfly Pea Fizz 0.0</span></div></li>
+          </ul>
+        </div>
+        <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Scheda precedente">‹</button>
+        <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Scheda successiva">›</button>
+        <div class="carousel__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
+      </div>
+    </section>
+    <section class="app-section" aria-labelledby="app-title" data-app-preview>
+      <header>
+        <p class="section-kicker">L’app del Barman Rispettato</p>
+        <h2 id="app-title" class="section-title">Le tue schede visive <span class="section-title__accent">sempre con te</span></h2>
+        <p class="app-section__intro">Cerca un cocktail, apri la scheda illustrata e ritrova i tuoi preferiti direttamente dall’app.</p>
+      </header>
+      <div class="app-phone" aria-label="Anteprima dell'app sul cellulare">
+        <div class="app-phone__screen">
+          <img class="is-active" src="assets/app/01-ricettario.webp" alt="Ricettario con le schede cocktail da sfogliare" width="366" height="793" loading="lazy" decoding="async">
+          <img src="assets/app/04-ricerca.webp" alt="Ricerca di un cocktail per nome" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/03-preferiti.webp" alt="Cocktail salvati tra i preferiti" width="363" height="793" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/02-scheda.webp" alt="Scheda visiva aperta con ingredienti e preparazione" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/07-cristalleria.webp" alt="Guida Il Codice della Cristalleria con pagine illustrate su bicchieri e ghiaccio" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/05-acesso.webp" alt="Accesso al ricettario con creazione dell'account o login" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/06-login.webp" alt="Schermata di accesso con email e password" width="364" height="794" loading="lazy" decoding="async" aria-hidden="true">
+          <svg class="app-phone__annotation" data-annotation-index="1" viewBox="0 0 364 792" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 17 161 C 52 145, 155 144, 210 155 C 239 161, 240 187, 213 199 C 168 214, 58 206, 19 189 C 6 182, 8 170, 17 161 Z" />
+            <path d="M 339 616 C 341 561, 321 514, 287 472 C 263 443, 225 428, 193 417" />
+            <path d="M 222 411 C 212 412, 202 414, 190 417 C 198 425, 205 432, 211 441" />
+          </svg>
+          <svg class="app-phone__annotation" data-annotation-index="2" viewBox="0 0 363 793" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 145 448 C 155 441, 172 446, 177 458 C 184 474, 165 483, 151 477 C 137 472, 134 457, 145 448 Z" />
+            <path d="M 314 623 C 291 566, 262 518, 210 489 C 195 479, 184 473, 171 465" />
+            <path d="M 200 460 C 189 461, 180 463, 169 465 C 177 474, 184 482, 188 492" />
+            <path d="M 223 546 C 235 596, 250 646, 279 729" />
+            <path d="M 260 707 C 267 715, 274 723, 280 733 C 283 721, 286 711, 290 703" />
+          </svg>
+        </div>
+        <button class="carousel__arrow app-phone__arrow--prev" type="button" aria-label="Schermata precedente">‹</button>
+        <button class="carousel__arrow app-phone__arrow--next" type="button" aria-label="Schermata successiva">›</button>
+      </div>
+      <p class="app-section__caption" data-app-caption>Sfoglia il ricettario nell’app e scopri le schede visive organizzate per volume, con i cocktail sempre a portata di mano quando sei al bancone.</p>
+      <div class="app-section__dots" aria-label="Schermate dell'app">
+        <button type="button" aria-label="Mostra il ricettario" aria-current="true"></button>
+        <button type="button" aria-label="Mostra la ricerca" aria-current="false"></button>
+        <button type="button" aria-label="Mostra i preferiti" aria-current="false"></button>
+        <button type="button" aria-label="Mostra una scheda visiva" aria-current="false"></button>
+        <button type="button" aria-label="Mostra la guida alla cristalleria" aria-current="false"></button>
+        <button type="button" aria-label="Mostra l'accesso al ricettario" aria-current="false"></button>
+        <button type="button" aria-label="Mostra il login" aria-current="false"></button>
+      </div>
+      <div class="carousel__progress app-section__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
+    </section>
+    <span class="art-join art-join--proof" aria-hidden="true"></span>
+    <section class="social-proof" aria-label="Opinioni sul Kit Completo">
+      <div class="art-titled">
+        <picture>
+          <source media="(max-width: 600px)" width="720" height="790" type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/06-prove-sociali-intro-mobile-480.avif 480w, assets/06-prove-sociali-intro-mobile-720.avif 720w">
+          <source media="(max-width: 600px)" srcset="assets/06-prove-sociali-intro-mobile.webp" width="720" height="790">
+          <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/06-prove-sociali-intro-480.avif 480w, assets/06-prove-sociali-intro-800.avif 800w, assets/06-prove-sociali-intro-1058.avif 1058w">
+        <img src="assets/06-prove-sociali-intro.webp" alt="Cinque stelle, 4,9 su 5. Oltre 2.400 baristi, mixologi e appassionati impegnati a preparare cocktail perfetti con la massima rapidità e precisione." width="1058" height="720" loading="lazy" decoding="async">
+        </picture>
+        <header class="art-title art-title--reviews">
+          <h2 class="section-title">Cosa dicono del <span class="section-title__accent">Kit Completo?</span></h2>
+        </header>
+      </div>
+      <span class="art-join" style="--join-before: 3.5%" aria-hidden="true"></span>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/01-prova-480.avif 480w, assets/social/01-prova-800.avif 800w, assets/social/01-prova-1058.avif 1058w"><img src="assets/social/01-prova.webp" alt="Lorenzo racconta che l’app gli è stata utile per esercitarsi senza dover ricordare le dosi a memoria; il ricettario è aperto sul MacBook." width="1058" height="1058" loading="lazy" decoding="async"></picture>
+      <span class="art-join" style="--join-bg: linear-gradient(90deg, #f6e8de, #f3e7dc, #f5e8de)" aria-hidden="true"></span>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/02-prova-480.avif 480w, assets/social/02-prova-800.avif 800w, assets/social/02-prova-1058.avif 1058w"><img src="assets/social/02-prova.webp" alt="Martina racconta che l’app la aiuta a preparare i cocktail senza cercare le dosi; accanto al drink c’è la scheda Hurricane stampata." width="1058" height="1058" loading="lazy" decoding="async"></picture>
+      <span class="art-join" style="--join-bg: #ebdad0; --join-before: 5%" aria-hidden="true"></span>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/03-prova-480.avif 480w, assets/social/03-prova-800.avif 800w, assets/social/03-prova-1058.avif 1058w"><img src="assets/social/03-prova.webp" alt="Diego racconta di avere dosi e passaggi a portata di mano con l’app; sul bancone ci sono le schede Blue Lagoon, Toronto e Grasshopper." width="1058" height="1058" loading="lazy" decoding="async"></picture>
+      <span class="art-join" style="--join-bg: #f2e3d8; --join-before: 5%" aria-hidden="true"></span>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/04-prova-480.avif 480w, assets/social/04-prova-800.avif 800w, assets/social/04-prova-1058.avif 1058w"><img src="assets/social/04-prova.webp" alt="Matteo racconta di seguire le ricette passo dopo passo senza indovinare le dosi; sul tavolo ci sono Bramble, Pimm’s Cup e Spritz alla mela e rosmarino." width="1058" height="1058" loading="lazy" decoding="async"></picture>
+      <span class="art-join art-join--luca" aria-hidden="true"></span>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/05-prova-480.avif?v=luca-20261205 480w, assets/social/05-prova-800.avif?v=luca-20261205 800w, assets/social/05-prova-1058.avif?v=luca-20261205 1058w"><img src="assets/social/05-prova.webp?v=luca-20261205" alt="Luca racconta che le schede chiare lo aiutano a preparare cocktail con più sicurezza; sul tavolo, il suo drink accanto all’app aperta sul cellulare." width="1058" height="1058" loading="lazy" decoding="async"></picture>
+    </section>
+    <span class="art-join art-join--offer" aria-hidden="true"></span>
+    <section class="preview-panel preview-panel--more" aria-label="Altri cocktail del kit">
+      <div class="art-titled">
+        <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/11-anteprima-extra-480.avif 480w, assets/11-anteprima-extra-800.avif 800w, assets/11-anteprima-extra-1058.avif 1058w"><img src="assets/11-anteprima-extra.webp" alt="Guarda altri esempi di ciò che riceverai. Sfoglia altre 20 schede tra le 312 del kit, dagli aperitivi ai cocktail moderni." width="1058" height="1250" loading="lazy" decoding="async"></picture>
+        <header class="art-title art-title--more">
+          <p class="section-kicker">Altri cocktail del kit</p>
+          <h2 class="section-title">Vuoi vedere <span class="section-title__accent">altre ricette?</span></h2>
+        </header>
+      </div>
+      <div class="carousel" data-carousel role="region" aria-roledescription="carosello" aria-label="Altri 20 esempi di schede cocktail">
+        <div class="carousel__viewport">
+          <ul class="carousel__track" aria-live="off">
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/21-margarita-picante-320.avif 320w, assets/drinks/21-margarita-picante-512.avif 512w, assets/drinks/21-margarita-picante-720.avif 720w"><img src="assets/drinks/21-margarita-picante.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Margarita Piccante</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/22-kir-royale-320.avif 320w, assets/drinks/22-kir-royale-512.avif 512w, assets/drinks/22-kir-royale-720.avif 720w"><img src="assets/drinks/22-kir-royale.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Kir Royale</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/23-grasshopper-320.avif 320w, assets/drinks/23-grasshopper-512.avif 512w, assets/drinks/23-grasshopper-720.avif 720w"><img src="assets/drinks/23-grasshopper.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Grasshopper</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/24-negroni-sbagliato-320.avif 320w, assets/drinks/24-negroni-sbagliato-512.avif 512w, assets/drinks/24-negroni-sbagliato-720.avif 720w"><img src="assets/drinks/24-negroni-sbagliato.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Negroni Sbagliato</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/25-bahama-mama-320.avif 320w, assets/drinks/25-bahama-mama-512.avif 512w, assets/drinks/25-bahama-mama-720.avif 720w"><img src="assets/drinks/25-bahama-mama.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Bahama Mama</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/26-el-diablo-320.avif 320w, assets/drinks/26-el-diablo-512.avif 512w, assets/drinks/26-el-diablo-720.avif 720w"><img src="assets/drinks/26-el-diablo.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">El Diablo</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/27-old-cuban-320.avif 320w, assets/drinks/27-old-cuban-512.avif 512w, assets/drinks/27-old-cuban-720.avif 720w"><img src="assets/drinks/27-old-cuban.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Old Cuban</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/28-russian-spring-punch-320.avif 320w, assets/drinks/28-russian-spring-punch-512.avif 512w, assets/drinks/28-russian-spring-punch-720.avif 720w"><img src="assets/drinks/28-russian-spring-punch.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Russian Spring Punch</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/29-campari-spritz-320.avif 320w, assets/drinks/29-campari-spritz-512.avif 512w, assets/drinks/29-campari-spritz-720.avif 720w"><img src="assets/drinks/29-campari-spritz.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Campari Spritz</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/30-missionarys-downfall-320.avif 320w, assets/drinks/30-missionarys-downfall-512.avif 512w, assets/drinks/30-missionarys-downfall-720.avif 720w"><img src="assets/drinks/30-missionarys-downfall.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Missionary’s Downfall</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/31-sherry-cobbler-320.avif 320w, assets/drinks/31-sherry-cobbler-512.avif 512w, assets/drinks/31-sherry-cobbler-720.avif 720w"><img src="assets/drinks/31-sherry-cobbler.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Sherry Cobbler</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/32-irish-coffee-320.avif 320w, assets/drinks/32-irish-coffee-512.avif 512w, assets/drinks/32-irish-coffee-720.avif 720w"><img src="assets/drinks/32-irish-coffee.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Irish Coffee</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/33-b-52-320.avif 320w, assets/drinks/33-b-52-512.avif 512w, assets/drinks/33-b-52-720.avif 720w"><img src="assets/drinks/33-b-52.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">B-52</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/34-quentao-brasiliano-320.avif 320w, assets/drinks/34-quentao-brasiliano-512.avif 512w, assets/drinks/34-quentao-brasiliano-720.avif 720w"><img src="assets/drinks/34-quentao-brasiliano.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Quentão Brasiliano</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/35-chartreuse-swizzle-320.avif 320w, assets/drinks/35-chartreuse-swizzle-512.avif 512w, assets/drinks/35-chartreuse-swizzle-720.avif 720w"><img src="assets/drinks/35-chartreuse-swizzle.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Chartreuse Swizzle</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/36-cherry-hibiscus-gin-fizz-320.avif 320w, assets/drinks/36-cherry-hibiscus-gin-fizz-512.avif 512w, assets/drinks/36-cherry-hibiscus-gin-fizz-720.avif 720w"><img src="assets/drinks/36-cherry-hibiscus-gin-fizz.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Cherry Hibiscus Gin Fizz</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/37-dragon-fruit-mezcal-cooler-320.avif 320w, assets/drinks/37-dragon-fruit-mezcal-cooler-512.avif 512w, assets/drinks/37-dragon-fruit-mezcal-cooler-720.avif 720w"><img src="assets/drinks/37-dragon-fruit-mezcal-cooler.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Dragon Fruit Mezcal Cooler</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/38-blueberry-violet-vodka-fizz-320.avif 320w, assets/drinks/38-blueberry-violet-vodka-fizz-512.avif 512w, assets/drinks/38-blueberry-violet-vodka-fizz-720.avif 720w"><img src="assets/drinks/38-blueberry-violet-vodka-fizz.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Blueberry Violet Vodka Fizz</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/39-pineapple-blue-curacao-vodka-cooler-320.avif 320w, assets/drinks/39-pineapple-blue-curacao-vodka-cooler-512.avif 512w, assets/drinks/39-pineapple-blue-curacao-vodka-cooler-720.avif 720w"><img src="assets/drinks/39-pineapple-blue-curacao-vodka-cooler.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Pineapple Blue Curaçao Vodka Cooler</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><source type="image/avif" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" srcset="assets/drinks/40-pistachio-coffee-vodka-cream-320.avif 320w, assets/drinks/40-pistachio-coffee-vodka-cream-512.avif 512w, assets/drinks/40-pistachio-coffee-vodka-cream-720.avif 720w"><img src="assets/drinks/40-pistachio-coffee-vodka-cream.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></picture><span class="carousel__name">Pistachio Coffee Vodka Cream</span></div></li>
+          </ul>
+        </div>
+        <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Scheda precedente">‹</button>
+        <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Scheda successiva">›</button>
+        <div class="carousel__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
+      </div>
+    </section>
+    <section class="guarantee" aria-labelledby="garanzia-title">
+      <h2 id="garanzia-title" class="section-title">Garanzia di rimborso di 7 giorni</h2>
+      <picture class="responsive-art"><source type="image/avif" sizes="min(74vw, 460px)" srcset="assets/09-garanzia-480.avif 480w, assets/09-garanzia-640.avif 640w"><img src="assets/09-garanzia.webp" alt="" width="640" height="628" loading="lazy" decoding="async"></picture>
+      <p>Se il Kit Completo non fa per te, puoi richiedere il <strong>rimborso integrale entro 7 giorni dall’acquisto</strong>. Accedi al <a href="https://refund.hotmart.com/">portale rimborsi di Hotmart</a> con il numero di transazione che trovi nell’e-mail di conferma e segui le istruzioni.</p>
+    </section>
+    <section class="offer" aria-label="Offerta Kit Completo">
+      <header class="offer__intro">
+        <h2 class="section-title">Non perdere questa occasione! <span class="section-title__accent">312 ricette di cocktail spiegate passo per passo</span></h2>
+        <p>Solo oggi, il Kit Completo è tuo a <strong>19,99&nbsp;€</strong>. Paghi una volta sola e accedi subito alle 312 schede illustrate, all’app e alle 4 guide bonus.</p>
+      </header>
+      <picture class="offer__art">
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/08-offerta-480.avif 480w, assets/08-offerta-800.avif 800w, assets/08-offerta-1058.avif 1058w">
+        <img src="assets/08-offerta.webp" alt="Mockup del Kit Completo. Sconto a tempo limitato. Prezzo di riferimento: 57 euro." width="1058" height="1260" loading="lazy" decoding="async">
+      </picture>
+      <p class="offer__today">Offerta solo oggi <time data-offer-date hidden></time></p>
+      <p class="offer__price"><span class="offer__currency">€</span><span>19</span><span class="offer__cents">,99</span></p>
+      <div class="offer__action">
+        <a class="offer__checkout" href="https://pay.hotmart.com/S108727623L?off=lvzuefsq&amp;checkoutMode=10">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M2 3h3l3 12h11l2-8H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span>SÌ, VOGLIO IL KIT COMPLETO</span>
+        </a>
+      </div>
+    </section>
+    <section class="bonus-guides art-titled" aria-labelledby="bonus-title">
+      <picture>
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/07-guide-bonus-480.avif 480w, assets/07-guide-bonus-800.avif 800w, assets/07-guide-bonus-1058.avif 1058w">
+        <img src="assets/07-guide-bonus.webp" alt="Il Codice della Cristalleria: scegli il bicchiere giusto, il ghiaccio e la temperatura. Operazione Senza Caos: organizza il turno e controlla costi, scorte e margini. I 20 Cocktail per Iniziare: impara le tecniche di base e prepara 20 classici passo dopo passo. Conversazioni da Bartender: fai le domande giuste, consiglia un cocktail e conferma l’ordine. Il bartender chiede: «Ti va un Daiquiri?». La cliente risponde: «Sì, perfetto!»." width="1058" height="1468" loading="lazy" decoding="async">
+      </picture>
+      <header class="art-title art-title--bonuses">
+        <h2 class="section-title" id="bonus-title">Acquista oggi e ricevi <span class="section-title__accent">4 bonus esclusivi</span></h2>
+      </header>
+    </section>
+    <section class="recap art-titled" aria-labelledby="recap-title">
+      <picture>
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/10-riepilogo-480.avif 480w, assets/10-riepilogo-800.avif 800w, assets/10-riepilogo-1058.avif 1058w">
+        <img src="assets/10-riepilogo.webp" alt="312 schede visive di cocktail con ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo. 13 volumi illustrati, dai classici agli analcolici, organizzati per stile. Accesso all’app per barman, per cercare ricette e salvare i preferiti da cellulare o computer. 4 guide bonus su cristalleria, conversazioni al banco, gestione del turno e 20 cocktail per iniziare. Accesso digitale immediato dopo la conferma di Hotmart con l’e-mail dell’acquisto." width="1058" height="1072" loading="lazy" decoding="async">
+      </picture>
+      <header class="art-title art-title--recap">
+        <h2 class="section-title" id="recap-title">Ecco cosa ricevi <span class="section-title__accent">con il Kit Completo</span></h2>
+      </header>
+    </section>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__inner">
+        <h2 id="faq-title" class="section-title">Domande frequenti</h2>
+
+        <details name="faq">
+          <summary>Si paga una volta sola?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Il Kit Completo si acquista con un solo pagamento su Hotmart, senza rinnovi mensili o annuali.</p>
+        </details>
+        <details name="faq">
+          <summary>Posso usarlo dal cellulare al bar?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Sì. Puoi cercare un cocktail dal cellulare e aprire la sua scheda per controllare dosi e passaggi durante il turno. L’app è disponibile anche da computer.</p>
+        </details>
+        <details name="faq">
+          <summary>È un corso con attestato?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Il Kit Completo è un ricettario digitale con schede illustrate e guide pratiche da studiare e consultare. Non rilascia un attestato.</p>
+        </details>
+        <details name="faq">
+          <summary>Come posso chiedere un rimborso?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Puoi richiedere il rimborso integrale entro 7 giorni dall’acquisto. Accedi al <a href="https://refund.hotmart.com/">portale rimborsi di Hotmart</a> e inserisci il numero di transazione che trovi nell’e-mail di conferma.</p>
+        </details>
+        <details name="faq">
+          <summary>Cosa include il Kit Completo?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Ricevi 312 schede visive in 13 volumi illustrati e l’accesso all’app per cercare ricette e salvare i preferiti. Sono incluse 4 guide bonus: Il Codice della Cristalleria, Conversazioni da Bartender, Operazione Senza Caos e I 20 Cocktail per Iniziare.</p>
+        </details>
+        <details name="faq">
+          <summary>Come vengono realizzate le schede dei cocktail?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Prepariamo le schede e le facciamo rivedere da professionisti di fiducia che lavorano in bar, ristoranti, locali sulla spiaggia e durante eventi. Dopo la loro approvazione, pubblichiamo le schede illustrate. Il loro contributo ci aiuta a offrire ricette chiare e facili da seguire.</p>
+        </details>
+        <details name="faq">
+          <summary>Serve esperienza per iniziare?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Puoi partire da zero. Le schede mostrano ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo. La guida ai primi 20 cocktail ti dà un punto di partenza per fare pratica.</p>
+        </details>
+        <details name="faq">
+          <summary>È utile anche se lavoro già al bar?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Sì. Puoi usarlo per ripassare le ricette e consultare dosi, tecniche, bicchieri e guarnizioni. Le guide ti aiutano anche con il servizio e l’organizzazione del turno.</p>
+        </details>
+        <details name="faq">
+          <summary>Come e quando ricevo l’accesso?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Dopo la conferma del pagamento, Hotmart invia le istruzioni di accesso all’indirizzo che hai usato per acquistare. Usa lo stesso indirizzo per creare il tuo account nell’app.</p>
+        </details>
+      </div>
+    </section>
+    <section class="offer" aria-label="Offerta Kit Completo">
+      <header class="offer__intro">
+        <h2 class="section-title">Non perdere questa occasione! <span class="section-title__accent">312 ricette di cocktail spiegate passo per passo</span></h2>
+        <p>Solo oggi, il Kit Completo è tuo a <strong>19,99&nbsp;€</strong>. Paghi una volta sola e accedi subito alle 312 schede illustrate, all’app e alle 4 guide bonus.</p>
+      </header>
+      <picture class="offer__art">
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/08-offerta-480.avif 480w, assets/08-offerta-800.avif 800w, assets/08-offerta-1058.avif 1058w">
+        <img src="assets/08-offerta.webp" alt="Mockup del Kit Completo. Sconto a tempo limitato. Prezzo di riferimento: 57 euro." width="1058" height="1260" loading="lazy" decoding="async">
+      </picture>
+      <p class="offer__today">Offerta solo oggi <time data-offer-date hidden></time></p>
+      <p class="offer__price"><span class="offer__currency">€</span><span>19</span><span class="offer__cents">,99</span></p>
+      <div class="offer__action">
+        <a class="offer__checkout" href="https://pay.hotmart.com/S108727623L?off=lvzuefsq&amp;checkoutMode=10">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M2 3h3l3 12h11l2-8H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span>SÌ, VOGLIO IL KIT COMPLETO</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><strong>Il Barman Rispettato</strong> Prodotto digitale. Pagamento tramite Hotmart.</p>
+  </footer>
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach(carousel => {
+      const viewport = carousel.querySelector('.carousel__viewport');
+      const track = carousel.querySelector('.carousel__track');
+      const progressFill = carousel.querySelector('.carousel__progress-fill');
+      const slides = [...track.children];
+      const count = slides.length;
+      const cycleDuration = 52_000;
+      const cardDuration = cycleDuration / count;
+      const pauseDuration = 6000;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+      function cloneSlide(slide) {
+        const clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.inert = true;
+        return clone;
+      }
+
+      // Keep both neighboring cards visible when the loop or an arrow crosses the seam.
+      const trailingClones = slides.slice(0, 2).map(cloneSlide);
+      const leadingClones = slides.slice(-2).map(cloneSlide);
+      track.prepend(...leadingClones);
+      track.append(...trailingClones);
+
+      const drift = track.animate([], { duration: cycleDuration, iterations: Infinity });
+      const cycleProgress = progressFill.animate(
+        [
+          { transform: 'scaleX(.04)', opacity: 1 },
+          { transform: 'scaleX(1)', opacity: 1 }
+        ],
+        { duration: cycleDuration, iterations: Infinity }
+      );
+      drift.pause();
+      cycleProgress.pause();
+
+      let startX;
+      let cardStep;
+      let visible = false;
+      let manualMove;
+      let pendingTarget;
+      let manualPause;
+
+      function position() {
+        const cardPosition = ((drift.currentTime ?? 0) % cycleDuration) / cardDuration;
+        const wholeCard = Math.round(cardPosition);
+        return Math.abs(cardPosition - wholeCard) < 1e-6 ? wholeCard : cardPosition;
+      }
+
+      function transform(cardPosition) {
+        return 'translate3d(' + (startX - cardPosition * cardStep) + 'px,0,0)';
+      }
+
+      function preloadNearby(cardPosition) {
+        const index = Math.floor(cardPosition) + leadingClones.length;
+        for (const offset of [-1, 0, 1, 2]) {
+          const image = track.children[index + offset]?.querySelector('img');
+          if (image) image.loading = 'eager';
+        }
+      }
+
+      function updatePlayback() {
+        const canDrift = visible && !document.hidden && !reducedMotion.matches && !manualMove && !manualPause;
+        if (!canDrift) {
+          drift.pause();
+          cycleProgress.pause();
+        } else if (drift.playState !== 'running') {
+          cycleProgress.currentTime = drift.currentTime;
+          drift.play();
+          cycleProgress.play();
+        }
+      }
+
+      function settleMove(pause = true) {
+        if (!manualMove) return;
+        const animation = manualMove;
+        animation.onfinish = null;
+        manualMove = undefined;
+        animation.cancel();
+        drift.currentTime = ((pendingTarget % count + count) % count) * cardDuration;
+        pendingTarget = undefined;
+
+        if (pause && !reducedMotion.matches) {
+          const pauseProgress = progressFill.animate(
+            [
+              { transform: 'scaleX(.04)', opacity: 0, offset: 0 },
+              { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
+              { transform: 'scaleX(1)', opacity: 1, offset: 1 }
+            ],
+            { duration: pauseDuration, fill: 'both' }
+          );
+          manualPause = pauseProgress;
+          pauseProgress.onfinish = () => {
+            if (manualPause !== pauseProgress) return;
+            pauseProgress.cancel();
+            manualPause = undefined;
+            cycleProgress.currentTime = drift.currentTime;
+            updatePlayback();
+          };
+        } else {
+          cycleProgress.currentTime = drift.currentTime;
+        }
+        updatePlayback();
+      }
+
+      function updateLayout() {
+        const first = slides[0].getBoundingClientRect();
+        const firstRepeat = trailingClones[0].getBoundingClientRect();
+        startX = (viewport.clientWidth - first.width) / 2 - (first.left - track.getBoundingClientRect().left);
+        cardStep = (firstRepeat.left - first.left) / count;
+        drift.effect.setKeyframes([{ transform: transform(0) }, { transform: transform(count) }]);
+        settleMove();
+      }
+
+      function move(direction) {
+        // Complete an in-flight step before starting the next one. Every click counts.
+        settleMove(false);
+        manualPause?.cancel();
+        manualPause = undefined;
+        drift.pause();
+        cycleProgress.pause();
+        cycleProgress.currentTime = 0;
+
+        const current = position();
+        const target = direction > 0 ? Math.floor(current) + 1 : Math.ceil(current) - 1;
+        preloadNearby(target);
+
+        if (reducedMotion.matches) {
+          drift.currentTime = ((target % count + count) % count) * cardDuration;
+          cycleProgress.currentTime = drift.currentTime;
+          updatePlayback();
+          return;
+        }
+
+        pendingTarget = target;
+        const animation = track.animate(
+          [{ transform: transform(current) }, { transform: transform(target) }],
+          { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }
+        );
+        manualMove = animation;
+        animation.onfinish = () => {
+          if (manualMove === animation) settleMove();
+        };
+      }
+
+      carousel.querySelector('.carousel__arrow--prev').addEventListener('click', () => move(-1));
+      carousel.querySelector('.carousel__arrow--next').addEventListener('click', () => move(1));
+      document.addEventListener('visibilitychange', updatePlayback);
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
+          manualPause?.cancel();
+          manualPause = undefined;
+          settleMove(false);
+          cycleProgress.currentTime = drift.currentTime;
+        }
+        updatePlayback();
+      });
+      new ResizeObserver(updateLayout).observe(viewport);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) preloadNearby(position());
+        updatePlayback();
+      }, { threshold: .25 }).observe(carousel);
+      updateLayout();
+    });
+    (() => {
+      const section = document.querySelector('[data-app-preview]');
+      const screens = [...section.querySelectorAll('.app-phone__screen img')];
+      const annotations = [...section.querySelectorAll('.app-phone__annotation')];
+      const dots = [...section.querySelectorAll('.app-section__dots button')];
+      const caption = section.querySelector('[data-app-caption]');
+      const progressFill = section.querySelector('.app-section__progress .carousel__progress-fill');
+      const captions = [
+        'Sfoglia il ricettario nell’app e scopri le schede visive organizzate per volume, con i cocktail sempre a portata di mano quando sei al bancone.',
+        'Digita il nome del cocktail nella ricerca e trova subito la scheda giusta, senza dover cercare tra video e ricette diverse durante il servizio.',
+        'Salva i cocktail che consulti più spesso tra i preferiti e ritrovali in pochi tocchi quando arrivano nuovi ordini.',
+        'Apri ogni scheda per consultare ingredienti, dosi, bicchiere, ghiaccio e preparazione passo dopo passo, così puoi preparare il drink con più sicurezza.',
+        'Apri le guide pratiche direttamente nell’app e consulta il Codice della Cristalleria per scegliere bicchieri, ghiaccio e strumenti con più chiarezza.',
+        'Crea il tuo account con la stessa email usata per l’acquisto, oppure accedi se ne hai già uno, e consulta il ricettario dall’app.',
+        'Se hai già un account, inserisci email e password per tornare al ricettario e riprendere la consultazione delle tue schede salvate.'
+      ];
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let current = 0;
+      let visible = false;
+      let timer;
+      let progressAnimation;
+      let nextDelay = 3800;
+
+      function schedule() {
+        clearTimeout(timer);
+        progressAnimation?.cancel();
+        progressFill.style.opacity = reducedMotion.matches ? '1' : '0';
+        progressFill.style.transform = reducedMotion.matches ? 'scaleX(1)' : 'scaleX(.04)';
+        if (visible && !document.hidden && !reducedMotion.matches) {
+          progressAnimation = progressFill.animate(
+            [
+              { transform: 'scaleX(.04)', opacity: 0, offset: 0 },
+              { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
+              { transform: 'scaleX(1)', opacity: 1, offset: 1 }
+            ],
+            { duration: nextDelay, easing: 'linear', fill: 'forwards' }
+          );
+          timer = setTimeout(() => show((current + 1) % screens.length), nextDelay);
+        }
+      }
+
+      function show(next, manual = false) {
+        current = next;
+        nextDelay = manual ? 6000 : 3800;
+        screens.forEach((screen, index) => {
+          screen.classList.toggle('is-active', index === current);
+          screen.setAttribute('aria-hidden', index === current ? 'false' : 'true');
+        });
+        annotations.forEach(annotation => annotation.classList.toggle('is-active', Number(annotation.dataset.annotationIndex) === current));
+        dots.forEach((dot, index) => dot.setAttribute('aria-current', index === current ? 'true' : 'false'));
+        caption.textContent = captions[current];
+        schedule();
+      }
+
+      dots.forEach((dot, index) => dot.addEventListener('click', () => show(index, true)));
+      section.querySelector('.app-phone__arrow--prev').addEventListener('click', () => show((current - 1 + screens.length) % screens.length, true));
+      section.querySelector('.app-phone__arrow--next').addEventListener('click', () => show((current + 1) % screens.length, true));
+      document.addEventListener('visibilitychange', schedule);
+      reducedMotion.addEventListener('change', schedule);
+      new IntersectionObserver(entries => {
+        const entered = entries[0].isIntersecting;
+        const wasVisible = visible;
+        visible = entered;
+        if (entered && !wasVisible) show(0);
+        else schedule();
+      }, { threshold: .15 }).observe(section);
+    })();
+    (() => {
+      const dates = document.querySelectorAll('[data-offer-date]');
+      const formatter = new Intl.DateTimeFormat('it-IT', {
+        timeZone: 'Europe/Rome',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      });
+      const updateDate = () => {
+        const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+        const isoDate = `${parts.year}-${parts.month}-${parts.day}`;
+        const displayDate = `${parts.day}/${parts.month}/${parts.year}`;
+        dates.forEach(date => {
+          if (date.dateTime === isoDate) return;
+          date.dateTime = isoDate;
+          date.textContent = displayDate;
+          date.hidden = false;
+        });
+      };
+      updateDate();
+      window.addEventListener('pageshow', updateDate);
+      document.addEventListener('visibilitychange', updateDate);
+      window.setInterval(updateDate, 60_000);
+    })();
+  </script>
+</body>
+</html>
