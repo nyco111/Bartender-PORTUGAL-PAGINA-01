@@ -860,7 +860,20 @@ function apresentarPrecos(){
 .volumes-section img{display:block;width:100%;height:auto;}
 
     main picture.responsive-art { display: contents; }
-  </style>
+
+/* The supplied cover sits over the notebook in the hero artwork. */
+.hero-artwork { position: relative; }
+.hero-image .hero-book-overlay {
+  position: absolute;
+  left: 20%;
+  top: 62.15%;
+  width: 43.47%;
+  height: 34.21%;
+  max-width: none;
+  clip-path: polygon(0 0, 100% 0, 100% 35.5%, 89% 35.5%, 89% 100%, 0 100%);
+  pointer-events: none;
+}
+</style>
 <script>
 function iniciarCarrosseis(){document.querySelectorAll('[data-carousel]').forEach(carousel => {
       const viewport = carousel.querySelector('.carousel__viewport');
@@ -1120,7 +1133,10 @@ function iniciarData(){
   <main aria-label="Apresentação do Kit Completo Bartender de Respeito">
     <section class="hero-image art-titled" aria-labelledby="hero-title">
       <h1 id="hero-title">312 fichas visuais de cocktails e uma app para consultar receitas em 5 segundos atrás do balcão</h1>
+      <div class="hero-artwork">
       <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/01-hero-480.avif 480w, assets/01-hero-800.avif 800w, assets/01-hero-1058.avif 1058w"><img src="assets/01-hero.webp" alt="Bartender de Respeito, 312 fichas visuais de cocktails, app, caderno e receituário digital em português." width="1058" height="1487" fetchpriority="high"></picture>
+      <img class="hero-book-overlay" src="assets/caderno-kit-completo.webp" alt="" aria-hidden="true" width="1254" height="1254" decoding="async">
+</div>
     </section>
     <div class="art-titled">
       <div class="pain-copy"><picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/02-dores-480.avif 480w, assets/02-dores-800.avif 800w, assets/02-dores-1058.avif 1058w"><img src="assets/02-dores.webp" fetchpriority="low" loading="lazy" decoding="async" alt="Situações atrás do balcão em que o kit te pode ajudar." width="1058" height="2726"></picture></div>
