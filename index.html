@@ -1,203 +1,1369 @@
 <!doctype html>
-<html lang="pt-PT">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8dfc6">
-  <meta name="description" content="Conheça o kit Um Bartender Respeitado. 312 fichas ilustradas de cocktails, aplicação de consulta e quatro guias práticos.">
-  <meta property="og:title" content="Um Bartender Respeitado — Kit Completo">
-  <meta property="og:description" content="312 fichas ilustradas de cocktails e quatro guias práticos para consultar ao balcão.">
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fce2ca">
+<meta name="description" content="Bartender de Respeito: 312 fichas ilustradas de cocktails em 13 volumes, aplicação e 4 guias bónus.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Bartender de Respeito — Kit Completo">
+<meta property="og:description" content="312 fichas ilustradas de cocktails, aplicação e 4 guias bónus.">
+<link rel="icon" href="favicon.ico"><link rel="preload" as="image" href="assets/01-hero.webp">
+<title>Bartender de Respeito — Kit Completo</title>
+<style> injetado, não por classe no <html>: não mexe no que o React hidrata.
+  var hide = document.createElement('style');
+  hide.textContent = 'html{visibility:hidden}';
+  document.head.appendChild(hide);
+  function show() { if (hide.parentNode) hide.parentNode.removeChild(hide); }
+  setTimeout(show, 2500);
+  window.genieCountry()
+    .then(function (d) { (d && d.country === 'BR') ? go() : show(); })
+    .catch(show);
+})();</script>
+  <meta name="theme-color" content="#fce2ca">
+  <meta name="description" content="Il Barman Rispettato è un kit digitale con 312 schede illustrate di cocktail in 13 volumi. Include l’app per consultare le ricette e 4 guide bonus.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_PT">
-  <meta property="og:image" content="assets/imagens/kit-bartender.webp">
-  <title>Um Bartender Respeitado — Kit Completo</title>
-  <link rel="icon" href="assets/imagens/garantia.webp">
-  <link rel="stylesheet" href="css/estilos.css">
-  <script src="js/config.js" defer></script>
-  <script src="js/pagina.js" defer></script>
-</head>
-<body>
-  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
-  <main id="conteudo">
-    <section class="hero secao" aria-labelledby="titulo">
-      <div class="limite centro">
-        <p class="sobretitulo">Um Bartender Respeitado · Kit digital</p>
-        <h1 id="titulo">312 fichas ilustradas de cocktails <span>e uma aplicação de consulta</span></h1>
-        <p class="abertura">Encontre a receita em segundos. Consulte ingredientes, doses, copo, gelo e preparação com a ajuda de fichas visuais e quatro guias práticos.</p>
-        <div class="hero-arte"><img src="assets/imagens/kit-bartender.webp" width="1478" height="1064" fetchpriority="high" alt="Um Bartender Respeitado, com o kit de fichas ilustradas, a aplicação e quatro bónus"></div>
-        <a class="botao" href="#oferta">Conhecer a oferta <span aria-hidden="true">→</span></a>
-        <p class="nota">Produto digital · Consulta no telemóvel e no computador</p>
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://www.ilbarmanrispettato.site/">
+  <meta property="og:title" content="Il Barman Rispettato — Kit Completo">
+  <meta property="og:description" content="Il Barman Rispettato è un kit digitale con 312 schede illustrate di cocktail in 13 volumi. Include l’app per consultare le ricette e 4 guide bonus.">
+  <link rel="alternate" type="text/plain" hreflang="it" href="/testo-pagina-vendita.txt">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
+  <title>Barman Rispettato — Kit Completo</title>
+  <style>
+    @font-face {
+      font-family: Anton;
+      src: url("assets/anton-latin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --heading-font: Anton, Impact, "Arial Narrow", sans-serif;
+      --heading-brown: #743b13;
+      --heading-amber: linear-gradient(180deg, #be6e12 14%, #ab5809 54%, #803b09 94%);
+      --offer-background: linear-gradient(90deg, #f7d7b7, #fce0c3 16%, #ffebd8 50%, #fce0c3 84%, #f7d7b7);
+      --offer-join-tint: rgb(202 118 45 / .23);
+      --preview-background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
+      --reviews-intro-background: linear-gradient(90deg, #fde8d2, #fff3e3 50%, #fde8d2);
+    }
+    * { box-sizing: border-box; }
+    html { background: #fce2ca; }
+    body { margin: 0; min-width: 280px; }
+    main, .site-footer { width: 100%; max-width: 1058px; margin: 0 auto; }
+    main { container-type: inline-size; }
+    .section-title {
+      margin: 0;
+      color: var(--heading-brown);
+      font: 400 var(--heading-size, clamp(21px, 7.6cqw, 80px))/1.12 var(--heading-font);
+      text-align: center;
+      text-wrap: balance;
+    }
+    .section-title span { display: block; }
+    @supports (background-clip: text) {
+      .section-title__accent {
+        background: var(--heading-amber);
+        background-clip: text;
+        color: transparent;
+      }
+    }
+    @media (forced-colors: active) {
+      .section-title__accent { background: none; color: CanvasText; }
+    }
+    .section-kicker {
+      margin: 0 0 .45em;
+      color: var(--heading-brown);
+      font: 400 clamp(16px, 4.5cqw, 42px)/1.1 var(--heading-font);
+      letter-spacing: .025em;
+      text-transform: uppercase;
+    }
+    .art-titled { position: relative; }
+    .art-titled picture, .art-titled img { display: block; width: 100%; height: auto; }
+    .art-title {
+      --art-fade-top: 2.6cqw;
+      --art-fade-bottom: 2.6cqw;
+      position: absolute;
+      inset: var(--art-start) 0 auto;
+      height: calc(var(--art-end) - var(--art-start));
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding-inline: 3%;
+      text-align: center;
+    }
+    .art-title::before {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--art-fade-top)) 0 calc(-1 * var(--art-fade-bottom));
+      background: var(--art-background, linear-gradient(90deg, #f9dabb, #ffead5 50%, #f9dabb));
+      mask-image: linear-gradient(transparent, #000 var(--art-fade-top), #000 calc(100% - var(--art-fade-bottom)), transparent);
+    }
+    .art-title > * { position: relative; }
+    .art-title--hero {
+      --art-start: 13.7cqw;
+      --art-end: 37cqw;
+      --art-fade-top: 1.4cqw;
+      --art-fade-bottom: .6cqw;
+      --heading-size: 10cqw;
+      --art-background: linear-gradient(90deg, #f8d8bd, #fcebdc 28%, #fef0e3 50%, #fceadd 72%, #f3ceb1);
+    }
+    .art-title--hero::before {
+      /* End the fade in the gap above the subtitle in the artwork. */
+      inset-block-end: 1cqw;
+    }
+    .art-title--pain {
+      --art-start: 9.8cqw;
+      --art-end: 20.2cqw;
+      --art-fade-bottom: 1.35cqw;
+      --heading-size: 7.1cqw;
+      --art-background: linear-gradient(90deg, #ffe5c2, #feedda 50%, #ffe6c1);
+    }
+    .pain-copy-crop {
+      height: 128cqw;
+      overflow: hidden;
+    }
+    .pain-scene {
+      position: relative;
+      isolation: isolate;
+    }
+    .pain-scene__blend {
+      display: block;
+      position: absolute;
+      z-index: 2;
+      inset: -6cqw 0 auto;
+      height: 20cqw;
+      background: linear-gradient(90deg, #f8d8b3 0%, #fde0c2 10%, #fdedd6 50%, #fce1c3 90%, #f9d1ab 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 30%, #000 33%, rgb(0 0 0 / .78) 40%, rgb(0 0 0 / .32) 47%, rgb(0 0 0 / .08) 55%, transparent 72%);
+      mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, #000 30%, #000 33%, rgb(0 0 0 / .78) 40%, rgb(0 0 0 / .32) 47%, rgb(0 0 0 / .08) 55%, transparent 72%);
+      pointer-events: none;
+    }
+    .art-titled--benefits { top: -0.1px; }
+    .art-title--benefits {
+      --art-start: 16cqw;
+      --art-end: 35cqw;
+      --art-fade-top: 1.5cqw;
+      --art-fade-bottom: 1.4cqw;
+      --heading-size: 7.7cqw;
+      --art-background: radial-gradient(ellipse at 50% 85%, #fceadb 10%, #fee4c9 62%, #fbd5b2);
+    }
+    .volumes-panel { background: var(--preview-background); }
+    .volumes-panel img {
+      mask-image: linear-gradient(#000 calc(100% - 2.7cqw), transparent);
+    }
+    .art-title--volumes {
+      --art-start: 0cqw;
+      --art-end: 27.9cqw;
+      --art-fade-top: 0px;
+      --art-fade-bottom: 3cqw;
+      --art-background: linear-gradient(90deg, #ffe0c0, #fdddbd 5%, #fde6cc 25%, #fde8cf 50%, #fde6cc 75%, #fcdbb8 95%, #ffdfbb);
+      padding-top: 2cqw;
+    }
+    .art-title--preview {
+      --art-start: 2.6cqw;
+      --art-end: 30.5cqw;
+      --art-background: var(--preview-background);
+    }
+    .art-title--reviews {
+      --art-start: 7.1cqw;
+      --art-end: 28cqw;
+      --art-background: var(--reviews-intro-background);
+    }
+    .art-title--more {
+      --art-start: 3cqw;
+      --art-end: 29.2cqw;
+      --art-background: linear-gradient(#f4e7db, transparent 55%), radial-gradient(ellipse at 50% 90%, #fde8cf 15%, #fde6cc 55%, #ffdfbf);
+    }
+    .art-title--bonuses {
+      --art-start: 2.1cqw;
+      --art-end: 16.6cqw;
+      --heading-size: 6.25cqw;
+      --art-background: transparent;
+    }
+    .art-title--recap {
+      --art-start: 5.2cqw;
+      --art-end: 19.1cqw;
+      --heading-size: 6.05cqw;
+      --art-background: radial-gradient(ellipse at 50% 100%, #ffe9d1 10%, #f5d4b4 62%, #e9bf97);
+    }
+    .preview-panel {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 38%;
+      background: var(--preview-background);
+    }
+    .carousel {
+      position: absolute;
+      top: min(49.6vw, 525px);
+      right: 0;
+      bottom: 1%;
+      left: 0;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .carousel__viewport { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .carousel__viewport::before, .carousel__viewport::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      bottom: 0;
+      width: 18%;
+      pointer-events: none;
+    }
+    .carousel__viewport::before {
+      left: 0;
+      background: linear-gradient(90deg, #fbd9bc 0%, rgba(251, 217, 188, 0) 100%);
+    }
+    .carousel__viewport::after {
+      right: 0;
+      background: linear-gradient(270deg, #fbd9bc 0%, rgba(251, 217, 188, 0) 100%);
+    }
+    .carousel__track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: max-content;
+      height: 100%;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      will-change: transform;
+    }
+    .carousel__card { flex: 0 0 auto; width: min(64.8vw, 680px); aspect-ratio: 2 / 3; }
+    .carousel__face {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 5px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 14px;
+      background: #fff6e9;
+      box-shadow: 0 8px 24px rgba(99, 44, 6, .22);
+    }
+    .carousel__arrow:focus-visible {
+      outline: 3px solid #663408;
+      outline-offset: 2px;
+    }
+    .carousel__card img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
+    .carousel__card--wide img { width: 106.2%; height: 106.2%; transform: translate(-2.92%, -2.92%); }
+    .carousel__name {
+      position: absolute;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      inset: auto 5px 5px;
+      min-height: 27%;
+      padding: 22% 10px 12px;
+      color: #fff;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, .8) 48%, rgba(0, 0, 0, .98) 100%);
+      border-radius: 0 0 9px 9px;
+      font: 400 clamp(14px, 2.4vw, 25px)/1.05 Impact, "Arial Narrow", sans-serif;
+      letter-spacing: .02em;
+      text-align: center;
+      text-shadow: 0 1px 3px #000;
+      text-transform: uppercase;
+    }
+    .carousel__arrow {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 50%;
+      background: rgba(141, 73, 10, .86);
+      color: white;
+      font: 36px/36px Arial, sans-serif;
+      transform: translateY(-50%);
+      cursor: pointer;
+    }
+    .carousel__arrow--prev { left: 14px; }
+    .carousel__arrow--next { right: 14px; }
+    .carousel__arrow::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 96px;
+      height: 96px;
+      transform: translateY(-50%);
+    }
+    .carousel__arrow--prev::before,
+    .app-phone__arrow--prev::before { left: -4px; }
+    .carousel__arrow--next::before,
+    .app-phone__arrow--next::before { right: -4px; }
+    .carousel__progress {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      bottom: 18px;
+      width: min(32%, 300px);
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 241, 217, .9);
+      background: #804414;
+      box-shadow: 0 3px 10px rgba(87, 40, 8, .36), 0 0 0 3px rgba(255, 250, 238, .22);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .carousel__progress-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ffe19a, #ffb12c 65%, #f1870c);
+      opacity: 0;
+      transform: scaleX(.04);
+      transform-origin: left center;
+    }
+    .app-section {
+      min-height: 1050px;
+      padding: 80px 28px 90px;
+      background: #fbd9bc url('assets/app/section-bg.webp') center top / 100% 2px repeat-y;
+      text-align: center;
+    }
+    .social-proof {
+      margin-block-start: clamp(-32px, -3cqw, -12px);
+      background: #f6e7da;
+    }
+    .social-proof > .art-titled { background: var(--reviews-intro-background); }
+    .social-proof > .art-titled img {
+      mask-image: linear-gradient(transparent 9cqw, #000 25cqw);
+    }
+    .social-proof picture { display: block; }
+    .social-proof img { display: block; width: 100%; height: auto; }
+    .art-join {
+      display: block;
+      position: relative;
+      height: 0;
+      --join-bg: #f8e6d8;
+      --join-before: 2.2%;
+      --join-after: 1.15%;
+    }
+    .art-join::before, .art-join::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset-inline: 0;
+      background: var(--join-bg);
+      pointer-events: none;
+    }
+    .art-join::before {
+      bottom: 100%;
+      padding-top: var(--join-before);
+      mask-image: linear-gradient(transparent, rgb(0 0 0 / 12%) 24%, rgb(0 0 0 / 82%) 72%, #000 95%);
+    }
+    .art-join::after {
+      top: 0;
+      padding-top: var(--join-after);
+      mask-image: linear-gradient(#000 5%, rgb(0 0 0 / 82%) 28%, rgb(0 0 0 / 12%) 76%, transparent);
+    }
+    .art-join--proof {
+      --join-bg: linear-gradient(90deg, #fbe0c6, #fee8d3 50%, #fbe0c6);
+      --join-before: clamp(48px, 8cqw, 84px);
+      height: clamp(44px, 13cqw, 138px);
+      background: var(--reviews-intro-background);
+    }
+    .art-join--proof::before {
+      mask-image: linear-gradient(transparent, rgb(0 0 0 / .25) 35%, rgb(0 0 0 / .8) 75%, #000);
+    }
+    .art-join--proof::after {
+      height: 100%;
+      padding-top: 0;
+      mask-image: linear-gradient(#000, rgb(0 0 0 / .8) 22%, rgb(0 0 0 / .3) 53%, transparent 85%);
+    }
+    .social-proof > .art-titled + .art-join {
+      height: clamp(34px, 6cqw, 64px);
+      background: linear-gradient(90deg, #f5e7da, #f8eadc 50%, #f5e7da);
+    }
+    .social-proof > .art-titled + .art-join::before {
+      inset: 0;
+      height: 100%;
+      padding: 0;
+      background: linear-gradient(90deg, #f2d6c7, #f7decc 50%, #f5d9c9);
+      mask-image: linear-gradient(transparent, #000);
+    }
+    .social-proof > .art-titled + .art-join::after { display: none; }
+    .social-proof > .art-join--luca {
+      height: clamp(30px, 6cqw, 64px);
+      background: linear-gradient(90deg, #efded6, #f0ddd4 50%, #f0dfd7);
+    }
+    .social-proof > .art-join--luca::before {
+      inset: 0;
+      height: 100%;
+      padding: 0;
+      background: linear-gradient(90deg, #eed9ce, #efd8cb 50%, #f0dbcf);
+      mask-image: linear-gradient(transparent, #000);
+    }
+    .social-proof > .art-join--luca::after { display: none; }
+    .preview-panel--more::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: clamp(50px, 11vw, 128px);
+      background: var(--offer-background);
+      mask-image: linear-gradient(transparent, #000 98%);
+      pointer-events: none;
+    }
+    .preview-panel--more .carousel { z-index: 1; }
+    .preview-panel--more .carousel__viewport::before,
+    .preview-panel--more .carousel__viewport::after {
+      width: min(8%, 64px);
+      opacity: .7;
+      mask-image: linear-gradient(#000 calc(100% - 32px), transparent);
+    }
+    .art-join--offer {
+      height: clamp(40px, 8cqw, 85px);
+      background: linear-gradient(90deg, #f1dbd3, #f2ddd2 50%, #f3ded3);
+    }
+    .art-join--offer::before {
+      inset: 0;
+      height: 100%;
+      padding: 0;
+      background: linear-gradient(90deg, #f4e7de, #f2e4d8 50%, #f5e7de);
+      mask-image: linear-gradient(transparent, #000);
+    }
+    .art-join--offer::after { display: none; }
+    .faq, .site-footer { font-family: Arial, sans-serif; }
+    .faq {
+      position: relative;
+      background: linear-gradient(90deg, #f0c79f, #f7dabb 20%, #f9e0c2 30%, #ffe9d2 50%, #f9e0c3 70%, #f7dabb 80%, #f1c79f);
+      padding: clamp(34px, 6vw, 68px) clamp(16px, 5vw, 58px) clamp(30px, 5vw, 54px);
+      color: #34251c;
+    }
+    .faq::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: clamp(20px, 4.5vw, 45px);
+      background: var(--offer-background);
+      mask-image: linear-gradient(transparent, #000);
+      pointer-events: none;
+    }
+    .site-footer {
+      padding: 8px 16px clamp(21px, 4vw, 40px);
+      background: linear-gradient(var(--offer-join-tint), transparent 44px), var(--offer-background);
+      color: #5d3d2a;
+      font-size: clamp(13px, 1.6vw, 15px);
+      line-height: 1.5;
+      text-align: center;
+    }
+    .site-footer p { margin: 0; }
+    .site-footer strong { display: block; color: var(--heading-brown); }
+    .faq__inner { max-width: 820px; margin: 0 auto; }
+    .faq h2 {
+      margin: 0 0 clamp(18px, 4vw, 34px);
+      --heading-size: clamp(28px, 5.8cqw, 61px);
+    }
+    .faq details {
+      border: 1px solid #fff5e7;
+      border-radius: 15px;
+      background: linear-gradient(#fff4e4, #ffead2);
+      box-shadow: 0 2px 5px #7b451923;
+    }
+    .faq details + details { margin-top: 10px; }
+    .faq summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: clamp(12px, 2.5vw, 20px) clamp(13px, 2.9vw, 24px);
+      border-radius: 14px;
+      color: #50280e;
+      font-size: clamp(16px, 2.5cqw, 23px);
+      font-weight: 700;
+      line-height: 1.3;
+      list-style: none;
+      cursor: pointer;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary:focus-visible { outline: 2px solid #80410d; outline-offset: -4px; }
+    .faq__chevron {
+      display: grid;
+      place-items: center;
+      flex: 0 0 29px;
+      height: 29px;
+      border-radius: 7px;
+      background: #f1d4ae;
+    }
+    .faq__chevron::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border: solid #80410d;
+      border-width: 0 2px 2px 0;
+      transform: translateX(-1px) rotate(-45deg);
+      transition: transform 230ms ease;
+    }
+    .faq details[open] .faq__chevron::before { transform: translateY(-1px) rotate(45deg); }
+    .faq__answer {
+      margin: 0;
+      padding: 0 clamp(13px, 2.9vw, 24px) clamp(15px, 2.5vw, 22px);
+      font-size: clamp(15px, 2.1vw, 19px);
+      line-height: 1.55;
+    }
+    .faq__answer a { color: #80410d; font-weight: 700; text-underline-offset: .16em; }
+    .faq details[open] .faq__answer { animation: faq-answer-in 240ms ease-out both; }
+    @keyframes faq-answer-in {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+      .faq { interpolate-size: allow-keywords; }
+      .faq details::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 240ms ease, content-visibility 240ms allow-discrete;
+      }
+      .faq details[open]::details-content { block-size: auto; }
+    }
+    .guarantee {
+      padding: clamp(22px, 5vw, 48px) 0 clamp(25px, 5vw, 48px);
+      background: var(--offer-background);
+      text-align: center;
+    }
+    .guarantee h2, .guarantee p { width: calc(100% - 36px); }
+    .guarantee h2 {
+      margin: 0 auto clamp(12px, 2.5vw, 25px);
+      max-width: 820px;
+      --heading-size: clamp(25px, 5.1cqw, 52px);
+    }
+    .guarantee img {
+      display: block;
+      width: min(74%, 460px);
+      height: auto;
+      margin: 0 auto;
+    }
+    .guarantee p {
+      max-width: 650px;
+      margin: clamp(13px, 3vw, 23px) auto 0;
+      color: #34251c;
+      font: 400 clamp(15px, 2.4vw, 22px)/1.5 Arial, sans-serif;
+    }
+    .guarantee a { color: #80410d; font-weight: 700; text-underline-offset: .16em; }
+    .offer {
+      text-align: center;
+      background: #ffe5ce var(--offer-background);
+    }
+    .offer__intro {
+      display: grid;
+      align-content: center;
+      gap: clamp(10px, 2.4cqw, 25px);
+      min-height: 36.5cqw;
+      padding: clamp(19px, 4.5cqw, 48px) 5% clamp(12px, 2.7cqw, 28px);
+    }
+    .offer__intro p {
+      max-width: 25em;
+      margin: 0 auto;
+      color: #34251c;
+      font: 400 clamp(13px, 3.4cqw, 36px)/1.32 Arial, sans-serif;
+      text-wrap: balance;
+    }
+    .offer__intro strong { white-space: nowrap; }
+    .offer picture, .offer img { display: block; }
+    .offer img { width: 100%; height: auto; }
+    .offer__art { overflow: hidden; }
+    .offer__art img { margin-top: -36.5cqw; }
+    .offer__today {
+      width: fit-content;
+      margin: clamp(9px, 2vw, 20px) auto clamp(5px, 1vw, 11px);
+      padding: .42em 0;
+      color: #952719;
+      font: 800 clamp(16px, 4.5vw, 36px)/1.22 Arial, sans-serif;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    .offer__today time {
+      display: block;
+      margin-top: .13em;
+      font-size: 1.08em;
+      font-variant-numeric: tabular-nums;
+      text-decoration: underline;
+      text-underline-offset: .16em;
+    }
+    .offer__today time[hidden] { display: none; }
+    .offer__price {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      margin: 0;
+      color: #008000;
+      font: 400 clamp(59px, 16cqw, 170px)/1.05 var(--heading-font);
+      white-space: nowrap;
+    }
+    .offer__price .offer__currency { margin-right: .22em; font-size: .44em; }
+    .offer__price .offer__cents { font-size: .52em; }
+    .offer__action {
+      padding: clamp(8px, 1.5vw, 16px) 0 clamp(72px, 11vw, 118px);
+      background: linear-gradient(180deg, transparent, rgb(202 118 45 / .07) 48%, var(--offer-join-tint))
+        center bottom / 100% clamp(32px, 5vw, 54px) no-repeat;
+    }
+    .offer:has(+ .bonus-guides) .offer__action {
+      padding-bottom: clamp(104px, 15vw, 164px);
+      background: linear-gradient(transparent, rgb(202 118 45 / .17) 55%, transparent)
+        center bottom clamp(12px, 2cqw, 24px) / 100% clamp(36px, 5.5vw, 62px) no-repeat;
+    }
+    .bonus-guides {
+      background: var(--offer-background);
+    }
+    .bonus-guides img {
+      mask-image: linear-gradient(transparent 16.5cqw, #000 18cqw);
+    }
+    .offer__checkout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(9px, 2.5vw, 19px);
+      width: min(92%, 740px);
+      min-height: clamp(84px, 10vw, 118px);
+      margin: 0 auto;
+      padding: clamp(17px, 2.4vw, 27px) 16px;
+      border: 1px solid #177c2b;
+      border-radius: 999px;
+      box-shadow: inset 0 -3px #0e522740, 0 8px 19px -8px #16401f80;
+      background: #12752c linear-gradient(180deg, #469e54, #197c31 37%, #096d29 60%, #0bb32a);
+      background-size: 100% 155%;
+      background-position: center 43%;
+      color: #fff;
+      font: 800 clamp(19px, 5.6vw, 39px)/1.15 Arial, sans-serif;
+      text-decoration: none;
+      animation: offer-checkout-pulse 2.2s ease-in-out infinite;
+    }
+    .offer__checkout svg { width: 1.12em; height: 1.12em; flex-shrink: 0; }
+    .offer__checkout:hover { filter: brightness(1.07); }
+    @keyframes offer-checkout-pulse {
+      0%, 100% {
+        background-position: center 0%;
+        transform: translateY(0);
+        box-shadow: inset 0 -3px #0e522740, 0 8px 19px -8px #16401f80, 0 0 0 2px #168b344a;
+      }
+      50% {
+        background-position: center 100%;
+        transform: translateY(-1px) scale(1.015);
+        box-shadow: inset 0 -3px #0e522740, 0 12px 23px -8px #17652b89, 0 0 0 clamp(7px, 3vw, 13px) #168b3447;
+      }
+    }
+    .offer__checkout:focus-visible { outline: 3px solid #653615; outline-offset: 4px; }
+    .app-section__intro {
+      max-width: 30em;
+      margin: .65em auto 0;
+      color: #34251c;
+      font: 400 clamp(15px, 2.7cqw, 27px)/1.35 Arial, sans-serif;
+    }
+    .app-section__intro::before {
+      content: "";
+      display: block;
+      width: 85%;
+      height: 1px;
+      margin: 0 auto .65em;
+      background: linear-gradient(90deg, transparent, #b66a20, transparent);
+    }
+    .app-phone {
+      position: relative;
+      width: min(42vw, 384px);
+      min-width: 270px;
+      margin: 54px auto 0;
+      padding: 8px;
+      border: 6px solid #1e1b18;
+      border-radius: 43px;
+      background: #0b0b0a;
+      box-shadow: 0 22px 40px rgba(87, 42, 9, .32), inset 0 0 0 1px #696057;
+    }
+    .app-phone::before {
+      content: '';
+      position: absolute;
+      top: 18%;
+      right: -9px;
+      width: 3px;
+      height: 11%;
+      border-radius: 0 3px 3px 0;
+      background: #37322c;
+    }
+    .app-phone__screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 366 / 793;
+      overflow: hidden;
+      border-radius: 30px;
+      background: #f4efe7;
+    }
+    .app-phone__screen img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 650ms ease;
+    }
+    .app-phone__screen img.is-active { z-index: 1; opacity: 1; }
+    .app-phone__annotation {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 500ms ease;
+    }
+    .app-phone__annotation.is-active { opacity: 1; }
+    .app-phone__annotation path {
+      fill: none;
+      stroke: #ef332c;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .app-phone__arrow--prev { left: -22px; }
+    .app-phone__arrow--next { right: -22px; }
+    .app-section__caption {
+      max-width: 790px;
+      min-height: 4.2em;
+      margin: 22px auto 7px;
+      color: #63380f;
+      font: 700 clamp(20px, 2.7vw, 27px)/1.28 Arial, sans-serif;
+    }
+    .app-section__dots { display: flex; justify-content: center; gap: 4px; }
+    .app-section__dots button {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .app-section__dots button::before {
+      content: '';
+      display: block;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #bb8b5a;
+      transition: width 300ms ease, background-color 300ms ease;
+    }
+    .app-section__dots button[aria-current='true']::before { width: 24px; background: #a75008; }
+    .app-section__dots button:focus-visible { outline: 2px solid #663408; border-radius: 8px; }
+    .app-section__progress {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      margin: 10px auto 0;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .app-phone__screen img, .app-phone__annotation, .app-section__dots button::before { transition: none; }
+      .offer__checkout { animation: none; }
+      .faq details[open] .faq__answer { animation: none; }
+      .faq__chevron::before { transition: none; }
+      .faq details::details-content { transition: none; }
+    }
+    @media (max-width: 600px) {
+      .art-title--reviews {
+        --art-start: 7.9cqw;
+        --art-end: 34.2cqw;
+        --heading-size: 9cqw;
+      }
+      .guarantee h2 { max-width: 20ch; }
+      .preview-panel { padding-bottom: 60%; }
+      .carousel { top: 47.3vw; }
+      .carousel__track { gap: 9px; }
+      .carousel__card { width: 71.28vw; }
+      .carousel__face { padding: 3px; border-radius: 8px; }
+      .carousel__card img { border-radius: 5px; }
+      .carousel__name { inset: auto 3px 3px; padding: 18% 5px 6px; border-radius: 0 0 5px 5px; font-size: clamp(11px, 3.1vw, 17px); }
+      .carousel__arrow { width: 32px; height: 32px; font-size: 26px; line-height: 26px; }
+      .carousel__arrow--prev { left: 4px; }
+      .carousel__arrow--next { right: 4px; }
+      .carousel__progress { bottom: 10px; width: 40%; height: 8px; }
+      .app-section { min-height: 0; padding: 48px 17px 64px; }
+      .app-phone { width: min(79vw, 340px); min-width: 0; margin-top: 38px; padding: 6px; border-width: 5px; border-radius: 34px; }
+      .app-phone__screen { border-radius: 23px; }
+      .app-phone__arrow--prev { left: -17px; }
+      .app-phone__arrow--next { right: -17px; }
+      .app-section__caption { min-height: 6.4em; margin-top: 18px; }
+      .app-section__progress { bottom: auto; }
+    }
+    main picture.responsive-art { display: contents; }
+  </style>
+<link rel="stylesheet" href="traducao.css">
+<script src="config.js"></script>
+</head><body>
+<svg width="0" height="0" class="pt-filter" aria-hidden="true"><filter id="pt-key-black" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 4 4 0 -0.06"/></filter></svg><main aria-label="Apresentação do Kit Completo Bartender de Respeito">
+    <div class="art-titled">
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/01-hero-480.avif 480w, assets/01-hero-800.avif 800w, assets/01-hero-1058.avif 1058w"><img src="assets/01-hero.webp" alt="Apresentação do kit Bartender de Respeito" width="1058" height="1487" fetchpriority="high"></picture>
+      <div class="pt-hero">
+  <div class="pt-hero__brand">BARTENDER DE RESPEITO</div><i class="pt-rule"></i>
+  <h1 class="pt-hero__title">+312 Fichas visuais<br>de cocktails + app</h1>
+  <div class="pt-hero__sub">Para uma consulta rápida<br>em 5 segundos<br>atrás do balcão</div><i class="pt-rule"></i>
+  <p class="pt-hero__copy">Prepare cocktails, escolha o copo certo e sirva com segurança. Consulte na aplicação ingredientes, doses e preparação e aprenda do zero com 13 volumes ilustrados e 4 guias práticos.</p>
+</div><div class="pt-patch pt-book" style="--x:28.35539%;--y:93.10019cqw;--w:29.30057%;--h:12.75992cqw;--size:0.94518cqw;--align:center"></div><div class="pt-patch pt-book" style="--x:39.69754%;--y:106.80529cqw;--w:17.67486%;--h:9.64083cqw;--size:0.94518cqw;--align:center"></div><div class="pt-patch pt-book pt-book-title" style="--x:28.35539%;--y:93.10019cqw;--w:29.30057%;--h:8.60113cqw;--size:3.78072cqw;--align:center"><span>BARTENDER<br>DE RESPEITO</span></div><div class="pt-patch pt-book pt-book-sub" style="--x:29.58412%;--y:102.36295cqw;--w:26.46503%;--h:3.21361cqw;--size:1.51229cqw;--align:center"><span>MANUAL DE SOBREVIVÊNCIA<br>ATRÁS DO BALCÃO</span></div><div class="pt-patch pt-book pt-book-number" style="--x:41.39887%;--y:107.37240cqw;--w:15.59546%;--h:4.06427cqw;--size:3.78072cqw;--align:center"><span>+312</span></div><div class="pt-patch pt-book pt-book-label" style="--x:39.69754%;--y:111.90926cqw;--w:17.58034%;--h:4.44234cqw;--size:1.70132cqw;--align:center"><span>FICHAS VISUAIS<br>DE COCKTAILS</span></div><div class="pt-patch pt-book pt-book-list" style="--x:42.72212%;--y:117.20227cqw;--w:14.83932%;--h:9.26276cqw;--size:0.85066cqw;--align:center"><span>RECEITAS PASSO A PASSO<br>INGREDIENTES E DOSES<br>TÉCNICAS DE PREPARAÇÃO<br>HISTÓRIA E CURIOSIDADES<br>CONSELHOS DE APRESENTAÇÃO</span></div><div class="pt-patch pt-device" style="--x:60.20794%;--y:109.54631cqw;--w:11.34216%;--h:1.89036cqw;--size:1.03970cqw;--align:center"><span>RECEITUÁRIO DE BAR</span></div><div class="pt-patch pt-device" style="--x:60.49149%;--y:111.62571cqw;--w:10.86957%;--h:1.60681cqw;--size:0.75614cqw;--align:center"><span>Pesquisar cocktails…</span></div><div class="pt-patch pt-device" style="--x:74.38563%;--y:115.31191cqw;--w:17.01323%;--h:1.89036cqw;--size:1.03970cqw;--align:center"><span>RECEITUÁRIO DE BAR</span></div><div class="pt-patch pt-device" style="--x:74.66919%;--y:117.39130cqw;--w:16.06805%;--h:1.41777cqw;--size:0.75614cqw;--align:center"><span>Pesquisar cocktails…</span></div>
+    </div>
+    <div class="art-titled">
+      <div class="pain-copy-crop">
+        <picture>
+          <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/02-dores-480.avif 480w, assets/02-dores-800.avif 800w, assets/02-dores-1058.avif 1058w">
+          <img src="assets/02-dores.webp" fetchpriority="low" loading="lazy" decoding="async" alt="Situações de serviço e apresentação do kit" width="1058" height="2726">
+        </picture>
+<div class="pt-patch pt-pain-back" style="--x:15.40643%;--y:19.28166cqw;--w:84.59357%;--h:91.02079cqw;--size:2.83554cqw;--align:center"></div><div class="pt-patch pt-pain-row pt-bold" style="--x:15.59546%;--y:19.56522cqw;--w:82.70321%;--h:8.79017cqw;--size:3.68620cqw;--align:left">Está a começar atrás do balcão e receia falhar o primeiro pedido.</div><div class="pt-patch pt-pain-row pt-bold" style="--x:15.59546%;--y:29.58412cqw;--w:82.70321%;--h:8.79017cqw;--size:3.68620cqw;--align:left">Durante o serviço, bloqueia quando chega um cocktail que não conhece.</div><div class="pt-patch pt-pain-row pt-bold" style="--x:15.59546%;--y:39.60302cqw;--w:82.70321%;--h:8.79017cqw;--size:3.68620cqw;--align:left">Não se lembra das doses e dos passos e receia desperdiçar ingredientes.</div><div class="pt-patch pt-pain-row pt-bold" style="--x:15.59546%;--y:49.62193cqw;--w:82.70321%;--h:8.79017cqw;--size:3.68620cqw;--align:left">Não sabe que copo, gelo ou técnica escolher.</div><div class="pt-patch pt-pain-row pt-bold" style="--x:15.59546%;--y:59.64083cqw;--w:82.70321%;--h:8.79017cqw;--size:3.68620cqw;--align:left">Procura uma receita online, encontra versões diferentes e perde tempo.</div><div class="pt-patch pt-pain-row pt-bold" style="--x:15.59546%;--y:69.65974cqw;--w:82.70321%;--h:8.79017cqw;--size:3.68620cqw;--align:left">Pedem-lhe um cocktail sem álcool e não sabe o que sugerir.</div><div class="pt-patch pt-pain-row pt-bold" style="--x:15.59546%;--y:79.67864cqw;--w:82.70321%;--h:8.79017cqw;--size:3.68620cqw;--align:left">Quer apresentar bem a bebida, mas não sabe como a guarnecer.</div><div class="pt-patch pt-pain-row pt-bold" style="--x:15.59546%;--y:89.69754cqw;--w:82.70321%;--h:8.79017cqw;--size:3.68620cqw;--align:left">Receia que o cliente note a sua hesitação enquanto prepara a bebida.</div><div class="pt-patch pt-pain-row pt-bold" style="--x:15.59546%;--y:99.71645cqw;--w:82.70321%;--h:8.79017cqw;--size:3.68620cqw;--align:left">Gostaria de servir com segurança sem ter de improvisar.</div><div class="pt-patch pt-peach pt-pain-end" style="--x:5.19849%;--y:111.34216cqw;--w:90.26465%;--h:14.83932cqw;--size:3.02457cqw;--align:center"><b>Não precisa de decorar tudo.</b><span>Consulte uma ficha, siga os passos e volte ao balcão com mais clareza.</span></div>
       </div>
-    </section>
-
-    <section class="secao situacoes" aria-labelledby="situacoes-titulo">
-      <div class="limite">
-        <p class="sobretitulo centro">No serviço</p>
-        <h2 id="situacoes-titulo">Este kit é para si se…</h2>
-        <ul class="lista-situacoes">
-          <li>Está a começar ao balcão e receia falhar o primeiro pedido.</li>
-          <li>Durante o serviço, hesita quando lhe pedem um cocktail que não conhece.</li>
-          <li>Nem sempre se lembra das doses e dos passos de preparação.</li>
-          <li>Quer escolher o copo, o gelo e a técnica adequados.</li>
-          <li>Perde tempo entre várias versões da mesma receita na Internet.</li>
-          <li>Precisa de sugestões de cocktails sem álcool.</li>
-          <li>Quer dar o toque final certo a cada bebida.</li>
-          <li>Receia que o cliente note a sua hesitação durante a preparação.</li>
-          <li>Prefere servir com confiança, mesmo nos momentos mais movimentados.</li>
-        </ul>
-        <p class="chamada">Abra uma ficha, siga os passos e volte ao balcão com a receita à mão.</p>
+      <div class="pain-scene">
+        <picture class="responsive-art">
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/02-dores-mockup-480.avif 480w, assets/02-dores-mockup-800.avif 800w, assets/02-dores-mockup-1058.avif 1058w">
+        <img src="assets/02-dores-mockup.webp" loading="lazy" decoding="async" alt="Situações de serviço e apresentação do kit" width="1098" height="1433">
+      </picture>
+        <span class="pain-scene__blend" aria-hidden="true"></span><div class="pt-patch pt-book" style="--x:43.71585%;--y:63.57013cqw;--w:18.63388%;--h:8.11475cqw;--size:0.94518cqw;--align:center"></div><div class="pt-patch pt-book" style="--x:50.92896%;--y:72.28597cqw;--w:11.24044%;--h:6.13115cqw;--size:0.94518cqw;--align:center"></div><div class="pt-patch pt-book pt-book-title" style="--x:43.71585%;--y:63.57013cqw;--w:18.63388%;--h:5.46995cqw;--size:2.40437cqw;--align:center"><span>BARTENDER<br>DE RESPEITO</span></div><div class="pt-patch pt-book pt-book-sub" style="--x:44.49727%;--y:69.46084cqw;--w:16.83060%;--h:2.04372cqw;--size:0.96175cqw;--align:center"><span>MANUAL DE SOBREVIVÊNCIA<br>ATRÁS DO BALCÃO</span></div><div class="pt-patch pt-book pt-book-number" style="--x:52.01093%;--y:72.64663cqw;--w:9.91803%;--h:2.58470cqw;--size:2.40437cqw;--align:center"><span>+312</span></div><div class="pt-patch pt-book pt-book-label" style="--x:50.92896%;--y:75.53188cqw;--w:11.18033%;--h:2.82514cqw;--size:1.08197cqw;--align:center"><span>FICHAS VISUAIS<br>DE COCKTAILS</span></div><div class="pt-patch pt-book pt-book-list" style="--x:52.85246%;--y:78.89800cqw;--w:9.43716%;--h:5.89071cqw;--size:0.54098cqw;--align:center"><span>RECEITAS PASSO A PASSO<br>INGREDIENTES E DOSES<br>TÉCNICAS DE PREPARAÇÃO<br>HISTÓRIA E CURIOSIDADES<br>CONSELHOS DE APRESENTAÇÃO</span></div><div class="pt-patch pt-device" style="--x:4.28051%;--y:94.71767cqw;--w:25.50091%;--h:2.64117cqw;--size:2.00364cqw;--align:center"><span>RECEITUÁRIO DE BAR</span></div><div class="pt-patch pt-device" style="--x:4.55373%;--y:97.72313cqw;--w:25.50091%;--h:2.27687cqw;--size:1.09290cqw;--align:center"><span>Em breve, mais cocktails e atualizações!</span></div><div class="pt-patch pt-device" style="--x:4.64481%;--y:100.27322cqw;--w:26.77596%;--h:2.18579cqw;--size:1.09290cqw;--align:center"><span>Conversão de medidas</span></div><div class="pt-patch pt-device" style="--x:37.79599%;--y:95.17304cqw;--w:10.20036%;--h:2.09472cqw;--size:1.09290cqw;--align:center"><span>RECEITUÁRIO DE BAR</span></div><div class="pt-patch pt-device" style="--x:37.88707%;--y:97.44991cqw;--w:10.20036%;--h:2.18579cqw;--size:0.72860cqw;--align:center"><span>Mais cocktails em breve!</span></div>
       </div>
-    </section>
-
-    <section class="secao beneficios" aria-labelledby="beneficios-titulo">
-      <div class="limite">
-        <p class="sobretitulo centro">Consulta rápida</p>
-        <h2 id="beneficios-titulo">Quando chega um pedido, sabe onde encontrar a receita.</h2>
-        <p class="intro">Procure o cocktail na aplicação e consulte a ficha ilustrada, passo a passo.</p>
-        <div class="grelha-beneficios">
-          <article><b>01</b><h3>Encontre a receita</h3><p>Consulte a ficha sem alternar entre vídeos e páginas diferentes.</p></article>
-          <article><b>02</b><h3>Confirme as doses</h3><p>Veja os ingredientes e as quantidades indicadas.</p></article>
-          <article><b>03</b><h3>Escolha o copo e o gelo</h3><p>Identifique a apresentação e a técnica de preparação.</p></article>
-          <article><b>04</b><h3>Descubra opções sem álcool</h3><p>Encontre ideias para diferentes pedidos.</p></article>
-          <article><b>05</b><h3>Consulte em vários ecrãs</h3><p>Abra o receituário no telemóvel ou no computador.</p></article>
-          <article><b>06</b><h3>Aprenda ao seu ritmo</h3><p>Explore os volumes ilustrados e os guias práticos.</p></article>
+      <header class="art-title art-title--pain">
+        <h2 class="section-title section-title__accent">Este kit é para si se…</h2>
+      </header>
+    </div>
+    <div class="art-titled art-titled--benefits">
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/03-beneficios-480.avif 480w, assets/03-beneficios-800.avif 800w, assets/03-beneficios-1058.avif 1058w"><img src="assets/03-beneficios.webp" alt="Benefícios das fichas visuais" width="1058" height="1734" loading="lazy"></picture>
+      <div class="pt-patch pt-peach pt-bold" style="--x:6.14367%;--y:36.38941cqw;--w:87.90170%;--h:14.65028cqw;--size:3.68620cqw;--align:center">Abra a aplicação, procure o cocktail e siga a ficha visual. Ingredientes, doses, copo, gelo e preparação passo a passo.</div><div class="pt-patch pt-card pt-bold" style="--x:22.21172%;--y:56.04915cqw;--w:68.99811%;--h:12.28733cqw;--size:3.78072cqw;--align:left">Encontre a receita sem perder tempo entre vídeos e sites diferentes.</div><div class="pt-patch pt-card pt-bold" style="--x:22.21172%;--y:72.30624cqw;--w:68.99811%;--h:12.28733cqw;--size:3.78072cqw;--align:left">Siga as doses e os passos sem ter de os adivinhar.</div><div class="pt-patch pt-card pt-bold" style="--x:22.21172%;--y:88.56333cqw;--w:68.99811%;--h:12.28733cqw;--size:3.78072cqw;--align:left">Escolha o copo, o gelo e a guarnição com mais segurança.</div><div class="pt-patch pt-card pt-bold" style="--x:22.21172%;--y:104.82042cqw;--w:68.99811%;--h:12.28733cqw;--size:3.78072cqw;--align:left">Tenha sugestões para quem pede um cocktail sem álcool.</div><div class="pt-patch pt-card pt-bold" style="--x:22.21172%;--y:121.07750cqw;--w:68.99811%;--h:12.28733cqw;--size:3.78072cqw;--align:left">Consulte as fichas no telemóvel ou no computador.</div><div class="pt-patch pt-card pt-bold" style="--x:22.21172%;--y:137.33459cqw;--w:68.99811%;--h:12.28733cqw;--size:3.78072cqw;--align:left">Aprenda do zero com 13 volumes ilustrados e 4 guias práticos.</div>
+<header class="art-title art-title--benefits">
+        <h2 class="section-title">Quando chega um pedido, <span class="section-title__accent">encontre logo a receita.</span></h2>
+      </header>
+    </div>
+    <div class="art-titled volumes-panel">
+      <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/04-volumi-480.avif 480w, assets/04-volumi-800.avif 800w, assets/04-volumi-1058.avif 1058w"><img src="assets/04-volumi.webp" alt="Os 13 volumes ilustrados" width="1058" height="4850" loading="lazy"></picture>
+      <div class="pt-patch pt-peach pt-vol-intro" style="--x:9.45180%;--y:30.81285cqw;--w:81.28544%;--h:11.05860cqw;--size:2.74102cqw;--align:center"><b>312 fichas visuais em 13 volumes.</b><span>Os cocktails indicados são apenas alguns exemplos.<br>Cada volume contém muitas outras receitas.</span></div><img class="pt-cover" src="assets/volumes/volume-01.webp" alt="Capa do volume 01" style="--x:7.35%;--y:45.08507cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:46.97543cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 01</small><b>Clássicos para começar</b><span>Negroni, Old Fashioned, Dry Martini, Manhattan, Daiquiri e muitos outros clássicos para começar.</span></div><img class="pt-cover" src="assets/volumes/volume-02.webp" alt="Capa do volume 02" style="--x:7.35%;--y:77.03214cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:78.92250cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 02</small><b>Clássicos históricos</b><span>Sidecar, Aviation, Sazerac, Boulevardier, French 75 e muitas outras receitas históricas.</span></div><img class="pt-cover" src="assets/volumes/volume-03.webp" alt="Capa do volume 03" style="--x:7.35%;--y:109.07372cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:110.96408cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 03</small><b>Cocktails brasileiros</b><span>Caipirinha, Caipiroska, batida, Rabo de Galo e muitos outros sabores do Brasil.</span></div><img class="pt-cover" src="assets/volumes/volume-04.webp" alt="Capa do volume 04" style="--x:7.35%;--y:141.02079cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:142.91115cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 04</small><b>Cocktails das Caraíbas</b><span>Mojito, Piña Colada, Mai Tai, Hurricane e muitos outros clássicos com rum e fruta tropical.</span></div><img class="pt-cover" src="assets/volumes/volume-05.webp" alt="Capa do volume 05" style="--x:7.35%;--y:173.06238cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:174.95274cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 05</small><b>Tiki e sabores tropicais</b><span>Zombie, Painkiller, Jungle Bird e muitas outras misturas tiki com especiarias, fruta e rum.</span></div><img class="pt-cover" src="assets/volumes/volume-06.webp" alt="Capa do volume 06" style="--x:7.35%;--y:205.00945cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:206.89981cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 06</small><b>Long drinks e bebidas com gás</b><span>Gin tónico, Moscow Mule, Dark &amp; Stormy, Paloma e muitas outras bebidas longas e com gás.</span></div><img class="pt-cover" src="assets/volumes/volume-07.webp" alt="Capa do volume 07" style="--x:7.35%;--y:236.95652cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:238.84688cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 07</small><b>Spritz e aperitivos</b><span>Aperol Spritz, Campari Tonic, Garibaldi, Hugo Spritz e muitos outros aperitivos.</span></div><img class="pt-cover" src="assets/volumes/volume-08.webp" alt="Capa do volume 08" style="--x:7.35%;--y:268.99811cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:270.88847cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 08</small><b>Cocktails de autor</b><span>Combinações contemporâneas com ingredientes, técnicas e apresentações originais.</span></div><img class="pt-cover" src="assets/volumes/volume-09.webp" alt="Capa do volume 09" style="--x:7.35%;--y:300.94518cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:302.83554cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 09</small><b>Novos clássicos</b><span>Penicillin, Paper Plane, Naked &amp; Famous e muitas outras receitas modernas.</span></div><img class="pt-cover" src="assets/volumes/volume-10.webp" alt="Capa do volume 10" style="--x:7.35%;--y:332.98677cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:334.87713cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 10</small><b>Cremosos e café</b><span>Espresso Martini, White Russian, Alexander e muitas outras bebidas cremosas ou com café.</span></div><img class="pt-cover" src="assets/volumes/volume-11.webp" alt="Capa do volume 11" style="--x:7.35%;--y:364.93384cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:366.82420cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 11</small><b>Shots e festas</b><span>B-52, Kamikaze, Lemon Drop e muitos outros shots para festas e ocasiões especiais.</span></div><img class="pt-cover" src="assets/volumes/volume-12.webp" alt="Capa do volume 12" style="--x:7.35%;--y:396.88091cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:398.77127cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 12</small><b>Cocktails sem álcool</b><span>Mojito virgem, NoGroni botânico e muitas outras ideias sem álcool.</span></div><img class="pt-cover" src="assets/volumes/volume-13.webp" alt="Capa do volume 13" style="--x:7.35%;--y:428.92250cqw;--w:22.5%;--h:28.95cqw" loading="lazy"><div class="pt-patch pt-volume pt-peach" style="--x:32.70321%;--y:430.81285cqw;--w:63.70510%;--h:23.91304cqw;--size:2.83554cqw;--align:left"><small>— &nbsp; VOLUME 13</small><b>Coleção moderna</b><span>Uma coleção de receitas contemporâneas e novas interpretações para a carta de cocktails.</span></div>
+<header class="art-title art-title--volumes">
+        <p class="section-kicker">O Kit Completo</p>
+        <h2 class="section-title">O que encontra no <span class="section-title__accent">Kit Completo?</span></h2>
+      </header>
+    </div>
+    <section class="preview-panel" aria-label="Pré-visualização das fichas visuais">
+      <div class="art-titled">
+        <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/05-anteprima-480.avif 480w, assets/05-anteprima-800.avif 800w, assets/05-anteprima-1058.avif 1058w"><img src="assets/05-anteprima.webp" alt="Pré-visualização das fichas" width="1058" height="1250" loading="lazy"></picture>
+        <div class="pt-patch pt-peach pt-preview" style="--x:11.34216%;--y:33.17580cqw;--w:77.50473%;--h:13.70510cqw;--size:2.74102cqw;--align:center"><b>Folheie alguns exemplos das 312 fichas visuais.</b><span>Ingredientes, doses, copo, gelo e preparação passo a passo, tudo numa única ficha.</span></div>
+<header class="art-title art-title--preview">
+          <p class="section-kicker">Pré-visualização das fichas</p>
+          <h2 class="section-title">Descubra as fichas <span class="section-title__accent">visuais de perto</span></h2>
+        </header>
+      </div>
+      <div class="carousel" data-carousel role="region" aria-roledescription="carrossel" aria-label="20 exemplos de fichas de cocktails">
+        <div class="carousel__viewport">
+          <ul class="carousel__track" aria-live="off">
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/04-ficha-022.webp" srcset="assets/fichas/04-ficha-022-480.webp 480w, assets/fichas/04-ficha-022.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Aperol Spritz</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/07-ficha-028.webp" srcset="assets/fichas/07-ficha-028-480.webp 480w, assets/fichas/07-ficha-028.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Blue Lagoon</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/06-ficha-026.webp" srcset="assets/fichas/06-ficha-026-480.webp 480w, assets/fichas/06-ficha-026.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Tequila Sunrise</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/08-ficha-037.webp" srcset="assets/fichas/08-ficha-037-480.webp 480w, assets/fichas/08-ficha-037.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Negroni</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/01-ficha-005.webp" srcset="assets/fichas/01-ficha-005-480.webp 480w, assets/fichas/01-ficha-005.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Caipirinha de morango e lima</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/05-ficha-024.webp" srcset="assets/fichas/05-ficha-024-480.webp 480w, assets/fichas/05-ficha-024.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Moscow Mule</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/09-ficha-050.webp" srcset="assets/fichas/09-ficha-050-480.webp 480w, assets/fichas/09-ficha-050.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Aviation</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/10-ficha-052.webp" srcset="assets/fichas/10-ficha-052-480.webp 480w, assets/fichas/10-ficha-052.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Clover Club</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/11-ficha-074.webp" srcset="assets/fichas/11-ficha-074-480.webp 480w, assets/fichas/11-ficha-074.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Bramble</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/13-ficha-092.webp" srcset="assets/fichas/13-ficha-092-480.webp 480w, assets/fichas/13-ficha-092.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Espresso Martini</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/14-ficha-098.webp" srcset="assets/fichas/14-ficha-098-480.webp 480w, assets/fichas/14-ficha-098.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Bloody Mary</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/15-ficha-099.webp" srcset="assets/fichas/15-ficha-099-480.webp 480w, assets/fichas/15-ficha-099.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Porn Star Martini</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/31-ficha-109.webp" srcset="assets/fichas/31-ficha-109-480.webp 480w, assets/fichas/31-ficha-109.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Mai Tai</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/32-ficha-110.webp" srcset="assets/fichas/32-ficha-110-480.webp 480w, assets/fichas/32-ficha-110.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Zombie</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/33-ficha-113.webp" srcset="assets/fichas/33-ficha-113-480.webp 480w, assets/fichas/33-ficha-113.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Jungle Bird</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/39-ficha-141.webp" srcset="assets/fichas/39-ficha-141-480.webp 480w, assets/fichas/39-ficha-141.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Cantarito</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/40-ficha-147.webp" srcset="assets/fichas/40-ficha-147-480.webp 480w, assets/fichas/40-ficha-147.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">New York Sour</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/22-ficha-195.webp" srcset="assets/fichas/22-ficha-195-480.webp 480w, assets/fichas/22-ficha-195.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Tiramisù Martini</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/23-ficha-197.webp" srcset="assets/fichas/23-ficha-197-480.webp 480w, assets/fichas/23-ficha-197.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Shirley Temple 0.0</span></div></li>
+            <li class="carousel__card carousel__card--wide"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/30-ficha-307.webp" srcset="assets/fichas/30-ficha-307-480.webp 480w, assets/fichas/30-ficha-307.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Passion Fruit Butterfly Pea Fizz 0.0</span></div></li>
+          </ul>
         </div>
+        <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Ficha anterior">‹</button>
+        <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Ficha seguinte">›</button>
+        <div class="carousel__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
       </div>
     </section>
-
-    <section class="secao volumes" aria-labelledby="volumes-titulo">
-      <div class="limite">
-        <p class="sobretitulo centro">O Kit Completo</p>
-        <h2 id="volumes-titulo">13 volumes ilustrados</h2>
-        <p class="intro">Uma coleção de 312 fichas visuais, organizada em volumes para facilitar a consulta.</p>
-        <div class="grelha-volumes"><article class="volume"><img src="assets/volumes/volume-01.webp" alt="Capa do volume 01" loading="lazy"><div><p class="sobretitulo">Volume 01</p><h3>Clássicos para começar</h3><p>Negroni, Old Fashioned, Dry Martini, Manhattan e Daiquiri.</p></div></article><article class="volume"><img src="assets/volumes/volume-02.webp" alt="Capa do volume 02" loading="lazy"><div><p class="sobretitulo">Volume 02</p><h3>Clássicos históricos</h3><p>Sidecar, Aviation, Sazerac, Boulevardier e French 75.</p></div></article><article class="volume"><img src="assets/volumes/volume-03.webp" alt="Capa do volume 03" loading="lazy"><div><p class="sobretitulo">Volume 03</p><h3>Cocktails brasileiros</h3><p>Caipirinha, Caipiroska, batidas e Rabo de Galo.</p></div></article><article class="volume"><img src="assets/volumes/volume-04.webp" alt="Capa do volume 04" loading="lazy"><div><p class="sobretitulo">Volume 04</p><h3>Cocktails das Caraíbas</h3><p>Mojito, Piña Colada, Mai Tai e Hurricane.</p></div></article><article class="volume"><img src="assets/volumes/volume-05.webp" alt="Capa do volume 05" loading="lazy"><div><p class="sobretitulo">Volume 05</p><h3>Tiki e sabores tropicais</h3><p>Zombie, Painkiller, Jungle Bird e outras combinações tropicais.</p></div></article><article class="volume"><img src="assets/volumes/volume-06.webp" alt="Capa do volume 06" loading="lazy"><div><p class="sobretitulo">Volume 06</p><h3>Long drinks e cocktails com gás</h3><p>Gin tónico, Moscow Mule, Dark &amp; Stormy e Paloma.</p></div></article><article class="volume"><img src="assets/volumes/volume-07.webp" alt="Capa do volume 07" loading="lazy"><div><p class="sobretitulo">Volume 07</p><h3>Spritz e aperitivos</h3><p>Aperol Spritz, Campari Tonic, Garibaldi e Hugo Spritz.</p></div></article><article class="volume"><img src="assets/volumes/volume-08.webp" alt="Capa do volume 08" loading="lazy"><div><p class="sobretitulo">Volume 08</p><h3>Cocktails de autor</h3><p>Combinações contemporâneas com técnicas e apresentações originais.</p></div></article><article class="volume"><img src="assets/volumes/volume-09.webp" alt="Capa do volume 09" loading="lazy"><div><p class="sobretitulo">Volume 09</p><h3>Novos clássicos</h3><p>Penicillin, Paper Plane e Naked &amp; Famous.</p></div></article><article class="volume"><img src="assets/volumes/volume-10.webp" alt="Capa do volume 10" loading="lazy"><div><p class="sobretitulo">Volume 10</p><h3>Cocktails cremosos e café</h3><p>Espresso Martini, White Russian e Alexander.</p></div></article><article class="volume"><img src="assets/volumes/volume-11.webp" alt="Capa do volume 11" loading="lazy"><div><p class="sobretitulo">Volume 11</p><h3>Shots e festas</h3><p>B-52, Kamikaze e Lemon Drop.</p></div></article><article class="volume"><img src="assets/volumes/volume-12.webp" alt="Capa do volume 12" loading="lazy"><div><p class="sobretitulo">Volume 12</p><h3>Cocktails sem álcool</h3><p>Mojito virgem e outras opções botânicas.</p></div></article><article class="volume"><img src="assets/volumes/volume-13.webp" alt="Capa do volume 13" loading="lazy"><div><p class="sobretitulo">Volume 13</p><h3>Coleção moderna</h3><p>Receitas contemporâneas e novas interpretações para a carta.</p></div></article></div>
-      </div>
-    </section>
-
-    <section class="secao exemplos" aria-labelledby="exemplos-titulo">
-      <div class="limite">
-        <p class="sobretitulo centro">Pré-visualização das fichas</p>
-        <h2 id="exemplos-titulo">Veja as fichas ao pormenor</h2>
-        <p class="intro">Explore alguns exemplos. Cada ficha reúne ingredientes, doses, copo, gelo e preparação ilustrada.</p>
-        <div class="carrossel" aria-label="Carrossel 1"><div class="trilho" tabindex="0" aria-label="Fichas de cocktails"><button type="button" class="ficha" data-nome="Aperol Spritz" data-completa="assets/fichas/04-ficha-022.webp" aria-label="Ampliar ficha de Aperol Spritz"><img src="assets/fichas/04-ficha-022-480.webp" alt="" loading="lazy" width="480" height="680"><span>Aperol Spritz</span></button><button type="button" class="ficha" data-nome="Blue Lagoon" data-completa="assets/fichas/07-ficha-028.webp" aria-label="Ampliar ficha de Blue Lagoon"><img src="assets/fichas/07-ficha-028-480.webp" alt="" loading="lazy" width="480" height="680"><span>Blue Lagoon</span></button><button type="button" class="ficha" data-nome="Tequila Sunrise" data-completa="assets/fichas/06-ficha-026.webp" aria-label="Ampliar ficha de Tequila Sunrise"><img src="assets/fichas/06-ficha-026-480.webp" alt="" loading="lazy" width="480" height="680"><span>Tequila Sunrise</span></button><button type="button" class="ficha" data-nome="Negroni" data-completa="assets/fichas/08-ficha-037.webp" aria-label="Ampliar ficha de Negroni"><img src="assets/fichas/08-ficha-037-480.webp" alt="" loading="lazy" width="480" height="680"><span>Negroni</span></button><button type="button" class="ficha" data-nome="Caipirinha de morango e lima" data-completa="assets/fichas/01-ficha-005.webp" aria-label="Ampliar ficha de Caipirinha de morango e lima"><img src="assets/fichas/01-ficha-005-480.webp" alt="" loading="lazy" width="480" height="680"><span>Caipirinha de morango e lima</span></button><button type="button" class="ficha" data-nome="Moscow Mule" data-completa="assets/fichas/05-ficha-024.webp" aria-label="Ampliar ficha de Moscow Mule"><img src="assets/fichas/05-ficha-024-480.webp" alt="" loading="lazy" width="480" height="680"><span>Moscow Mule</span></button><button type="button" class="ficha" data-nome="Aviation" data-completa="assets/fichas/09-ficha-050.webp" aria-label="Ampliar ficha de Aviation"><img src="assets/fichas/09-ficha-050-480.webp" alt="" loading="lazy" width="480" height="680"><span>Aviation</span></button><button type="button" class="ficha" data-nome="Clover Club" data-completa="assets/fichas/10-ficha-052.webp" aria-label="Ampliar ficha de Clover Club"><img src="assets/fichas/10-ficha-052-480.webp" alt="" loading="lazy" width="480" height="680"><span>Clover Club</span></button><button type="button" class="ficha" data-nome="Bramble" data-completa="assets/fichas/11-ficha-074.webp" aria-label="Ampliar ficha de Bramble"><img src="assets/fichas/11-ficha-074-480.webp" alt="" loading="lazy" width="480" height="680"><span>Bramble</span></button><button type="button" class="ficha" data-nome="Espresso Martini" data-completa="assets/fichas/13-ficha-092.webp" aria-label="Ampliar ficha de Espresso Martini"><img src="assets/fichas/13-ficha-092-480.webp" alt="" loading="lazy" width="480" height="680"><span>Espresso Martini</span></button><button type="button" class="ficha" data-nome="Bloody Mary" data-completa="assets/fichas/14-ficha-098.webp" aria-label="Ampliar ficha de Bloody Mary"><img src="assets/fichas/14-ficha-098-480.webp" alt="" loading="lazy" width="480" height="680"><span>Bloody Mary</span></button><button type="button" class="ficha" data-nome="Porn Star Martini" data-completa="assets/fichas/15-ficha-099.webp" aria-label="Ampliar ficha de Porn Star Martini"><img src="assets/fichas/15-ficha-099-480.webp" alt="" loading="lazy" width="480" height="680"><span>Porn Star Martini</span></button><button type="button" class="ficha" data-nome="Mai Tai" data-completa="assets/fichas/31-ficha-109.webp" aria-label="Ampliar ficha de Mai Tai"><img src="assets/fichas/31-ficha-109-480.webp" alt="" loading="lazy" width="480" height="680"><span>Mai Tai</span></button><button type="button" class="ficha" data-nome="Zombie" data-completa="assets/fichas/32-ficha-110.webp" aria-label="Ampliar ficha de Zombie"><img src="assets/fichas/32-ficha-110-480.webp" alt="" loading="lazy" width="480" height="680"><span>Zombie</span></button><button type="button" class="ficha" data-nome="Jungle Bird" data-completa="assets/fichas/33-ficha-113.webp" aria-label="Ampliar ficha de Jungle Bird"><img src="assets/fichas/33-ficha-113-480.webp" alt="" loading="lazy" width="480" height="680"><span>Jungle Bird</span></button><button type="button" class="ficha" data-nome="Cantarito" data-completa="assets/fichas/39-ficha-141.webp" aria-label="Ampliar ficha de Cantarito"><img src="assets/fichas/39-ficha-141-480.webp" alt="" loading="lazy" width="480" height="680"><span>Cantarito</span></button><button type="button" class="ficha" data-nome="New York Sour" data-completa="assets/fichas/40-ficha-147.webp" aria-label="Ampliar ficha de New York Sour"><img src="assets/fichas/40-ficha-147-480.webp" alt="" loading="lazy" width="480" height="680"><span>New York Sour</span></button><button type="button" class="ficha" data-nome="Tiramisù Martini" data-completa="assets/fichas/22-ficha-195.webp" aria-label="Ampliar ficha de Tiramisù Martini"><img src="assets/fichas/22-ficha-195-480.webp" alt="" loading="lazy" width="480" height="680"><span>Tiramisù Martini</span></button><button type="button" class="ficha" data-nome="Shirley Temple 0.0" data-completa="assets/fichas/23-ficha-197.webp" aria-label="Ampliar ficha de Shirley Temple 0.0"><img src="assets/fichas/23-ficha-197-480.webp" alt="" loading="lazy" width="480" height="680"><span>Shirley Temple 0.0</span></button><button type="button" class="ficha" data-nome="Passion Fruit Butterfly Pea Fizz 0.0" data-completa="assets/fichas/30-ficha-307.webp" aria-label="Ampliar ficha de Passion Fruit Butterfly Pea Fizz 0.0"><img src="assets/fichas/30-ficha-307-480.webp" alt="" loading="lazy" width="480" height="680"><span>Passion Fruit Butterfly Pea Fizz 0.0</span></button></div><div class="controlos"><button type="button" class="anterior" aria-label="Fichas anteriores">‹</button><span class="posicao" aria-live="polite">1 / 20</span><button type="button" class="seguinte" aria-label="Fichas seguintes">›</button></div></div>
-      </div>
-    </section>
-
-    <section class="secao app-secao" aria-labelledby="app-titulo">
-      <div class="limite app-layout">
-        <div>
-          <p class="sobretitulo">A aplicação do kit</p>
-          <h2 id="app-titulo">As fichas sempre consigo</h2>
-          <p>Pesquise um cocktail, consulte uma ficha e guarde os seus favoritos para os encontrar rapidamente.</p>
-          <p>Explore a pré-visualização ilustrativa da aplicação.</p>
-          <div class="tabs" role="tablist" aria-label="Ecrãs da aplicação">
-            <button type="button" role="tab" aria-selected="true" aria-controls="app-ecrã" data-ecrã="0">Receituário</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="app-ecrã" data-ecrã="1">Pesquisa</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="app-ecrã" data-ecrã="2">Favoritos</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="app-ecrã" data-ecrã="3">Ficha</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="app-ecrã" data-ecrã="4">Guias</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="app-ecrã" data-ecrã="5">Acesso</button>
-            <button type="button" role="tab" aria-selected="false" aria-controls="app-ecrã" data-ecrã="6">Início de sessão</button>
-          </div>
-          <p id="app-legenda" class="legenda" aria-live="polite"></p>
-          <p>Já tem acesso? <a class="ligacao-app" href="https://app-bartender.vercel.app/">Abrir a aplicação</a>. No seletor de idioma, escolha Português.</p>
+    <section class="app-section" aria-labelledby="app-title" data-app-preview>
+      <header>
+        <p class="section-kicker">A aplicação do Bartender de Respeito</p>
+        <h2 id="app-title" class="section-title">As suas fichas visuais <span class="section-title__accent">sempre consigo</span></h2>
+        <p class="app-section__intro">Pesquise um cocktail, abra a ficha ilustrada e encontre os seus favoritos diretamente na aplicação.</p>
+      </header>
+      <div class="app-phone" aria-label="Pré-visualização da aplicação no telemóvel">
+        <div class="app-phone__screen">
+          <img class="is-active" src="assets/app/01-ricettario.webp" alt="" width="366" height="793" loading="lazy" decoding="async">
+          <img src="assets/app/04-ricerca.webp" alt="" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/03-preferiti.webp" alt="" width="363" height="793" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/02-scheda.webp" alt="" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/07-cristalleria.webp" alt="" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/05-acesso.webp" alt="" width="364" height="792" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="assets/app/06-login.webp" alt="" width="364" height="794" loading="lazy" decoding="async" aria-hidden="true">
+          <div class="pt-app-layer" data-screen="1"><span class="pt-ui pt-ui--dark" style="--ux:12.63736%;--uy:0.50441%;--uw:42.85714%;--uh:3.78310%;--uf:2.19780cqw">BARTENDER DE RESPEITO</span><span class="pt-ui pt-ui--dark" style="--ux:84.06593%;--uy:1.13493%;--uw:13.46154%;--uh:2.90038%;--uf:1.64835cqw">PORTUGUÊS</span><span class="pt-ui pt-ui--dark" style="--ux:77.19780%;--uy:5.42245%;--uw:17.58242%;--uh:3.27869%;--uf:2.19780cqw">LÍNGUA</span><span class="pt-ui pt-ui--heading" style="--ux:3.29670%;--uy:10.21438%;--uw:74.17582%;--uh:4.91803%;--uf:6.59341cqw">RECEITUÁRIO DE BAR</span><span class="pt-ui pt-ui--banner" style="--ux:4.67033%;--uy:15.76293%;--uw:89.83516%;--uh:3.78310%;--uf:2.47253cqw">Em breve, mais cocktails e atualizações da aplicação!</span><span class="pt-ui pt-ui--light" style="--ux:3.29670%;--uy:19.79823%;--uw:64.56044%;--uh:2.39596%;--uf:3.02198cqw">312 fichas de cocktails · 13 volumes</span><span class="pt-ui pt-ui--light" style="--ux:68.68132%;--uy:32.28247%;--uw:28.84615%;--uh:2.77427%;--uf:2.74725cqw">312 fichas</span><span class="pt-ui pt-ui--whitehead" style="--ux:4.39560%;--uy:63.05170%;--uw:43.40659%;--uh:2.64817%;--uf:3.57143cqw">CAIPIROSKA CLÁSSICA</span><span class="pt-ui pt-ui--whitehead" style="--ux:52.19780%;--uy:63.05170%;--uw:43.13187%;--uh:2.64817%;--uf:3.57143cqw">BATIDA DE COCO</span><span class="pt-ui pt-ui--whitehead" style="--ux:4.39560%;--uy:93.19042%;--uw:43.13187%;--uh:2.26986%;--uf:3.02198cqw">CAIPIRINHA DE MARACUJÁ</span><span class="pt-ui pt-ui--white" style="--ux:25.00000%;--uy:97.09962%;--uw:25.82418%;--uh:2.52207%;--uf:2.74725cqw">Guias e bónus</span><span class="pt-ui pt-ui--white" style="--ux:62.08791%;--uy:97.09962%;--uw:27.47253%;--uh:2.52207%;--uf:2.74725cqw">Favoritos</span></div><div class="pt-app-layer" data-screen="2"><span class="pt-ui pt-ui--dark" style="--ux:12.63736%;--uy:0.50441%;--uw:42.85714%;--uh:3.78310%;--uf:2.19780cqw">BARTENDER DE RESPEITO</span><span class="pt-ui pt-ui--dark" style="--ux:84.06593%;--uy:1.13493%;--uw:13.46154%;--uh:2.90038%;--uf:1.64835cqw">PORTUGUÊS</span><span class="pt-ui pt-ui--heading" style="--ux:3.29670%;--uy:6.80958%;--uw:74.17582%;--uh:4.79193%;--uf:6.59341cqw">RECEITUÁRIO DE BAR</span><span class="pt-ui pt-ui--banner" style="--ux:4.67033%;--uy:12.35813%;--uw:89.83516%;--uh:3.65700%;--uf:2.47253cqw">Em breve, mais cocktails e atualizações da aplicação!</span><span class="pt-ui pt-ui--light" style="--ux:3.29670%;--uy:16.14124%;--uw:64.56044%;--uh:2.39596%;--uf:3.02198cqw">312 fichas de cocktails · 13 volumes</span><span class="pt-ui pt-ui--white" style="--ux:13.18681%;--uy:20.05044%;--uw:39.83516%;--uh:2.90038%;--uf:3.29670cqw">Caipiroska Clássica</span><span class="pt-ui pt-ui--whitehead" style="--ux:4.67033%;--uy:60.02522%;--uw:42.30769%;--uh:2.64817%;--uf:3.57143cqw">CAIPIROSKA CLÁSSICA</span><span class="pt-ui pt-ui--light" style="--ux:3.29670%;--uy:72.50946%;--uw:49.45055%;--uh:3.78310%;--uf:3.29670cqw">Bartender de Respeito</span><span class="pt-ui pt-ui--white" style="--ux:25.00000%;--uy:97.09962%;--uw:25.82418%;--uh:2.52207%;--uf:2.74725cqw">Guias e bónus</span><span class="pt-ui pt-ui--white" style="--ux:62.08791%;--uy:97.09962%;--uw:27.47253%;--uh:2.52207%;--uf:2.74725cqw">Favoritos</span></div><div class="pt-app-layer" data-screen="3"><span class="pt-ui pt-ui--dark" style="--ux:12.63736%;--uy:0.50441%;--uw:42.85714%;--uh:3.78310%;--uf:2.19780cqw">BARTENDER DE RESPEITO</span><span class="pt-ui pt-ui--dark" style="--ux:84.06593%;--uy:1.13493%;--uw:13.46154%;--uh:2.90038%;--uf:1.64835cqw">PORTUGUÊS</span><span class="pt-ui pt-ui--heading" style="--ux:3.29670%;--uy:6.80958%;--uw:92.03297%;--uh:4.41362%;--uf:6.04396cqw">AS SUAS FICHAS GUARDADAS</span><span class="pt-ui pt-ui--light" style="--ux:3.29670%;--uy:11.47541%;--uw:92.85714%;--uh:2.77427%;--uf:3.02198cqw">Aceda rapidamente aos cocktails que guardou.</span><span class="pt-ui pt-ui--heading" style="--ux:3.29670%;--uy:23.07692%;--uw:49.45055%;--uh:4.16141%;--uf:5.76923cqw">FAVORITOS</span><span class="pt-ui pt-ui--whitehead" style="--ux:4.67033%;--uy:54.60277%;--uw:42.58242%;--uh:2.90038%;--uf:3.57143cqw">CAIPIROSKA CLÁSSICA</span><span class="pt-ui pt-ui--light" style="--ux:3.29670%;--uy:67.46532%;--uw:65.93407%;--uh:4.66583%;--uf:3.29670cqw">Bartender de Respeito</span><span class="pt-ui pt-ui--white" style="--ux:25.00000%;--uy:97.09962%;--uw:25.82418%;--uh:2.52207%;--uf:2.74725cqw">Guias e bónus</span><span class="pt-ui pt-ui--white" style="--ux:62.08791%;--uy:97.09962%;--uw:27.47253%;--uh:2.52207%;--uf:2.74725cqw">Favoritos</span></div><div class="pt-app-layer" data-screen="4"><span class="pt-ui pt-ui--whitehead" style="--ux:29.67033%;--uy:7.31400%;--uw:41.20879%;--uh:4.28752%;--uf:4.39560cqw">CAIPIROSKA CLÁSSICA</span><span class="pt-ui pt-ui--white" style="--ux:26.09890%;--uy:11.47541%;--uw:47.80220%;--uh:2.77427%;--uf:3.02198cqw">N.º 001 · Vol. 1</span><span class="pt-ui pt-ui--book" style="--ux:28.02198%;--uy:22.82472%;--uw:43.68132%;--uh:2.52207%;--uf:4.12088cqw">Cocktails visuais</span><span class="pt-ui pt-ui--book" style="--ux:25.27473%;--uy:25.34678%;--uw:50.27473%;--uh:1.89155%;--uf:2.19780cqw">VOLUME 01 · COCKTAILS BRASILEIROS</span><span class="pt-ui pt-ui--book" style="--ux:37.91209%;--uy:27.49054%;--uw:21.97802%;--uh:2.01765%;--uf:2.19780cqw">FICHA 001</span><span class="pt-ui pt-ui--book" style="--ux:6.31868%;--uy:29.76040%;--uw:39.01099%;--uh:6.93569%;--uf:4.94505cqw">CAIPIROSKA CLÁSSICA</span><span class="pt-ui pt-ui--book" style="--ux:4.12088%;--uy:37.70492%;--uw:27.47253%;--uh:2.14376%;--uf:2.47253cqw">INGREDIENTES</span><span class="pt-ui pt-ui--book" style="--ux:3.29670%;--uy:53.21564%;--uw:92.85714%;--uh:2.90038%;--uf:2.74725cqw">COPO     ·     GELO     ·     MÉTODO</span><span class="pt-ui pt-ui--book" style="--ux:3.29670%;--uy:63.43001%;--uw:35.71429%;--uh:2.26986%;--uf:2.74725cqw">PREPARAÇÃO</span><span class="pt-ui pt-ui--book" style="--ux:4.12088%;--uy:81.46280%;--uw:91.75824%;--uh:2.90038%;--uf:2.47253cqw">CONSELHO DO BARTENDER</span><span class="pt-ui pt-ui--white" style="--ux:1.37363%;--uy:94.70366%;--uw:24.72527%;--uh:4.03531%;--uf:3.02198cqw">Anterior</span><span class="pt-ui pt-ui--white" style="--ux:35.71429%;--uy:94.70366%;--uw:28.84615%;--uh:4.03531%;--uf:3.02198cqw">Ampliar</span><span class="pt-ui pt-ui--white" style="--ux:75.27473%;--uy:94.70366%;--uw:23.35165%;--uh:4.03531%;--uf:3.02198cqw">Seguinte</span></div><div class="pt-app-layer" data-screen="5"><span class="pt-ui pt-ui--dark" style="--ux:12.63736%;--uy:0.50441%;--uw:42.85714%;--uh:3.78310%;--uf:2.19780cqw">BARTENDER DE RESPEITO</span><span class="pt-ui pt-ui--dark" style="--ux:84.06593%;--uy:1.13493%;--uw:13.46154%;--uh:2.90038%;--uf:1.64835cqw">PORTUGUÊS</span><span class="pt-ui pt-ui--heading" style="--ux:3.29670%;--uy:6.80958%;--uw:93.40659%;--uh:4.66583%;--uf:6.04396cqw">O CÓDIGO DA CRISTALARIA</span><span class="pt-ui pt-ui--light" style="--ux:3.29670%;--uy:11.60151%;--uw:93.13187%;--uh:3.02648%;--uf:3.02198cqw">Um guia prático de copos, gelo e utensílios de bar.</span><span class="pt-ui pt-ui--dark" style="--ux:7.41758%;--uy:15.25851%;--uw:48.07692%;--uh:3.90921%;--uf:3.29670cqw">← Todas as guias</span><span class="pt-ui pt-ui--heading" style="--ux:3.29670%;--uy:23.32913%;--uw:71.42857%;--uh:3.90921%;--uf:5.21978cqw">CONTEÚDO DO GUIA</span><span class="pt-ui pt-ui--whitehead" style="--ux:3.02198%;--uy:54.47667%;--uw:42.03297%;--uh:3.15259%;--uf:3.57143cqw">PÁGINA 01</span><span class="pt-ui pt-ui--whitehead" style="--ux:51.92308%;--uy:54.47667%;--uw:43.40659%;--uh:3.15259%;--uf:3.57143cqw">PÁGINA 02</span><span class="pt-ui pt-ui--white" style="--ux:25.00000%;--uy:97.09962%;--uw:25.82418%;--uh:2.52207%;--uf:2.74725cqw">Guias e bónus</span><span class="pt-ui pt-ui--white" style="--ux:62.08791%;--uy:97.09962%;--uw:27.47253%;--uh:2.52207%;--uf:2.74725cqw">Favoritos</span></div><div class="pt-app-layer" data-screen="6"><span class="pt-ui pt-ui--whitehead" style="--ux:13.73626%;--uy:22.95082%;--uw:73.07692%;--uh:4.66583%;--uf:6.04396cqw">BARTENDER DE RESPEITO</span><span class="pt-ui pt-ui--whitehead" style="--ux:13.18681%;--uy:50.18916%;--uw:73.62637%;--uh:4.41362%;--uf:5.76923cqw">ACESSO AO RECEITUÁRIO</span><span class="pt-ui pt-ui--white" style="--ux:10.71429%;--uy:55.48550%;--uw:79.12088%;--uh:8.57503%;--uf:3.29670cqw">É a primeira vez que utiliza a aplicação? Crie uma conta com o mesmo e-mail da compra.</span><span class="pt-ui pt-ui--dark" style="--ux:12.36264%;--uy:65.57377%;--uw:75.27473%;--uh:4.03531%;--uf:3.29670cqw">Criar a minha conta</span><span class="pt-ui pt-ui--banner" style="--ux:12.36264%;--uy:71.87894%;--uw:75.27473%;--uh:3.90921%;--uf:3.02198cqw">Já tem uma conta? Iniciar sessão</span></div><div class="pt-app-layer" data-screen="7"><span class="pt-ui pt-ui--whitehead" style="--ux:7.14286%;--uy:26.98613%;--uw:43.95604%;--uh:4.41362%;--uf:5.49451cqw">INICIAR SESSÃO</span><span class="pt-ui pt-ui--white" style="--ux:6.86813%;--uy:32.03026%;--uw:85.16484%;--uh:5.92686%;--uf:3.29670cqw">Inicie sessão com o e-mail e a palavra-passe da sua conta.</span><span class="pt-ui pt-ui--white" style="--ux:6.86813%;--uy:38.71375%;--uw:60.43956%;--uh:3.02648%;--uf:3.29670cqw">Endereço de e-mail</span><span class="pt-ui pt-ui--white" style="--ux:6.86813%;--uy:54.47667%;--uw:34.34066%;--uh:3.02648%;--uf:3.29670cqw">Palavra-passe</span><span class="pt-ui pt-ui--white" style="--ux:42.58242%;--uy:57.37705%;--uw:48.62637%;--uh:2.90038%;--uf:2.74725cqw">Esqueceu-se da palavra-passe?</span><span class="pt-ui pt-ui--dark" style="--ux:7.96703%;--uy:62.29508%;--uw:83.24176%;--uh:4.53972%;--uf:3.29670cqw">Iniciar sessão</span><span class="pt-ui pt-ui--banner" style="--ux:7.96703%;--uy:68.60025%;--uw:83.24176%;--uh:4.03531%;--uf:3.02198cqw">É a primeira vez? Crie uma conta</span></div><svg class="app-phone__annotation" data-annotation-index="1" viewBox="0 0 364 792" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 17 161 C 52 145, 155 144, 210 155 C 239 161, 240 187, 213 199 C 168 214, 58 206, 19 189 C 6 182, 8 170, 17 161 Z" />
+            <path d="M 339 616 C 341 561, 321 514, 287 472 C 263 443, 225 428, 193 417" />
+            <path d="M 222 411 C 212 412, 202 414, 190 417 C 198 425, 205 432, 211 441" />
+          </svg>
+          <svg class="app-phone__annotation" data-annotation-index="2" viewBox="0 0 363 793" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 145 448 C 155 441, 172 446, 177 458 C 184 474, 165 483, 151 477 C 137 472, 134 457, 145 448 Z" />
+            <path d="M 314 623 C 291 566, 262 518, 210 489 C 195 479, 184 473, 171 465" />
+            <path d="M 200 460 C 189 461, 180 463, 169 465 C 177 474, 184 482, 188 492" />
+            <path d="M 223 546 C 235 596, 250 646, 279 729" />
+            <path d="M 260 707 C 267 715, 274 723, 280 733 C 283 721, 286 711, 290 703" />
+          </svg>
         </div>
-        <div class="telemovel" id="app-ecrã" role="tabpanel" tabindex="0">
-          <div class="telemovel-topo">Um Bartender Respeitado</div>
-          <div id="app-conteudo" class="telemovel-conteudo"></div>
-          <div class="telemovel-rodape">Cocktails · Guias · Favoritos</div>
+        <button class="carousel__arrow app-phone__arrow--prev" type="button" aria-label="Ecrã anterior">‹</button>
+        <button class="carousel__arrow app-phone__arrow--next" type="button" aria-label="Ecrã seguinte">›</button>
+      </div>
+      <p class="app-section__caption" data-app-caption>Folheie o receituário na aplicação e descubra as fichas visuais organizadas por volume, com os cocktails sempre à mão quando está ao balcão.</p>
+      <div class="app-section__dots" aria-label="Ecrãs da aplicação">
+        <button type="button" aria-label="Mostrar o receituário" aria-current="true"></button>
+        <button type="button" aria-label="Mostrar a pesquisa" aria-current="false"></button>
+        <button type="button" aria-label="Mostrar os favoritos" aria-current="false"></button>
+        <button type="button" aria-label="Mostrar uma ficha visual" aria-current="false"></button>
+        <button type="button" aria-label="Mostrar o guia de cristalaria" aria-current="false"></button>
+        <button type="button" aria-label="Mostrar o acesso ao receituário" aria-current="false"></button>
+        <button type="button" aria-label="Mostrar o início de sessão" aria-current="false"></button>
+      </div>
+      <div class="carousel__progress app-section__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
+    </section>
+    <span class="art-join art-join--proof" aria-hidden="true"></span>
+    <section class="social-proof" aria-label="Opiniões sobre o Kit Completo">
+      <div class="art-titled">
+        <picture>
+          <source media="(max-width: 600px)" width="720" height="790" type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/06-prove-sociali-intro-mobile-480.avif 480w, assets/06-prove-sociali-intro-mobile-720.avif 720w">
+          <source media="(max-width: 600px)" srcset="assets/06-prove-sociali-intro-mobile.webp" width="720" height="790">
+          <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/06-prove-sociali-intro-480.avif 480w, assets/06-prove-sociali-intro-800.avif 800w, assets/06-prove-sociali-intro-1058.avif 1058w">
+        <img src="assets/06-prove-sociali-intro.webp" alt="Opiniões sobre o Kit Completo" width="1058" height="720" loading="lazy" decoding="async">
+        </picture>
+        <div class="pt-patch pt-review-bg pt-review-desktop" style="--x:15.59546%;--y:31.00189cqw;--w:68.99811%;--h:9.45180cqw;--size:3.02457cqw;--align:center">As fichas visuais e a aplicação, nas palavras de quem as usa ao balcão.</div><div class="pt-patch pt-review-bg pt-review-desktop" style="--x:12.75992%;--y:52.74102cqw;--w:74.66919%;--h:13.51607cqw;--size:2.83554cqw;--align:center">Mais de 2.400 baristas, mixologistas e aficionados empenhados em preparar cocktails perfeitos com a máxima rapidez e precisão.</div><div class="pt-patch pt-review-bg pt-review-mobile" style="--x:12.28733%;--y:38.46881cqw;--w:75.61437%;--h:20.79395cqw;--size:4.25331cqw;--align:center">As fichas visuais e a aplicação, nas palavras de quem as usa ao balcão.</div><div class="pt-patch pt-review-bg pt-review-mobile" style="--x:10.39698%;--y:80.34026cqw;--w:79.39509%;--h:20.32136cqw;--size:3.59168cqw;--align:center">Mais de 2.400 baristas, mixologistas e aficionados empenhados em preparar cocktails perfeitos com a máxima rapidez e precisão.</div>
+<header class="art-title art-title--reviews">
+          <h2 class="section-title">O que dizem do <span class="section-title__accent">Kit Completo?</span></h2>
+        </header>
+      </div>
+      <span class="art-join" style="--join-before: 3.5%" aria-hidden="true"></span>
+      <div class="pt-social"><picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/01-prova-480.avif 480w, assets/social/01-prova-800.avif 800w, assets/social/01-prova-1058.avif 1058w"><img src="assets/social/01-prova.webp" alt="" width="1058" height="1058" loading="lazy" decoding="async"></picture><div class="pt-patch pt-quote" style="--x:13.23251%;--y:11.15312cqw;--w:73.25142%;--h:11.81474cqw;--size:3.02457cqw;--align:left">Usei a aplicação enquanto praticava. Já não preciso de decorar as quantidades. Ajudou-me mesmo!</div></div>
+      <span class="art-join" style="--join-bg: linear-gradient(90deg, #f6e8de, #f3e7dc, #f5e8de)" aria-hidden="true"></span>
+      <div class="pt-social"><picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/02-prova-480.avif 480w, assets/social/02-prova-800.avif 800w, assets/social/02-prova-1058.avif 1058w"><img src="assets/social/02-prova.webp" alt="" width="1058" height="1058" loading="lazy" decoding="async"></picture><div class="pt-patch pt-quote" style="--x:13.23251%;--y:11.15312cqw;--w:73.25142%;--h:11.81474cqw;--size:3.02457cqw;--align:left">Com a aplicação preparo os cocktails sem ter de procurar as doses. Ajudou-me imenso!</div></div>
+      <span class="art-join" style="--join-bg: #ebdad0; --join-before: 5%" aria-hidden="true"></span>
+      <div class="pt-social"><picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/03-prova-480.avif 480w, assets/social/03-prova-800.avif 800w, assets/social/03-prova-1058.avif 1058w"><img src="assets/social/03-prova.webp" alt="" width="1058" height="1058" loading="lazy" decoding="async"></picture><div class="pt-patch pt-quote" style="--x:13.23251%;--y:11.15312cqw;--w:73.25142%;--h:11.81474cqw;--size:3.02457cqw;--align:left">Com a aplicação tenho sempre as doses e os passos à mão. Simplificou mesmo o meu trabalho no bar!</div></div>
+      <span class="art-join" style="--join-bg: #f2e3d8; --join-before: 5%" aria-hidden="true"></span>
+      <div class="pt-social"><picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/04-prova-480.avif 480w, assets/social/04-prova-800.avif 800w, assets/social/04-prova-1058.avif 1058w"><img src="assets/social/04-prova.webp" alt="" width="1058" height="1058" loading="lazy" decoding="async"></picture><div class="pt-patch pt-quote" style="--x:13.23251%;--y:11.15312cqw;--w:73.25142%;--h:11.81474cqw;--size:3.02457cqw;--align:left">Com a aplicação segui as receitas passo a passo. Já não tive de adivinhar as doses!</div></div>
+      <span class="art-join art-join--luca" aria-hidden="true"></span>
+      <div class="pt-social"><picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/social/05-prova-480.avif?v=luca-20261205 480w, assets/social/05-prova-800.avif?v=luca-20261205 800w, assets/social/05-prova-1058.avif?v=luca-20261205 1058w"><img src="assets/social/05-prova.webp?v=luca-20261205" alt="" width="1058" height="1058" loading="lazy" decoding="async"></picture><div class="pt-patch pt-quote" style="--x:13.23251%;--y:11.15312cqw;--w:73.25142%;--h:11.81474cqw;--size:3.02457cqw;--align:left">A aplicação ajudou-me a preparar cocktails com mais segurança. As fichas são claríssimas!</div></div>
+    </section>
+    <span class="art-join art-join--offer" aria-hidden="true"></span>
+    <section class="preview-panel preview-panel--more" aria-label="Outros cocktails do kit">
+      <div class="art-titled">
+        <picture class="responsive-art"><source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/11-anteprima-extra-480.avif 480w, assets/11-anteprima-extra-800.avif 800w, assets/11-anteprima-extra-1058.avif 1058w"><img src="assets/11-anteprima-extra.webp" alt="Mais exemplos de fichas" width="1058" height="1250" loading="lazy" decoding="async"></picture>
+        <div class="pt-patch pt-peach pt-preview" style="--x:10.86957%;--y:32.60870cqw;--w:78.44991%;--h:13.70510cqw;--size:2.74102cqw;--align:center"><b>Veja outros exemplos do que vai receber.</b><span>Folheie mais 20 das 312 fichas do kit, dos aperitivos aos cocktails modernos.</span></div>
+<header class="art-title art-title--more">
+          <p class="section-kicker">Outros cocktails do kit</p>
+          <h2 class="section-title">Quer ver <span class="section-title__accent">mais receitas?</span></h2>
+        </header>
+      </div>
+      <div class="carousel" data-carousel role="region" aria-roledescription="carrossel" aria-label="Outros 20 exemplos de fichas de cocktails">
+        <div class="carousel__viewport">
+          <ul class="carousel__track" aria-live="off">
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/37-ficha-134.webp" srcset="assets/fichas/37-ficha-134-480.webp 480w, assets/fichas/37-ficha-134.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Margarita picante</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/17-ficha-166.webp" srcset="assets/fichas/17-ficha-166-480.webp 480w, assets/fichas/17-ficha-166.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Kir Royale</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/19-ficha-180.webp" srcset="assets/fichas/19-ficha-180-480.webp 480w, assets/fichas/19-ficha-180.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Grasshopper</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/12-ficha-082.webp" srcset="assets/fichas/12-ficha-082-480.webp 480w, assets/fichas/12-ficha-082.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Negroni Sbagliato</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/34-ficha-116.webp" srcset="assets/fichas/34-ficha-116-480.webp 480w, assets/fichas/34-ficha-116.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Bahama Mama</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/38-ficha-139.webp" srcset="assets/fichas/38-ficha-139-480.webp 480w, assets/fichas/38-ficha-139.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">El Diablo</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/36-ficha-126.webp" srcset="assets/fichas/36-ficha-126-480.webp 480w, assets/fichas/36-ficha-126.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Old Cuban</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/02-ficha-100.webp" srcset="assets/fichas/02-ficha-100-480.webp 480w, assets/fichas/02-ficha-100.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Russian Spring Punch</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/16-ficha-163.webp" srcset="assets/fichas/16-ficha-163-480.webp 480w, assets/fichas/16-ficha-163.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Campari Spritz</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/35-ficha-124.webp" srcset="assets/fichas/35-ficha-124-480.webp 480w, assets/fichas/35-ficha-124.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Missionary’s Downfall</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/18-ficha-173.webp" srcset="assets/fichas/18-ficha-173-480.webp 480w, assets/fichas/18-ficha-173.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Sherry Cobbler</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/20-ficha-183.webp" srcset="assets/fichas/20-ficha-183-480.webp 480w, assets/fichas/20-ficha-183.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Irish Coffee</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/21-ficha-189.webp" srcset="assets/fichas/21-ficha-189-480.webp 480w, assets/fichas/21-ficha-189.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">B-52</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/03-ficha-018.webp" srcset="assets/fichas/03-ficha-018-480.webp 480w, assets/fichas/03-ficha-018.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Quentão brasileiro</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/24-ficha-215.webp" srcset="assets/fichas/24-ficha-215-480.webp 480w, assets/fichas/24-ficha-215.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Chartreuse Swizzle</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/25-ficha-219.webp" srcset="assets/fichas/25-ficha-219-480.webp 480w, assets/fichas/25-ficha-219.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Cherry Hibiscus Gin Fizz</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/26-ficha-237.webp" srcset="assets/fichas/26-ficha-237-480.webp 480w, assets/fichas/26-ficha-237.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Dragon Fruit Mezcal Cooler</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/27-ficha-245.webp" srcset="assets/fichas/27-ficha-245-480.webp 480w, assets/fichas/27-ficha-245.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Blueberry Violet Vodka Fizz</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/28-ficha-254.webp" srcset="assets/fichas/28-ficha-254-480.webp 480w, assets/fichas/28-ficha-254.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Pineapple Blue Curaçao Vodka Cooler</span></div></li>
+            <li class="carousel__card"><div class="carousel__face"><picture class="responsive-art"><img src="assets/fichas/29-ficha-278.webp" srcset="assets/fichas/29-ficha-278-480.webp 480w, assets/fichas/29-ficha-278.webp 800w" sizes="(max-width: 600px) 71.28vw, min(64.8vw, 680px)" alt="" width="800" height="1200" loading="lazy" decoding="async"></picture><span class="carousel__name">Pistachio Coffee Vodka Cream</span></div></li>
+          </ul>
         </div>
+        <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Ficha anterior">‹</button>
+        <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Ficha seguinte">›</button>
+        <div class="carousel__progress" aria-hidden="true"><span class="carousel__progress-fill"></span></div>
       </div>
     </section>
+    <section class="guarantee" aria-labelledby="garanzia-title">
+      <h2 id="garanzia-title" class="section-title">Garantia de reembolso de 7 dias</h2>
+      <img class="pt-seal" src="assets/garantia-pt.webp" alt="Garantia incondicional de 7 dias, 100% sem risco" width="640" height="628" loading="lazy">
+      <p>Se o Kit Completo não for adequado para si, pode solicitar o <strong>reembolso integral até 7 dias após a compra</strong>. Aceda ao <a href="https://refund.hotmart.com/">portal de reembolsos da Hotmart</a> com o número da transação indicado no e-mail de confirmação e siga as instruções.</p>
+    </section>
+    <section class="offer" aria-label="Oferta do Kit Completo">
+      <header class="offer__intro">
+        <h2 class="section-title">Não perca esta oportunidade! <span class="section-title__accent">312 receitas de cocktails explicadas passo a passo</span></h2>
+        <p>Só hoje, o Kit Completo é seu por <strong>19,99&nbsp;€</strong>. Paga uma única vez e acede de imediato às 312 fichas ilustradas, à aplicação e aos 4 guias bónus.</p>
+      </header>
+      <div class="pt-offer-art"><picture class="offer__art">
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/08-offerta-480.avif 480w, assets/08-offerta-800.avif 800w, assets/08-offerta-1058.avif 1058w">
+        <img src="assets/08-offerta.webp" alt="Apresentação da oferta do Kit Completo" width="1058" height="1260" loading="lazy" decoding="async">
+      </picture><div class="pt-patch pt-book" style="--x:37.80718%;--y:28.33932cqw;--w:28.12854%;--h:12.24953cqw;--size:0.94518cqw;--align:center"></div><div class="pt-patch pt-book" style="--x:48.69565%;--y:41.49622cqw;--w:16.96786%;--h:9.25520cqw;--size:0.94518cqw;--align:center"></div><div class="pt-patch pt-book pt-book-title" style="--x:37.80718%;--y:28.33932cqw;--w:28.12854%;--h:8.25709cqw;--size:3.62949cqw;--align:center"><span>BARTENDER<br>DE RESPEITO</span></div><div class="pt-patch pt-book pt-book-sub" style="--x:38.98677%;--y:37.23157cqw;--w:25.40643%;--h:3.08507cqw;--size:1.45180cqw;--align:center"><span>MANUAL DE SOBREVIVÊNCIA<br>ATRÁS DO BALCÃO</span></div><div class="pt-patch pt-book pt-book-number" style="--x:50.32892%;--y:42.04064cqw;--w:14.97164%;--h:3.90170cqw;--size:3.62949cqw;--align:center"><span>+312</span></div><div class="pt-patch pt-book pt-book-label" style="--x:48.69565%;--y:46.39603cqw;--w:16.87713%;--h:4.26465cqw;--size:1.63327cqw;--align:center"><span>FICHAS VISUAIS<br>DE COCKTAILS</span></div><div class="pt-patch pt-book pt-book-list" style="--x:51.59924%;--y:51.47732cqw;--w:14.24575%;--h:8.89225cqw;--size:0.81664cqw;--align:center"><span>RECEITAS PASSO A PASSO<br>INGREDIENTES E DOSES<br>TÉCNICAS DE PREPARAÇÃO<br>HISTÓRIA E CURIOSIDADES<br>CONSELHOS DE APRESENTAÇÃO</span></div><div class="pt-patch pt-medal" style="--x:11.53119%;--y:54.25331cqw;--w:13.70510%;--h:4.72590cqw;--size:1.79584cqw;--align:center"><span>ACESSO<br>IMEDIATO</span></div><div class="pt-patch pt-medal pt-medal-small" style="--x:26.84310%;--y:58.03403cqw;--w:6.52174%;--h:5.48204cqw;--size:0.85066cqw;--align:center"><span>ACESSO À APP<br>PARA<br>BARTENDERS</span></div><div class="pt-patch pt-device" style="--x:68.52552%;--y:40.05955cqw;--w:9.82987%;--h:1.70132cqw;--size:0.94518cqw;--align:center"><span>RECEITUÁRIO DE BAR</span></div><div class="pt-patch pt-device" style="--x:80.34026%;--y:46.20321cqw;--w:16.06805%;--h:1.70132cqw;--size:0.94518cqw;--align:center"><span>RECEITUÁRIO DE BAR</span></div><div class="pt-patch pt-peach pt-offer-label" style="--x:14.17769%;--y:67.39130cqw;--w:72.30624%;--h:7.08885cqw;--size:4.82042cqw;--align:center">DESCONTO POR TEMPO LIMITADO</div><div class="pt-patch pt-peach" style="--x:22.21172%;--y:75.14178cqw;--w:55.57656%;--h:5.38752cqw;--size:3.21361cqw;--align:center">Preço de referência: <s>€57,00</s></div></div>
+      <p class="offer__today">Oferta só hoje <time data-offer-date hidden></time></p>
+      <p class="offer__price"><span class="offer__currency">€</span><span>19</span><span class="offer__cents">,99</span></p>
+      <div class="offer__action">
+        <a class="offer__checkout" href="#checkout-info" data-checkout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M2 3h3l3 12h11l2-8H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span>SIM, QUERO O KIT COMPLETO</span>
+        </a>
+        <p class="pt-checkout-target" hidden>Ligação de pagamento de Portugal por configurar.</p>
+      </div>
+    </section>
+    <section class="bonus-guides art-titled" aria-labelledby="bonus-title">
+      <picture>
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/07-guide-bonus-480.avif 480w, assets/07-guide-bonus-800.avif 800w, assets/07-guide-bonus-1058.avif 1058w">
+        <img src="assets/07-guide-bonus.webp" alt="Os quatro guias bónus" width="1058" height="1468" loading="lazy" decoding="async">
+      </picture>
+      <div class="pt-patch pt-bonus pt-peach" style="--x:25.51985%;--y:19.18715cqw;--w:68.99811%;--h:13.42155cqw;--size:3.30813cqw;--align:left"><b>O CÓDIGO DA CRISTALARIA</b><span>O copo certo para cada cocktail, com conselhos sobre gelo e temperatura.</span></div><div class="pt-patch pt-bonus pt-peach" style="--x:25.51985%;--y:47.54253cqw;--w:68.99811%;--h:13.42155cqw;--size:3.30813cqw;--align:left"><b>OPERAÇÃO SEM CAOS</b><span>Organize o turno, calcule os custos e controle as existências e as margens.</span></div><div class="pt-patch pt-bonus pt-peach" style="--x:25.51985%;--y:75.89792cqw;--w:68.99811%;--h:13.42155cqw;--size:3.30813cqw;--align:left"><b>20 COCKTAILS PARA COMEÇAR</b><span>Aprenda as técnicas de base e prepare 20 cocktails clássicos passo a passo.</span></div><div class="pt-patch pt-bonus pt-peach" style="--x:25.51985%;--y:104.25331cqw;--w:68.99811%;--h:13.42155cqw;--size:3.30813cqw;--align:left"><b>CONVERSAS DE BARTENDER</b><span>Faça as perguntas certas, sugira um cocktail e confirme o pedido.</span></div><div class="pt-patch pt-peach" style="--x:4.91493%;--y:19.28166cqw;--w:17.48582%;--h:26.46503cqw;--size:1.89036cqw;--align:center"></div><img class="pt-bonus-cover" src="assets/guia-14.png" alt="Capa do guia bónus" style="--x:5.3%;--y:19.84877cqw;--w:16.5%;--h:25cqw" loading="lazy"><div class="pt-patch pt-peach" style="--x:4.91493%;--y:47.63705cqw;--w:17.48582%;--h:26.46503cqw;--size:1.89036cqw;--align:center"></div><img class="pt-bonus-cover" src="assets/guia-16.png" alt="Capa do guia bónus" style="--x:5.3%;--y:48.20416cqw;--w:16.5%;--h:25cqw" loading="lazy"><div class="pt-patch pt-peach" style="--x:4.91493%;--y:75.99244cqw;--w:17.48582%;--h:26.46503cqw;--size:1.89036cqw;--align:center"></div><img class="pt-bonus-cover" src="assets/guia-17.png" alt="Capa do guia bónus" style="--x:5.3%;--y:76.55955cqw;--w:16.5%;--h:25cqw" loading="lazy"><div class="pt-patch pt-peach" style="--x:4.91493%;--y:106.23819cqw;--w:17.48582%;--h:26.46503cqw;--size:1.89036cqw;--align:center"></div><img class="pt-bonus-cover" src="assets/guia-15.png" alt="Capa do guia bónus" style="--x:5.3%;--y:106.80529cqw;--w:16.5%;--h:25cqw" loading="lazy"><div class="pt-patch pt-bubble" style="--x:42.06049%;--y:121.07750cqw;--w:29.01701%;--h:4.63138cqw;--size:2.55198cqw;--align:center">Que tal um Daiquiri?</div><div class="pt-patch pt-bubble pt-bubble-gold" style="--x:54.06427%;--y:127.03214cqw;--w:23.34594%;--h:4.53686cqw;--size:2.55198cqw;--align:center">Sim, perfeito!</div>
+<header class="art-title art-title--bonuses">
+        <h2 class="section-title" id="bonus-title">Compre hoje e receba <span class="section-title__accent">4 bónus exclusivos</span></h2>
+      </header>
+    </section>
+    <section class="recap art-titled" aria-labelledby="recap-title">
+      <picture>
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/10-riepilogo-480.avif 480w, assets/10-riepilogo-800.avif 800w, assets/10-riepilogo-1058.avif 1058w">
+        <img src="assets/10-riepilogo.webp" alt="Resumo do Kit Completo" width="1058" height="1072" loading="lazy" decoding="async">
+      </picture>
+      <div class="pt-patch pt-recap" style="--x:16.25709%;--y:21.73913cqw;--w:76.37051%;--h:13.32703cqw;--size:3.02457cqw;--align:left"><b>312 fichas visuais de cocktails</b><span>Ingredientes, doses, copo, gelo e preparação passo a passo.</span></div><div class="pt-patch pt-recap" style="--x:16.25709%;--y:37.05104cqw;--w:76.37051%;--h:13.32703cqw;--size:3.02457cqw;--align:left"><b>13 volumes ilustrados</b><span>Dos clássicos aos sem álcool, organizados por estilo.</span></div><div class="pt-patch pt-recap" style="--x:16.25709%;--y:52.36295cqw;--w:76.37051%;--h:13.32703cqw;--size:3.02457cqw;--align:left"><b>Acesso à aplicação para bartenders</b><span>Pesquise receitas e guarde favoritos no telemóvel ou computador.</span></div><div class="pt-patch pt-recap" style="--x:16.25709%;--y:67.67486cqw;--w:76.37051%;--h:13.32703cqw;--size:3.02457cqw;--align:left"><b>4 guias bónus</b><span>Cristalaria, conversas ao balcão, gestão do turno e 20 cocktails para começar.</span></div><div class="pt-patch pt-recap" style="--x:16.25709%;--y:82.98677cqw;--w:76.37051%;--h:13.32703cqw;--size:3.02457cqw;--align:left"><b>Acesso digital imediato</b><span>Após a confirmação da Hotmart, utilize o e-mail da compra para aceder.</span></div>
+<header class="art-title art-title--recap">
+        <h2 class="section-title" id="recap-title">Eis o que recebe <span class="section-title__accent">com o Kit Completo</span></h2>
+      </header>
+    </section>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__inner">
+        <h2 id="faq-title" class="section-title">Perguntas frequentes</h2>
 
-    <section class="secao testemunhos" aria-labelledby="testemunhos-titulo">
-      <div class="limite">
-        <p class="sobretitulo centro">Experiências de utilização</p>
-        <h2 id="testemunhos-titulo">O que dizem do Kit Completo?</h2>
-        <p class="intro">Testemunhos da página de referência, traduzidos para português.</p>
-        <div class="grelha-testemunhos"><blockquote><p>«Usei a aplicação enquanto praticava. Já não tenho de calcular as doses de cabeça. Ajudou-me mesmo!»</p><cite>Tommaso</cite></blockquote><blockquote><p>«Com a aplicação, preparo cocktails sem ter de procurar as doses. Ajudou-me imenso!»</p><cite>Martina</cite></blockquote><blockquote><p>«Com a aplicação, tenho sempre as doses e os passos à mão. Simplificou-me muito o trabalho no bar!»</p><cite>Diego</cite></blockquote><blockquote><p>«Com a aplicação, segui as receitas passo a passo. Deixei de ter de adivinhar as doses!»</p><cite>Matteo</cite></blockquote><blockquote><p>«A aplicação ajudou-me a preparar cocktails com mais confiança. As fichas são muito claras!»</p><cite>Luca</cite></blockquote></div>
+        <details name="faq">
+          <summary>O pagamento é único?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">O Kit Completo é adquirido através de um único pagamento na Hotmart, sem renovações mensais ou anuais.</p>
+        </details>
+        <details name="faq">
+          <summary>Posso utilizá-lo no telemóvel ao balcão?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Sim. Pode procurar um cocktail no telemóvel e abrir a ficha para consultar as doses e os passos durante o serviço. A aplicação também está disponível no computador.</p>
+        </details>
+        <details name="faq">
+          <summary>É um curso com certificado?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">O Kit Completo é um receituário digital com fichas ilustradas e guias práticos para estudar e consultar. Não emite certificado.</p>
+        </details>
+        <details name="faq">
+          <summary>Como posso pedir um reembolso?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Pode solicitar o reembolso integral até 7 dias após a compra. Aceda ao <a href="https://refund.hotmart.com/">portal de reembolsos da Hotmart</a> e introduza o número da transação indicado no e-mail de confirmação.</p>
+        </details>
+        <details name="faq">
+          <summary>O que inclui o Kit Completo?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Recebe 312 fichas visuais em 13 volumes ilustrados e acesso à aplicação para pesquisar receitas e guardar favoritos. Inclui 4 guias bónus, Código da Cristalaria, Conversas de Bartender, Operação Sem Caos e 20 Cocktails para Começar.</p>
+        </details>
+        <details name="faq">
+          <summary>Como são preparadas as fichas de cocktails?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Preparamos as fichas e pedimos a profissionais de confiança, que trabalham em bares, restaurantes, espaços de praia e eventos, que as revejam. Após a aprovação, publicamos as fichas ilustradas. O seu contributo ajuda-nos a apresentar receitas claras e fáceis de seguir.</p>
+        </details>
+        <details name="faq">
+          <summary>Preciso de experiência para começar?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Pode começar do zero. As fichas mostram ingredientes, doses, copo, gelo e preparação passo a passo. O guia dos primeiros 20 cocktails dá-lhe um ponto de partida para praticar.</p>
+        </details>
+        <details name="faq">
+          <summary>É útil para quem já trabalha num bar?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Sim. Pode utilizá-lo para rever receitas e consultar doses, técnicas, copos e guarnições. Os guias também ajudam no serviço e na organização do turno.</p>
+        </details>
+        <details name="faq">
+          <summary>Como e quando recebo o acesso?<span class="faq__chevron" aria-hidden="true"></span></summary>
+          <p class="faq__answer">Após a confirmação do pagamento, a Hotmart envia as instruções de acesso para o endereço utilizado na compra. Utilize o mesmo endereço para criar a sua conta na aplicação.</p>
+        </details>
       </div>
     </section>
+    <section class="offer" aria-label="Oferta do Kit Completo">
+      <header class="offer__intro">
+        <h2 class="section-title">Não perca esta oportunidade! <span class="section-title__accent">312 receitas de cocktails explicadas passo a passo</span></h2>
+        <p>Só hoje, o Kit Completo é seu por <strong>19,99&nbsp;€</strong>. Paga uma única vez e acede de imediato às 312 fichas ilustradas, à aplicação e aos 4 guias bónus.</p>
+      </header>
+      <div class="pt-offer-art"><picture class="offer__art">
+        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/08-offerta-480.avif 480w, assets/08-offerta-800.avif 800w, assets/08-offerta-1058.avif 1058w">
+        <img src="assets/08-offerta.webp" alt="Apresentação da oferta do Kit Completo" width="1058" height="1260" loading="lazy" decoding="async">
+      </picture><div class="pt-patch pt-book" style="--x:37.80718%;--y:28.33932cqw;--w:28.12854%;--h:12.24953cqw;--size:0.94518cqw;--align:center"></div><div class="pt-patch pt-book" style="--x:48.69565%;--y:41.49622cqw;--w:16.96786%;--h:9.25520cqw;--size:0.94518cqw;--align:center"></div><div class="pt-patch pt-book pt-book-title" style="--x:37.80718%;--y:28.33932cqw;--w:28.12854%;--h:8.25709cqw;--size:3.62949cqw;--align:center"><span>BARTENDER<br>DE RESPEITO</span></div><div class="pt-patch pt-book pt-book-sub" style="--x:38.98677%;--y:37.23157cqw;--w:25.40643%;--h:3.08507cqw;--size:1.45180cqw;--align:center"><span>MANUAL DE SOBREVIVÊNCIA<br>ATRÁS DO BALCÃO</span></div><div class="pt-patch pt-book pt-book-number" style="--x:50.32892%;--y:42.04064cqw;--w:14.97164%;--h:3.90170cqw;--size:3.62949cqw;--align:center"><span>+312</span></div><div class="pt-patch pt-book pt-book-label" style="--x:48.69565%;--y:46.39603cqw;--w:16.87713%;--h:4.26465cqw;--size:1.63327cqw;--align:center"><span>FICHAS VISUAIS<br>DE COCKTAILS</span></div><div class="pt-patch pt-book pt-book-list" style="--x:51.59924%;--y:51.47732cqw;--w:14.24575%;--h:8.89225cqw;--size:0.81664cqw;--align:center"><span>RECEITAS PASSO A PASSO<br>INGREDIENTES E DOSES<br>TÉCNICAS DE PREPARAÇÃO<br>HISTÓRIA E CURIOSIDADES<br>CONSELHOS DE APRESENTAÇÃO</span></div><div class="pt-patch pt-medal" style="--x:11.53119%;--y:54.25331cqw;--w:13.70510%;--h:4.72590cqw;--size:1.79584cqw;--align:center"><span>ACESSO<br>IMEDIATO</span></div><div class="pt-patch pt-medal pt-medal-small" style="--x:26.84310%;--y:58.03403cqw;--w:6.52174%;--h:5.48204cqw;--size:0.85066cqw;--align:center"><span>ACESSO À APP<br>PARA<br>BARTENDERS</span></div><div class="pt-patch pt-device" style="--x:68.52552%;--y:40.05955cqw;--w:9.82987%;--h:1.70132cqw;--size:0.94518cqw;--align:center"><span>RECEITUÁRIO DE BAR</span></div><div class="pt-patch pt-device" style="--x:80.34026%;--y:46.20321cqw;--w:16.06805%;--h:1.70132cqw;--size:0.94518cqw;--align:center"><span>RECEITUÁRIO DE BAR</span></div><div class="pt-patch pt-peach pt-offer-label" style="--x:14.17769%;--y:67.39130cqw;--w:72.30624%;--h:7.08885cqw;--size:4.82042cqw;--align:center">DESCONTO POR TEMPO LIMITADO</div><div class="pt-patch pt-peach" style="--x:22.21172%;--y:75.14178cqw;--w:55.57656%;--h:5.38752cqw;--size:3.21361cqw;--align:center">Preço de referência: <s>€57,00</s></div></div>
+      <p class="offer__today">Oferta só hoje <time data-offer-date hidden></time></p>
+      <p class="offer__price"><span class="offer__currency">€</span><span>19</span><span class="offer__cents">,99</span></p>
+      <div class="offer__action">
+        <a class="offer__checkout" href="#checkout-info" data-checkout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M2 3h3l3 12h11l2-8H6"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+          </svg>
+          <span>SIM, QUERO O KIT COMPLETO</span>
+        </a>
+        <p class="pt-checkout-target" hidden>Ligação de pagamento de Portugal por configurar.</p>
+      </div>
+    </section>
+  </main><footer class="site-footer">
+    <p><strong>Bartender de Respeito</strong> Produto digital. Pagamento através da Hotmart.</p>
+  </footer>
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach(carousel => {
+      const viewport = carousel.querySelector('.carousel__viewport');
+      const track = carousel.querySelector('.carousel__track');
+      const progressFill = carousel.querySelector('.carousel__progress-fill');
+      const slides = [...track.children];
+      const count = slides.length;
+      const cycleDuration = 52_000;
+      const cardDuration = cycleDuration / count;
+      const pauseDuration = 6000;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-    <section class="secao exemplos" aria-labelledby="mais-titulo">
-      <div class="limite">
-        <p class="sobretitulo centro">Mais cocktails do kit</p>
-        <h2 id="mais-titulo">Quer ver mais exemplos?</h2>
-        <p class="intro">Continue a explorar outras fichas da coleção.</p>
-        <div class="carrossel" aria-label="Carrossel 2"><div class="trilho" tabindex="0" aria-label="Fichas de cocktails"><button type="button" class="ficha" data-nome="Margarita picante" data-completa="assets/fichas/37-ficha-134.webp" aria-label="Ampliar ficha de Margarita picante"><img src="assets/fichas/37-ficha-134-480.webp" alt="" loading="lazy" width="480" height="680"><span>Margarita picante</span></button><button type="button" class="ficha" data-nome="Kir Royale" data-completa="assets/fichas/17-ficha-166.webp" aria-label="Ampliar ficha de Kir Royale"><img src="assets/fichas/17-ficha-166-480.webp" alt="" loading="lazy" width="480" height="680"><span>Kir Royale</span></button><button type="button" class="ficha" data-nome="Grasshopper" data-completa="assets/fichas/19-ficha-180.webp" aria-label="Ampliar ficha de Grasshopper"><img src="assets/fichas/19-ficha-180-480.webp" alt="" loading="lazy" width="480" height="680"><span>Grasshopper</span></button><button type="button" class="ficha" data-nome="Negroni Sbagliato" data-completa="assets/fichas/12-ficha-082.webp" aria-label="Ampliar ficha de Negroni Sbagliato"><img src="assets/fichas/12-ficha-082-480.webp" alt="" loading="lazy" width="480" height="680"><span>Negroni Sbagliato</span></button><button type="button" class="ficha" data-nome="Bahama Mama" data-completa="assets/fichas/34-ficha-116.webp" aria-label="Ampliar ficha de Bahama Mama"><img src="assets/fichas/34-ficha-116-480.webp" alt="" loading="lazy" width="480" height="680"><span>Bahama Mama</span></button><button type="button" class="ficha" data-nome="El Diablo" data-completa="assets/fichas/38-ficha-139.webp" aria-label="Ampliar ficha de El Diablo"><img src="assets/fichas/38-ficha-139-480.webp" alt="" loading="lazy" width="480" height="680"><span>El Diablo</span></button><button type="button" class="ficha" data-nome="Old Cuban" data-completa="assets/fichas/36-ficha-126.webp" aria-label="Ampliar ficha de Old Cuban"><img src="assets/fichas/36-ficha-126-480.webp" alt="" loading="lazy" width="480" height="680"><span>Old Cuban</span></button><button type="button" class="ficha" data-nome="Russian Spring Punch" data-completa="assets/fichas/02-ficha-100.webp" aria-label="Ampliar ficha de Russian Spring Punch"><img src="assets/fichas/02-ficha-100-480.webp" alt="" loading="lazy" width="480" height="680"><span>Russian Spring Punch</span></button><button type="button" class="ficha" data-nome="Campari Spritz" data-completa="assets/fichas/16-ficha-163.webp" aria-label="Ampliar ficha de Campari Spritz"><img src="assets/fichas/16-ficha-163-480.webp" alt="" loading="lazy" width="480" height="680"><span>Campari Spritz</span></button><button type="button" class="ficha" data-nome="Missionary’s Downfall" data-completa="assets/fichas/35-ficha-124.webp" aria-label="Ampliar ficha de Missionary’s Downfall"><img src="assets/fichas/35-ficha-124-480.webp" alt="" loading="lazy" width="480" height="680"><span>Missionary’s Downfall</span></button><button type="button" class="ficha" data-nome="Sherry Cobbler" data-completa="assets/fichas/18-ficha-173.webp" aria-label="Ampliar ficha de Sherry Cobbler"><img src="assets/fichas/18-ficha-173-480.webp" alt="" loading="lazy" width="480" height="680"><span>Sherry Cobbler</span></button><button type="button" class="ficha" data-nome="Irish Coffee" data-completa="assets/fichas/20-ficha-183.webp" aria-label="Ampliar ficha de Irish Coffee"><img src="assets/fichas/20-ficha-183-480.webp" alt="" loading="lazy" width="480" height="680"><span>Irish Coffee</span></button><button type="button" class="ficha" data-nome="B-52" data-completa="assets/fichas/21-ficha-189.webp" aria-label="Ampliar ficha de B-52"><img src="assets/fichas/21-ficha-189-480.webp" alt="" loading="lazy" width="480" height="680"><span>B-52</span></button><button type="button" class="ficha" data-nome="Quentão brasileiro" data-completa="assets/fichas/03-ficha-018.webp" aria-label="Ampliar ficha de Quentão brasileiro"><img src="assets/fichas/03-ficha-018-480.webp" alt="" loading="lazy" width="480" height="680"><span>Quentão brasileiro</span></button><button type="button" class="ficha" data-nome="Chartreuse Swizzle" data-completa="assets/fichas/24-ficha-215.webp" aria-label="Ampliar ficha de Chartreuse Swizzle"><img src="assets/fichas/24-ficha-215-480.webp" alt="" loading="lazy" width="480" height="680"><span>Chartreuse Swizzle</span></button><button type="button" class="ficha" data-nome="Cherry Hibiscus Gin Fizz" data-completa="assets/fichas/25-ficha-219.webp" aria-label="Ampliar ficha de Cherry Hibiscus Gin Fizz"><img src="assets/fichas/25-ficha-219-480.webp" alt="" loading="lazy" width="480" height="680"><span>Cherry Hibiscus Gin Fizz</span></button><button type="button" class="ficha" data-nome="Dragon Fruit Mezcal Cooler" data-completa="assets/fichas/26-ficha-237.webp" aria-label="Ampliar ficha de Dragon Fruit Mezcal Cooler"><img src="assets/fichas/26-ficha-237-480.webp" alt="" loading="lazy" width="480" height="680"><span>Dragon Fruit Mezcal Cooler</span></button><button type="button" class="ficha" data-nome="Blueberry Violet Vodka Fizz" data-completa="assets/fichas/27-ficha-245.webp" aria-label="Ampliar ficha de Blueberry Violet Vodka Fizz"><img src="assets/fichas/27-ficha-245-480.webp" alt="" loading="lazy" width="480" height="680"><span>Blueberry Violet Vodka Fizz</span></button><button type="button" class="ficha" data-nome="Pineapple Blue Curaçao Vodka Cooler" data-completa="assets/fichas/28-ficha-254.webp" aria-label="Ampliar ficha de Pineapple Blue Curaçao Vodka Cooler"><img src="assets/fichas/28-ficha-254-480.webp" alt="" loading="lazy" width="480" height="680"><span>Pineapple Blue Curaçao Vodka Cooler</span></button><button type="button" class="ficha" data-nome="Pistachio Coffee Vodka Cream" data-completa="assets/fichas/29-ficha-278.webp" aria-label="Ampliar ficha de Pistachio Coffee Vodka Cream"><img src="assets/fichas/29-ficha-278-480.webp" alt="" loading="lazy" width="480" height="680"><span>Pistachio Coffee Vodka Cream</span></button></div><div class="controlos"><button type="button" class="anterior" aria-label="Fichas anteriores">‹</button><span class="posicao" aria-live="polite">1 / 20</span><button type="button" class="seguinte" aria-label="Fichas seguintes">›</button></div></div>
-      </div>
-    </section>
+      function cloneSlide(slide) {
+        const clone = slide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.inert = true;
+        return clone;
+      }
 
-    <section class="secao garantia" aria-labelledby="garantia-titulo">
-      <div class="limite garantia-layout">
-        <img src="assets/imagens/garantia.webp" width="1254" height="1254" loading="lazy" alt="Selo de garantia de 7 dias">
-        <div><p class="sobretitulo">Garantia</p><h2 id="garantia-titulo">Garantia de reembolso de 7 dias</h2>
-          <p>Se o kit não for adequado para si, pode solicitar o reembolso integral até 7 dias após a compra. Aceda ao <a href="https://refund.hotmart.com/">portal de reembolsos da Hotmart</a> com o número da transação indicado no e-mail de confirmação.</p></div>
-      </div>
-    </section>
+      // Keep both neighboring cards visible when the loop or an arrow crosses the seam.
+      const trailingClones = slides.slice(0, 2).map(cloneSlide);
+      const leadingClones = slides.slice(-2).map(cloneSlide);
+      track.prepend(...leadingClones);
+      track.append(...trailingClones);
 
-    <section class="secao oferta" id="oferta" aria-labelledby="oferta-titulo">
-      <div class="limite centro">
-        <p class="sobretitulo">Oferta do Kit Completo</p>
-        <h2 id="oferta-titulo">312 receitas ilustradas, passo a passo</h2>
-        <p class="intro">Um único pagamento para aceder às fichas, à aplicação e aos quatro guias bónus.</p>
-        <div class="oferta-arte"><img src="assets/imagens/kit-completo.webp" width="1478" height="1064" loading="lazy" alt="Montagem do Kit Completo com fichas, aplicação e bónus"></div>
-        <div class="preco"><span>Preço da oferta</span><strong>19,99 €</strong></div>
-        <a class="botao checkout" href="#checkout-info">Quero o Kit Completo <span aria-hidden="true">→</span></a>
-        <p id="checkout-info" class="nota">Ligação de pagamento por configurar.</p>
-      </div>
-    </section>
+      const drift = track.animate([], { duration: cycleDuration, iterations: Infinity });
+      const cycleProgress = progressFill.animate(
+        [
+          { transform: 'scaleX(.04)', opacity: 1 },
+          { transform: 'scaleX(1)', opacity: 1 }
+        ],
+        { duration: cycleDuration, iterations: Infinity }
+      );
+      drift.pause();
+      cycleProgress.pause();
 
-    <section class="secao bonus" aria-labelledby="bonus-titulo">
-      <div class="limite">
-        <p class="sobretitulo centro">Incluídos no kit</p>
-        <h2 id="bonus-titulo">Quatro guias bónus</h2>
-        <div class="grelha-guias"><article class="guia"><div class="capa-guia"><small>GUIA 01</small><strong>O Código da Cristalaria</strong><svg viewBox="0 0 160 125" aria-hidden="true" class="gravura" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-<path d="M12 23h59L43 66v32m-15 4h30M18 30h47M25 39h33"/>
-<path d="M89 28q-5 20 18 36v33m-15 5h31m-9-38q24-16 18-36zM94 36h33M97 43h26"/>
-<path d="M55 13l12 8m-5-12 5 12 10-4M13 111q68 9 134 0M8 116q72 8 144 0"/>
-<circle cx="48" cy="38" r="3"/><path d="M42 37l5-6"/>
-</svg></div><h3>O Código da Cristalaria</h3><p>Escolha o copo adequado e consulte as recomendações de gelo e temperatura.</p></article><article class="guia"><img src="assets/imagens/conversas.webp" alt="Mockup de Conversas ao Balcão" loading="lazy"><h3>Conversas ao Balcão</h3><p>Faça as perguntas certas, recomende um cocktail e confirme o pedido.</p></article><article class="guia"><div class="capa-guia"><small>GUIA 03</small><strong>Operação sem Caos</strong><svg viewBox="0 0 160 125" aria-hidden="true" class="gravura" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-<rect x="17" y="18" width="74" height="86" rx="5"/><path d="M35 17v-5h38v5M29 35h8m8 0h34m-50 13h8m8 0h30m-46 14h8m8 0h24m-40 14h8m8 0h18"/>
-<path d="M79 101h65M88 97V83h9v14m6 0V72h9v25m6 0V59h9v38m-41-28 18-16 13 3 17-22m-12 1 12-1-1 12"/>
-<path d="M14 112q68 8 133 0"/>
-</svg></div><h3>Operação sem Caos</h3><p>Organize o turno, calcule custos e acompanhe stocks e margens.</p></article><article class="guia"><img src="assets/imagens/vinte-cocktails.webp" alt="Mockup de 20 Cocktails para Começar" loading="lazy"><h3>20 Cocktails para Começar</h3><p>Aprenda as técnicas de base e prepare vinte cocktails clássicos passo a passo.</p></article></div>
-      </div>
-    </section>
+      let startX;
+      let cardStep;
+      let visible = false;
+      let manualMove;
+      let pendingTarget;
+      let manualPause;
 
-    <section class="secao resumo" aria-labelledby="resumo-titulo">
-      <div class="limite">
-        <h2 id="resumo-titulo">O que recebe no Kit Completo</h2>
-        <ul class="lista-situacoes">
-          <li>312 fichas visuais com ingredientes, doses e preparação.</li>
-          <li>13 volumes ilustrados, organizados por tema.</li>
-          <li>Acesso à aplicação para pesquisar e guardar favoritos.</li>
-          <li>Quatro guias práticos de apoio ao serviço.</li>
-          <li>Acesso digital após a confirmação do pagamento.</li>
-        </ul>
-      </div>
-    </section>
+      function position() {
+        const cardPosition = ((drift.currentTime ?? 0) % cycleDuration) / cardDuration;
+        const wholeCard = Math.round(cardPosition);
+        return Math.abs(cardPosition - wholeCard) < 1e-6 ? wholeCard : cardPosition;
+      }
 
-    <section class="secao faq" aria-labelledby="faq-titulo">
-      <div class="limite estreito">
-        <p class="sobretitulo centro">Dúvidas</p>
-        <h2 id="faq-titulo">Perguntas frequentes</h2>
-        <details name="faq"><summary>O pagamento é único?</summary><p>O Kit Completo é adquirido através de um único pagamento na Hotmart, sem renovações mensais ou anuais.</p></details><details name="faq"><summary>Posso utilizar o kit no telemóvel ao balcão?</summary><p>Sim. Pode procurar um cocktail no telemóvel e abrir a ficha para consultar as doses e os passos durante o serviço. A aplicação também está disponível no computador.</p></details><details name="faq"><summary>É um curso com certificado?</summary><p>O Kit Completo é um receituário digital com fichas ilustradas e guias práticos para consulta. Não emite certificado.</p></details><details name="faq"><summary>Como posso pedir um reembolso?</summary><p>Pode solicitar o reembolso integral até 7 dias após a compra. Aceda ao <a href="https://refund.hotmart.com/">portal de reembolsos da Hotmart</a> e introduza o número da transação indicado no e-mail de confirmação.</p></details><details name="faq"><summary>O que inclui o Kit Completo?</summary><p>Inclui 312 fichas visuais em 13 volumes ilustrados, acesso à aplicação para pesquisar e guardar favoritos e quatro guias bónus.</p></details><details name="faq"><summary>Como são preparadas as fichas?</summary><p>As fichas apresentam ingredientes, doses, copo, gelo e preparação ilustrada. Consulte cada ficha para seguir os passos.</p></details><details name="faq"><summary>Preciso de experiência para começar?</summary><p>Pode começar do zero. As fichas mostram os ingredientes, as doses, o copo, o gelo e a preparação passo a passo. O guia dos primeiros 20 cocktails ajuda a praticar.</p></details><details name="faq"><summary>É útil para quem já trabalha num bar?</summary><p>Pode utilizar o kit para rever receitas e consultar doses, técnicas, copos e guarnições. Os guias também abordam o serviço e a organização do turno.</p></details><details name="faq"><summary>Como e quando recebo o acesso?</summary><p>Após a confirmação do pagamento, a Hotmart envia as instruções de acesso para o endereço utilizado na compra. Utilize o mesmo endereço para criar a conta na aplicação.</p></details>
-      </div>
-    </section>
+      function transform(cardPosition) {
+        return 'translate3d(' + (startX - cardPosition * cardStep) + 'px,0,0)';
+      }
 
-    <section class="secao final" aria-labelledby="final-titulo">
-      <div class="limite centro">
-        <h2 id="final-titulo">Tenha a receita à mão</h2>
-        <p>O Kit Completo reúne as fichas ilustradas, a aplicação e os quatro guias práticos.</p>
-        <a class="botao" href="#oferta">Ver a oferta de 19,99 € <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-  </main>
-  <footer><p>Um Bartender Respeitado · Produto digital</p></footer>
-  <dialog id="ficha-dialog" aria-labelledby="ficha-titulo">
-    <div class="dialogo-topo"><h2 id="ficha-titulo">Ficha ilustrada</h2><button type="button" class="fechar" aria-label="Fechar ficha">×</button></div>
-    <img id="ficha-imagem" alt="">
-  </dialog>
-</body>
-</html>
+      function preloadNearby(cardPosition) {
+        const index = Math.floor(cardPosition) + leadingClones.length;
+        for (const offset of [-1, 0, 1, 2]) {
+          const image = track.children[index + offset]?.querySelector('img');
+          if (image) image.loading = 'eager';
+        }
+      }
+
+      function updatePlayback() {
+        const canDrift = visible && !document.hidden && !reducedMotion.matches && !manualMove && !manualPause;
+        if (!canDrift) {
+          drift.pause();
+          cycleProgress.pause();
+        } else if (drift.playState !== 'running') {
+          cycleProgress.currentTime = drift.currentTime;
+          drift.play();
+          cycleProgress.play();
+        }
+      }
+
+      function settleMove(pause = true) {
+        if (!manualMove) return;
+        const animation = manualMove;
+        animation.onfinish = null;
+        manualMove = undefined;
+        animation.cancel();
+        drift.currentTime = ((pendingTarget % count + count) % count) * cardDuration;
+        pendingTarget = undefined;
+
+        if (pause && !reducedMotion.matches) {
+          const pauseProgress = progressFill.animate(
+            [
+              { transform: 'scaleX(.04)', opacity: 0, offset: 0 },
+              { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
+              { transform: 'scaleX(1)', opacity: 1, offset: 1 }
+            ],
+            { duration: pauseDuration, fill: 'both' }
+          );
+          manualPause = pauseProgress;
+          pauseProgress.onfinish = () => {
+            if (manualPause !== pauseProgress) return;
+            pauseProgress.cancel();
+            manualPause = undefined;
+            cycleProgress.currentTime = drift.currentTime;
+            updatePlayback();
+          };
+        } else {
+          cycleProgress.currentTime = drift.currentTime;
+        }
+        updatePlayback();
+      }
+
+      function updateLayout() {
+        const first = slides[0].getBoundingClientRect();
+        const firstRepeat = trailingClones[0].getBoundingClientRect();
+        startX = (viewport.clientWidth - first.width) / 2 - (first.left - track.getBoundingClientRect().left);
+        cardStep = (firstRepeat.left - first.left) / count;
+        drift.effect.setKeyframes([{ transform: transform(0) }, { transform: transform(count) }]);
+        settleMove();
+      }
+
+      function move(direction) {
+        // Complete an in-flight step before starting the next one. Every click counts.
+        settleMove(false);
+        manualPause?.cancel();
+        manualPause = undefined;
+        drift.pause();
+        cycleProgress.pause();
+        cycleProgress.currentTime = 0;
+
+        const current = position();
+        const target = direction > 0 ? Math.floor(current) + 1 : Math.ceil(current) - 1;
+        preloadNearby(target);
+
+        if (reducedMotion.matches) {
+          drift.currentTime = ((target % count + count) % count) * cardDuration;
+          cycleProgress.currentTime = drift.currentTime;
+          updatePlayback();
+          return;
+        }
+
+        pendingTarget = target;
+        const animation = track.animate(
+          [{ transform: transform(current) }, { transform: transform(target) }],
+          { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }
+        );
+        manualMove = animation;
+        animation.onfinish = () => {
+          if (manualMove === animation) settleMove();
+        };
+      }
+
+      carousel.querySelector('.carousel__arrow--prev').addEventListener('click', () => move(-1));
+      carousel.querySelector('.carousel__arrow--next').addEventListener('click', () => move(1));
+      document.addEventListener('visibilitychange', updatePlayback);
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
+          manualPause?.cancel();
+          manualPause = undefined;
+          settleMove(false);
+          cycleProgress.currentTime = drift.currentTime;
+        }
+        updatePlayback();
+      });
+      new ResizeObserver(updateLayout).observe(viewport);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) preloadNearby(position());
+        updatePlayback();
+      }, { threshold: .25 }).observe(carousel);
+      updateLayout();
+    });
+    (() => {
+      const section = document.querySelector('[data-app-preview]');
+      const screens = [...section.querySelectorAll('.app-phone__screen img')];
+      const annotations = [...section.querySelectorAll('.app-phone__annotation')];
+      const dots = [...section.querySelectorAll('.app-section__dots button')];
+      const caption = section.querySelector('[data-app-caption]');
+      const progressFill = section.querySelector('.app-section__progress .carousel__progress-fill');
+      const captions = [
+        'Folheie o receituário na aplicação e descubra as fichas visuais organizadas por volume, com os cocktails sempre à mão quando está ao balcão.',
+        'Escreva o nome do cocktail na pesquisa e encontre logo a ficha certa, sem procurar entre vídeos e receitas diferentes durante o serviço.',
+        'Guarde os cocktails que consulta mais vezes nos favoritos e encontre-os em poucos toques quando chegarem novos pedidos.',
+        'Abra cada ficha para consultar ingredientes, doses, copo, gelo e preparação passo a passo, para preparar a bebida com mais segurança.',
+        'Abra os guias práticos na aplicação e consulte o Código da Cristalaria para escolher copos, gelo e utensílios com mais clareza.',
+        'Crie a sua conta com o mesmo e-mail utilizado na compra ou inicie sessão se já tiver uma conta e consulte o receituário na aplicação.',
+        'Se já tem uma conta, introduza o e-mail e a palavra-passe para voltar ao receituário e consultar as fichas guardadas.'
+      ];
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let current = 0;
+      let visible = false;
+      let timer;
+      let progressAnimation;
+      let nextDelay = 3800;
+
+      function schedule() {
+        clearTimeout(timer);
+        progressAnimation?.cancel();
+        progressFill.style.opacity = reducedMotion.matches ? '1' : '0';
+        progressFill.style.transform = reducedMotion.matches ? 'scaleX(1)' : 'scaleX(.04)';
+        if (visible && !document.hidden && !reducedMotion.matches) {
+          progressAnimation = progressFill.animate(
+            [
+              { transform: 'scaleX(.04)', opacity: 0, offset: 0 },
+              { transform: 'scaleX(.04)', opacity: 1, offset: .12 },
+              { transform: 'scaleX(1)', opacity: 1, offset: 1 }
+            ],
+            { duration: nextDelay, easing: 'linear', fill: 'forwards' }
+          );
+          timer = setTimeout(() => show((current + 1) % screens.length), nextDelay);
+        }
+      }
+
+      function show(next, manual = false) {
+        current = next;
+        nextDelay = manual ? 6000 : 3800;
+        screens.forEach((screen, index) => {
+          screen.classList.toggle('is-active', index === current);
+          screen.setAttribute('aria-hidden', index === current ? 'false' : 'true');
+        });
+        annotations.forEach(annotation => annotation.classList.toggle('is-active', Number(annotation.dataset.annotationIndex) === current));
+        dots.forEach((dot, index) => dot.setAttribute('aria-current', index === current ? 'true' : 'false'));
+        caption.textContent = captions[current];
+        schedule();
+      }
+
+      dots.forEach((dot, index) => dot.addEventListener('click', () => show(index, true)));
+      section.querySelector('.app-phone__arrow--prev').addEventListener('click', () => show((current - 1 + screens.length) % screens.length, true));
+      section.querySelector('.app-phone__arrow--next').addEventListener('click', () => show((current + 1) % screens.length, true));
+      document.addEventListener('visibilitychange', schedule);
+      reducedMotion.addEventListener('change', schedule);
+      new IntersectionObserver(entries => {
+        const entered = entries[0].isIntersecting;
+        const wasVisible = visible;
+        visible = entered;
+        if (entered && !wasVisible) show(0);
+        else schedule();
+      }, { threshold: .15 }).observe(section);
+    })();
+    (() => {
+      const dates = document.querySelectorAll('[data-offer-date]');
+      const formatter = new Intl.DateTimeFormat('pt-PT', {
+        timeZone: 'Europe/Lisbon',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      });
+      const updateDate = () => {
+        const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+        const isoDate = `${parts.year}-${parts.month}-${parts.day}`;
+        const displayDate = `${parts.day}/${parts.month}/${parts.year}`;
+        dates.forEach(date => {
+          if (date.dateTime === isoDate) return;
+          date.dateTime = isoDate;
+          date.textContent = displayDate;
+          date.hidden = false;
+        });
+      };
+      updateDate();
+      window.addEventListener('pageshow', updateDate);
+      document.addEventListener('visibilitychange', updateDate);
+      window.setInterval(updateDate, 60_000);
+    })();
+  
+    document.querySelectorAll('[data-checkout]').forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      const url = window.BARTENDER_CONFIG?.checkoutUrl;
+      if (url && /^https:\/\//i.test(url)) { window.location.href = url; return; }
+      const note = link.parentElement.querySelector('.pt-checkout-target');
+      if (note) note.hidden = false;
+    }));
+    </script>
+</body></html>
