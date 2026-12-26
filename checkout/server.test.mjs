@@ -79,7 +79,7 @@ const order = (country) => ({
     phone: '123456789',
   },
 });
-test('Os sete mercados usam país, moeda, indicativo e montante do catálogo', () => {
+test('Os catorze mercados usam país, moeda, indicativo e montante do catálogo', () => {
   const expected = {
     PT: [1999, 'EUR'],
     ES: [1900, 'EUR'],
@@ -88,6 +88,13 @@ test('Os sete mercados usam país, moeda, indicativo e montante do catálogo', (
     DE: [1900, 'EUR'],
     US: [1799, 'USD'],
     GB: [1500, 'GBP'],
+    MX: [37200, 'MXN'],
+    AR: [3445000, 'ARS'],
+    CL: [1939400, 'CLP'],
+    CO: [6600200, 'COP'],
+    PE: [6700, 'PEN'],
+    UY: [77500, 'UYU'],
+    CR: [839900, 'CRC'],
   };
   for (const country of Object.keys(expected)) {
     const data = transaction({ ...order(country), currency: 'BAD', amount: 1 });
@@ -178,5 +185,35 @@ test('A prévia não usa URLs de cobrança nem permite pagar', async (t) => {
     currency: 'EUR',
     amount: 1999,
     ref,
+  });
+});
+
+import { vouchers, instructions } from './vouchers.mjs';
+test('Cada método local usa documento do país e dispensa cartão', () => {
+  for (const [country, info] of Object.entries(vouchers)) {
+    const input = {
+      country,
+      ref: randomUUID(),
+      method: 'voucher',
+      document: { number: 'DEMO0000', type: info.docs[0] },
+      billing: { name: 'Alex' },
+      email: 'demo@example.com',
+    };
+    const p = transaction(input);
+    assert.equal(p.amount, market(country).amount);
+    assert.equal(p.currency, market(country).currency);
+    assert.equal(p.method, 'voucher');
+    assert.ok(!('token' in p));
+    assert.equal(p.buyer.address.country, country);
+    assert.throws(() => transaction({ ...input, document: { number: 'DEMO0000', type: 'CPF' } }));
+    assert.throws(() => transaction({ ...input, country: 'US' }));
+    assert.throws(() => transaction({ ...input, token: 'pgct_test' }));
+  }
+  assert.deepEqual(instructions({ url: 'javascript:alert(1)' }, 'CL'), {});
+  assert.deepEqual(instructions({ url: 'https://example.com', barcode: 'DEMO' }, 'MX'), {
+    barcode: 'DEMO',
+  });
+  assert.deepEqual(instructions({ url: 'https://example.com/webpay' }, 'CL'), {
+    url: 'https://example.com/webpay',
   });
 });

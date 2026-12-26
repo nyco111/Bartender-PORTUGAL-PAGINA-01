@@ -11,7 +11,8 @@ test('Pagamento internacional, recuperação, entrega e reembolso com serviços 
     CHECKOUT_MODE: 'production',
     CHECKOUT_ORIGIN: origin,
     CHECKOUT_DB: ':memory:',
-    PAGOU_LIVE_COUNTRIES: 'PT,US,GB',
+    PAGOU_LIVE_COUNTRIES: 'PT,US,GB,MX,CL',
+    PAGOU_VOUCHER_COUNTRIES: 'MX',
     PAGOU_LIVE_PUBLIC_KEY: 'pk_live_example',
     PAGOU_LIVE_TOKEN: randomUUID(),
     PAGOU_LIVE_WEBHOOK_TOKEN: hook,
@@ -34,6 +35,25 @@ test('Pagamento internacional, recuperação, entrega e reembolso com serviços 
     if (opts.method === 'GET') return Response.json({ data: transactions.get(url.split('/').pop()) });
     if (reject) return new Response('', { status: 422 });
     const input = JSON.parse(opts.body);
+    if (input.method === 'voucher') {
+      assert.equal(input.buyer.address.country, 'MX');
+      assert.equal(input.buyer.document.type, 'CURP');
+      assert.equal(input.currency, 'MXN');
+      assert.equal(input.amount, 37200);
+      assert.equal(input.token, undefined);
+      const data = {
+        id: randomUUID(),
+        method: 'voucher',
+        amount: 3800,
+        base_amount: 37200,
+        currency: 'MXN',
+        status: 'pending',
+        correlation_id: input.external_ref,
+        customer: { email: input.buyer.email },
+      };
+      transactions.set(data.id, data);
+      return Response.json({ data });
+    }
     assert.equal(input.buyer.address.country, 'US');
     assert.equal(input.amount, 1799);
     assert.equal(input.currency, 'USD');
@@ -98,9 +118,16 @@ test('Pagamento internacional, recuperação, entrega e reembolso com serviços 
     });
   };
   assert.match((await query('/', null, 'ES')).output, /pay\.hotmart\.com/);
-  assert.doesNotMatch((await query('/')).output, /pay\.hotmart\.com|refund\.hotmart\.com|Hotmart/);
+  assert.doesNotMatch((await query('/')).output, /pay\.hotmart\.com|refund\.hotmart\.com/);
   const config = (await query('/api/config')).output;
   assert.equal(config.includes(process.env.PAGOU_LIVE_TOKEN), false);
+  const parsed = JSON.parse(config);
+  assert.equal(parsed.catalog.find((c) => c.country === 'CL').local, null);
+  assert.equal(parsed.catalog.find((c) => c.country === 'MX').local.label, 'SPEI');
+  assert.match(
+    parsed.hotmart,
+    /^https:\/\/pay\.hotmart\.com\/P109188287W\?off=w3xa0gbq&checkoutMode=10$/,
+  );
   const ref = randomUUID(),
     body = {
       ref,
@@ -151,4 +178,41 @@ test('Pagamento internacional, recuperação, entrega e reembolso com serviços 
   assert.equal((await notify(late, 'captured')).code, 200);
   assert.equal(deliveries.length, 3);
   assert.equal(JSON.parse((await query('/api/estado', { ref: next.ref })).output).status, 'captured');
+  missing = false;
+  const mx = {
+    country: 'MX',
+    ref: randomUUID(),
+    method: 'voucher',
+    quote: 'MXN-37200',
+    billing: { name: 'Test' },
+    email: 'test@example.com',
+    document: { type: 'CURP', number: 'DEMO0001' },
+  };
+  assert.equal((await create({ ...mx, method: 'oxxo' })).code, 400);
+  assert.equal((await create({ ...mx, country: 'CL', quote: 'CLP-1939400' })).code, 400);
+  assert.equal((await create({ ...mx, token: 'pgct_example' })).code, 400);
+  const voucher = await create(mx);
+  assert.equal(voucher.code, 200);
+  assert.equal(JSON.parse(voucher.output).status, 'pending');
+  assert.equal((await create(mx)).code, 409);
+  const ticket = [...transactions.values()].at(-1);
+  assert.equal((await notify({ ...ticket, base_amount: 1 }, 'paid')).code, 422);
+  assert.equal(
+    (
+      await notify(
+        { ...ticket, voucher: { barcode: 'CLABE-DEMO', url: 'https://example.com' } },
+        'pending',
+      )
+    ).code,
+    200,
+  );
+  const saved = JSON.parse((await query('/api/estado', { ref: mx.ref })).output);
+  assert.equal(saved.amount, 37200);
+  assert.deepEqual(saved.voucher, { barcode: 'CLABE-DEMO' });
+  assert.equal(deliveries.length, 3);
+  assert.equal((await notify(ticket, 'paid')).code, 200);
+  assert.equal((await notify(ticket, 'paid')).code, 200);
+  assert.equal(deliveries.length, 4);
+  assert.equal(deliveries[3].country, 'MX');
+  assert.equal(deliveries[3].action, 'grant');
 });

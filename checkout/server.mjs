@@ -1,3 +1,4 @@
+import { vouchers, option, instructions, demoVoucher } from './vouchers.mjs';
 import http from 'node:http';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +25,33 @@ const enabled = live
       .map((c) => c.trim())
       .filter(Boolean)
   : Object.keys(markets);
-const catalog = enabled.map(market);
+const regional = live
+  ? (env.PAGOU_VOUCHER_COUNTRIES || '')
+      .split(',')
+      .map((c) => c.trim())
+      .filter(Boolean)
+  : Object.keys(vouchers);
+if (regional.some((c) => !enabled.includes(c) || !Object.hasOwn(vouchers, c)))
+  throw Error('Mercado de pagamento local inválido');
+const catalog = enabled.map((c) => ({ ...market(c), local: option(c, regional, live ? env : {}) }));
+const instructionsCache = new Map();
+function cacheInstructions(ref, order, payment) {
+  if (!order || order.method !== 'voucher') return {};
+  if (!['pending', 'processing'].includes(payment.status)) {
+    instructionsCache.delete(ref);
+    return {};
+  }
+  const old = instructionsCache.get(ref);
+  const voucher = {
+    ...(old?.until > Date.now() ? old.payload : {}),
+    ...instructions(payment.voucher, order.country),
+  };
+  if (Object.keys(voucher).length) {
+    if (instructionsCache.size >= 1000) instructionsCache.delete(instructionsCache.keys().next().value);
+    instructionsCache.set(ref, { payload: voucher, until: Date.now() + 900000 });
+  }
+  return { voucher };
+}
 const gateway = live
   ? 'https://api.pagou.ai/v2/transactions'
   : 'https://api.sandbox.pagou.ai/v2/transactions';
@@ -76,16 +103,22 @@ const page =
             '">Contacta o apoio ao cliente</a> com a referência da compra.</p>'
         : 'Prévia sem cobranças.</p>',
     )
-    .replace('na Hotmart', 'por cartão')
+    .replace('na Hotmart', 'pelo método escolhido')
     .replace('da Hotmart', 'do pagamento')
     .replace('a Hotmart envia', 'enviamos')
     .replace(
       'Pagamento processado pela Hotmart.',
-      live ? 'Pagamento processado pela Pagou.ai.' : 'Pré-visualização sem cobranças.',
+      live
+        ? 'Pagamento processado pela Pagou.ai ou pela Hotmart, consoante a opção escolhida.'
+        : 'Pré-visualização sem cobranças.',
     )
     .replace('</head>', '<link rel="stylesheet" href="/checkout.css"></head>') +
   readFileSync(file('checkout.html'), 'utf8');
 if (/pay\.hotmart\.com|apresentarPrecos\(/.test(page)) throw Error('A página mudou');
+const hotmart = source
+  .match(/<a class="offer__checkout" href="(https:\/\/pay\.hotmart\.com\/[^"]+)"/)?.[1]
+  ?.replaceAll('&amp;', '&');
+if (!hotmart) throw Error('Oferta Hotmart em falta');
 const types = {
   avif: 'image/avif',
   webp: 'image/webp',
@@ -166,15 +199,19 @@ async function serve(req, res) {
   if (req.method === 'GET') {
     if (route === '/')
       return send(200, live && !enabled.includes(detected) ? source : page, 'text/html');
-    if (route === '/api/config') return send(200, { mode, publicKey, catalog, detected });
-    if (/^\/(assets\/[\w.-]+|favicon\.ico|checkout\.(js|css)|languages\.js)$/.test(route)) {
+    if (route === '/api/config')
+      return send(200, { mode, publicKey, catalog, detected, ...(live ? { hotmart } : {}) });
+    if (/^\/(assets\/[\w.-]+|favicon\.ico|checkout\.(js|css)|(?:languages|local)\.js)$/.test(route)) {
       const type = types[route.split('.').pop()];
       if (type)
         try {
           return send(
             200,
             readFileSync(
-              new URL(route.slice(1), /^\/(checkout\.|languages\.)/.test(route) ? file('./') : store),
+              new URL(
+                route.slice(1),
+                /^\/(checkout\.|languages\.|local\.)/.test(route) ? file('./') : store,
+              ),
             ),
             type,
           );
@@ -214,6 +251,11 @@ async function serve(req, res) {
       }
     }
     const status = accounts.receive(event);
+    if (status === 200 && event.event === 'transaction') {
+      const ref = event.data.correlation_id,
+        order = accounts.get(ref);
+      if (order?.status === event.data.status) cacheInstructions(ref, order, event.data);
+    }
     if (
       live &&
       status === 200 &&
@@ -255,10 +297,25 @@ async function serve(req, res) {
       country: order.country,
       currency: order.currency,
       amount: order.amount,
+      method: order.method,
+      ...cacheInstructions(ref, order, current),
     });
   }
   if (!enabled.includes(country) || (live && !enabled.includes(detected))) return send(400, {});
-  const offer = market(country);
+  const method = body.method === undefined ? 'credit_card' : body.method;
+  if (method !== 'credit_card' && (method !== 'voucher' || !regional.includes(country)))
+    return send(400, {});
+  const offer = { ...market(country), method };
+  if (route === '/api/simular' && preview && method === 'voucher' && Object.keys(body).length === 3)
+    return send(200, {
+      status: 'simulated',
+      method,
+      country,
+      currency: offer.currency,
+      amount: offer.amount,
+      ref,
+      voucher: demoVoucher(country),
+    });
   if (route === '/api/simular' && preview && Object.keys(body).length === 2)
     return send(200, {
       status: 'simulated',
@@ -269,7 +326,9 @@ async function serve(req, res) {
     });
   if (preview || route !== '/api/pagar') return send(404, {});
   if (
-    Object.keys(body).some((k) => !['token', 'country', 'email', 'ref', 'billing', 'quote'].includes(k))
+    Object.keys(body).some(
+      (k) => !['token', 'country', 'email', 'ref', 'billing', 'quote', 'method', 'document'].includes(k),
+    )
   )
     return send(400, {});
   if (body.quote !== offer.currency + '-' + offer.amount) return send(412, {});
@@ -279,7 +338,7 @@ async function serve(req, res) {
   } catch {
     return send(400, {});
   }
-  if (!accounts.reserve(ref, country)) return send(409, {});
+  if (!accounts.reserve(ref, country, method)) return send(409, {});
   let payment;
   try {
     payment = await provider(null, offer, payload);
@@ -290,6 +349,8 @@ async function serve(req, res) {
   const known = accounts.get(ref).id;
   if (!known) accounts.attach(ref, payment);
   else if (known !== payment.id) throw Error('Pedido incompatível');
+  if (method === 'voucher')
+    return send(200, { method, status: payment.status, ...cacheInstructions(ref, offer, payment) });
   send(200, { id: payment.id, status: payment.status, next_action: payment.next_action });
 }
 export const server = http.createServer((req, res) =>

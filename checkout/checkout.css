@@ -599,7 +599,8 @@ html:has(#pagamento[open]) {
     width: 64px;
     max-height: 44px;
   }
-  #pagamento header b, #pagamento header span {
+  #pagamento header b,
+  #pagamento header span {
     display: none;
   }
   #pagamento:not(.short) #kit {
@@ -613,11 +614,321 @@ html:has(#pagamento[open]) {
     gap: 4px;
     margin-bottom: 8px;
   }
-  #pagamento #exemplo b { bottom: 6px; }
-  #pagamento #expresso .separador { margin-block: 3px; }
-  #pagamento #mail { margin-bottom: 6px; }
-  #pagamento #aviso { margin-top: 4px; }
-  #pagamento #billing { margin-bottom: 3px; }
-  #pagamento #ambiente { margin-bottom: 4px; }
-  #pagamento .pagar { padding-block: 11px; }
+  #pagamento #exemplo b {
+    bottom: 6px;
+  }
+  #pagamento #expresso .separador {
+    margin-block: 3px;
+  }
+  #pagamento #mail {
+    margin-bottom: 6px;
+  }
+  #pagamento #aviso {
+    margin-top: 4px;
+  }
+  #pagamento #billing {
+    margin-bottom: 3px;
+  }
+  #pagamento #ambiente {
+    margin-bottom: 4px;
+  }
+  #pagamento .pagar {
+    padding-block: 11px;
+  }
+}
+
+#methods {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 8px;
+}
+#methods button {
+  border-radius: 11px;
+  font: 650 14px/1.15 system-ui;
+  background: white;
+  color: #4d382c;
+  border: 1px solid #dbc8b8;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px;
+}
+#methods svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#methods button[aria-pressed='true'] {
+  background: #f3faf3;
+  color: #0f612b;
+  border-color: #208444;
+  box-shadow: inset 0 0 0 0.6px #208444;
+}
+#more-methods,
+#back-other {
+  background: none;
+  color: #146334;
+  font: 600 13px/1.2 system-ui;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  min-height: 35px;
+}
+#more-methods {
+  margin: -6px 0 5px;
+}
+#methods:not([hidden]) + #more-methods {
+  margin-top: 0;
+}
+#more-methods b {
+  font-size: 20px;
+}
+#local-payment {
+  margin: 6px 0 15px;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+#local-payment legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+#local-payment p {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  color: #704427;
+}
+#local-payment label {
+  display: block;
+  font-size: 13px;
+  min-width: 0;
+}
+#local-payment :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 6px 10px;
+  border: 1px solid #d7c7b8;
+  background: white;
+  color: #34251b;
+  border-radius: 9px;
+  font: 16px system-ui;
+  margin-top: 4px;
+}
+.doc-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+  margin-top: 9px;
+}
+#receipt h3 {
+  font: 400 24px/1.25 var(--heading-font);
+  margin: 0 0 5px;
+  color: #6a3212;
+}
+#receipt strong {
+  font-size: 21px;
+  color: #10662d;
+}
+#receipt p,
+#other-checkout p {
+  font-size: 14px;
+  margin: 12px 0;
+}
+.steps > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #dfc5b0;
+  border-radius: 12px;
+  margin: 10px 0;
+  padding: 10px 12px;
+}
+.steps > div span {
+  font-size: 12px;
+  font-weight: 600;
+}
+.steps > div code {
+  grid-column: 1;
+  overflow-wrap: anywhere;
+  color: #23160f;
+}
+.steps > div button,
+.steps > a {
+  grid-column: 2;
+  grid-row: 1/3;
+  padding: 10px;
+  background: #f2f9f3;
+  border: 1px solid #bedac3;
+  color: #0e6226;
+  border-radius: 8px;
+  font: 650 13px system-ui;
+}
+.steps > a {
+  display: block;
+  margin: 10px 0;
+  text-align: center;
+}
+.steps p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#receipt .delivery {
+  font-size: 13px;
+  color: #854411;
+}
+#other-checkout > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+#pagamento.other-active {
+  width: min(100vw, 620px);
+  background: #fffaf3;
+}
+#pagamento.other-active header {
+  display: none;
+}
+#pagamento.other-active section {
+  padding: 0;
+}
+#pagamento.other-active #other-checkout > :not(#other-frame) {
+  padding: 4px 46px 4px 14px;
+  margin: 0;
+}
+#pagamento.other-active #other-checkout p {
+  font-size: 12px;
+}
+#other-frame iframe {
+  display: block;
+  width: 100%;
+  height: calc(var(--vh, 100dvh) - 125px);
+  min-height: 190px;
+  border: none;
+  background: white;
+}
+.long-price #total {
+  font-size: 20px;
+}
+.long-price #country {
+  font-size: 14px;
+}
+@media (max-width: 400px) {
+  #methods button {
+    font-size: 13px;
+  }
+  .long-price .picker {
+    max-width: 50%;
+  }
+  .long-price #country {
+    padding-left: 9px;
+    padding-right: 22px;
+  }
+  .long-price svg {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .long-price #iso {
+    display: block;
+    font-size: 10px;
+  }
+  .long-price #total {
+    font-size: 18px;
+  }
+  #local-payment label {
+    font-size: 12px;
+  }
+}
+@media (max-height: 670px) {
+  #pagamento #more-methods {
+    min-height: 29px;
+    margin-bottom: 2px;
+  }
+  #pagamento #ambiente {
+    margin-bottom: 5px;
+  }
+  #pagamento #exemplo div {
+    padding-block: 2px;
+  }
+  #pagamento #methods button {
+    min-height: 40px;
+  }
+  #pagamento #aviso {
+    font-size: 10px;
+  }
+  #pagamento:has(#methods[hidden]) #ambiente {
+    margin-bottom: 0;
+  }
+}
+
+/* Apenas o cartão fictício pode ser condensado em ecrãs de pouca altura. */
+@media (max-height: 550px) {
+  #pagamento #exemplo {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid #dfc7b3;
+  }
+  #pagamento #exemplo div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    border-radius: 0;
+    min-height: 24px;
+    gap: 4px;
+    padding: 1px 9px;
+    font-size: 13px;
+  }
+  #pagamento #exemplo div + div {
+    border-top: 1px solid #f0e3d9;
+  }
+  #pagamento #exemplo small {
+    margin: 0;
+  }
+  #pagamento #exemplo b {
+    position: static;
+    font-size: 12px;
+  }
+  #pagamento #exemplo div:nth-child(2) small {
+    margin-right: auto;
+  }
+  #pagamento #expresso .separador {
+    margin: 2px 0;
+  }
+  #pagamento #apple {
+    height: 42px;
+  }
+  #pagamento #local-payment p {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  #pagamento #local-payment {
+    margin: 4px 0 7px;
+  }
+  #pagamento.short header {
+    padding-block: 6px;
+  }
+  #pagamento.short .pagar {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
 }

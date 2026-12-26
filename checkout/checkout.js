@@ -1,3 +1,7 @@
+import { alternative, renderLocal, displayVoucher } from './local.js';
+let local = false,
+  checking = false,
+  poll;
 import { words } from './languages.js';
 
 const $ = (q) => document.querySelector(q);
@@ -37,6 +41,13 @@ const autocomplete = [
   'address-level3',
 ];
 const examples = {
+  MX: ['Ciudad de México', 'Reforma', 'CDMX', '5500000000'],
+  AR: ['Buenos Aires', 'Córdoba', 'Buenos Aires', '1100000000'],
+  CL: ['Santiago', 'Alameda', 'Metropolitana', '900000000'],
+  CO: ['Bogotá', 'Calle 1', 'Cundinamarca', '3000000000'],
+  PE: ['Lima', 'Av. Central', 'Lima', '900000000'],
+  UY: ['Montevideo', 'Florida', 'Montevideo', '90000000'],
+  CR: ['San José', 'Calle 1', 'San José', '80000000'],
   PT: ['Lisboa', 'Rua das Flores', 'Lisboa', '910000000'],
   ES: ['Madrid', 'Calle Mayor', 'Madrid', '600000000'],
   FR: ['Paris', 'Rue des Fleurs', 'Île-de-France', '0600000000'],
@@ -65,28 +76,35 @@ const preferred = (requested.get('country') || requested.get('pais') || '')
 const countryKey = 'kit-country';
 const byCode = (code) => config.catalog.find((m) => m.country === code);
 const format = (m) =>
-  new Intl.NumberFormat(m.locale, { style: 'currency', currency: m.currency, minimumFractionDigits: 2 });
+  new Intl.NumberFormat(m.locale, {
+    style: 'currency',
+    currency: m.currency,
+    minimumFractionDigits: m.currency === 'CLP' ? 0 : 2,
+  });
 function prices() {
   const fmt = format(market);
   price = fmt.format(market.amount / 100);
   const parts = fmt.formatToParts(market.amount / 100);
   const major = parts.findIndex((p) => p.type === 'integer');
+  const end = parts.findLastIndex((p) => p.type === 'integer') + 1;
   const cents = parts.findIndex((p) => p.type === 'fraction');
   const join = (xs) => xs.map((x) => x.value).join('');
   const pieces = {
     prefix: market.currency + ' ' + join(parts.slice(0, major)),
-    major: parts[major].value,
-    minor: join(parts.slice(major + 1, cents + 1)),
-    suffix: join(parts.slice(cents + 1)),
+    major: join(parts.slice(major, end)),
+    minor: cents < 0 ? '' : join(parts.slice(end, cents + 1)),
+    suffix: join(parts.slice(cents < 0 ? end : cents + 1)),
   };
   document.querySelectorAll('[data-offer-inline-price]').forEach((n) => (n.textContent = price));
   document.querySelectorAll('[data-offer-price]').forEach((n) => {
     for (const [k, v] of Object.entries(pieces))
       n.querySelector('[data-price-' + k + ']').textContent = v;
+    n.classList.toggle('offer__price--long', pieces.major.length > 3);
     n.setAttribute('aria-label', market.currency + ' ' + price);
   });
   $('#iso').textContent = market.currency;
   $('#total').textContent = price;
+  $('.market').classList.toggle('long-price', price.length > 8);
 }
 function renderFields() {
   const { dial, zip, postal, country: code } = market;
@@ -102,6 +120,10 @@ function renderFields() {
     city,
   ];
   const labels = [...t.fields];
+  if (market.local)
+    labels[6] =
+      { MX: 'Estado', CO: 'Departamento', PE: 'Departamento', UY: 'Departamento', CL: 'Región' }[code] ||
+      'Provincia';
   if (code === 'US') labels.splice(4, 4, 'ZIP code', 'City', 'State', 'Neighborhood');
   const previous = $('#bill-name')?.value;
   $('.fields').replaceChildren(
@@ -125,7 +147,7 @@ function renderFields() {
       if (key === 'zipCode') {
         input.pattern = postal.replaceAll('[A-Z]', '[a-zA-Z]');
         input.placeholder = input.title = zip;
-        if (!['GB', 'PT', 'US'].includes(code)) input.inputMode = 'numeric';
+        if (!['GB', 'PT', 'US', 'AR'].includes(code)) input.inputMode = 'numeric';
       }
       label.append(input);
       return label;
@@ -134,8 +156,18 @@ function renderFields() {
 }
 function render(selected) {
   market = selected;
+  local = Boolean(market.local && pending && read(orderKey + '-method') === 'voucher');
   t = words[market.locale.slice(0, 2)];
   country.value = market.country;
+  country.options[country.options.length - 1].textContent =
+    {
+      pt: 'Outro país',
+      es: 'Otro país',
+      en: 'Other country',
+      it: 'Altro paese',
+      fr: 'Autre pays',
+      de: 'Anderes Land',
+    }[market.locale.slice(0, 2)] + ' · Hotmart';
   dialog.lang = market.locale;
   prices();
   const copy = {
@@ -157,8 +189,8 @@ function render(selected) {
   $('#exemplo')
     .querySelectorAll('small')
     .forEach((n, i) => (n.textContent = t.labels[i]));
-  $('#expresso').hidden = $('#exemplo').hidden = !preview;
-  $('.cartao').hidden = preview;
+  alternative(market.locale, config, mail);
+  renderLocal(market, preview, live, local);
   apple.ariaLabel = t.demoPay + ' · Apple Pay · ' + price;
   mail.placeholder = live ? 'email@…' : 'test@example.com';
   if (!live) {
@@ -167,16 +199,50 @@ function render(selected) {
     if (!mail.value) mail.value = 'test@example.com';
   }
   renderFields();
+  showMethod();
   statusBox.textContent = '';
   retry.hidden = true;
   state();
 }
+function showMethod() {
+  $('#expresso').hidden = !preview || !!market.local;
+  $('#exemplo').hidden = !preview || local;
+  $('.cartao').hidden = preview || local || !!market.local;
+  billing.hidden = local;
+  for (const input of billing.querySelectorAll('input')) input.disabled = local;
+  $('#elemento').hidden = local;
+  $('#local-payment').hidden = $('#local-payment').disabled = !local;
+  $('#use-local').setAttribute('aria-pressed', String(local));
+  $('#use-card').setAttribute('aria-pressed', String(!local));
+}
+function switchMethod(value) {
+  if (busy || pending || !market.local || value === local) return;
+  const from = $(value ? '#bill-name' : '#local-name'),
+    to = $(value ? '#local-name' : '#bill-name');
+  if (!preview && from.value) to.value = from.value;
+  local = value;
+  showMethod();
+  statusBox.textContent = '';
+  retry.hidden = true;
+  if (!preview && !local && !ready) {
+    sdk = undefined;
+    mount();
+  }
+  state();
+}
+$('#use-local').onclick = () => switchMethod(true);
+$('#use-card').onclick = () => switchMethod(false);
 function state() {
   country.disabled = busy;
-  for (const field of form.querySelectorAll('input')) field.readOnly = busy;
-  pay.disabled = busy || !ready || (!preview && !valid);
-  apple.disabled = busy || !preview || !ready;
+  for (const field of form.querySelectorAll('input'))
+    field.readOnly = busy || (preview && $('#local-payment').contains(field));
+  for (const node of form.querySelectorAll('#methods button,#more-methods,#doc-type'))
+    node.disabled = busy;
+  pay.disabled = busy || (!local && (!ready || (!preview && !valid)));
+  apple.disabled = busy || !preview || !ready || !!market.local;
   pay.textContent = busy ? t.wait : (preview ? t.demoPay : live ? t.pay : t.testPay) + ' · ' + price;
+  if (local && !busy)
+    pay.textContent = (preview ? 'Simular' : live ? market.local.action : 'Probar') + ' · ' + price;
   form.setAttribute('aria-busy', String(busy));
 }
 function loadSDK() {
@@ -198,6 +264,7 @@ function loadSDK() {
 function unavailable() {
   ready = false;
   if (market) state();
+  if (!$('#other-checkout').hidden) return;
   statusBox.textContent = t.error;
   retry.hidden = false;
   retry.textContent = t.retry;
@@ -227,7 +294,7 @@ async function mount() {
     card.on('ready', () => {
       if (version !== cardVersion) return;
       ready = true;
-      statusBox.textContent = '';
+      if (!local) statusBox.textContent = '';
       state();
     });
     card.on('change', (event) => {
@@ -237,12 +304,12 @@ async function mount() {
       }
     });
     card.on('error', () => {
-      if (version === cardVersion && !ready) unavailable();
+      if (!local && version === cardVersion && !ready) unavailable();
     });
     target.replaceChildren();
     card.mount('#elemento');
   } catch {
-    if (version === cardVersion) unavailable();
+    if (!local && version === cardVersion) unavailable();
   }
 }
 function start() {
@@ -264,6 +331,11 @@ country.onchange = () => {
     country.value = market.country;
     return;
   }
+  if (country.value === 'other') {
+    country.value = market.country;
+    $('#more-methods').click();
+    return;
+  }
   remember(countryKey, country.value);
   choose(byCode(country.value));
 };
@@ -280,6 +352,7 @@ async function init() {
     const name = new Intl.DisplayNames([m.locale], { type: 'region' }).of(m.country);
     country.add(new Option(name, m.country));
   }
+  country.add(new Option('Hotmart', 'other'));
   const manual = byCode(read(countryKey));
   const pinned =
     (pending && byCode(read(orderKey + '-country'))) ||
@@ -322,6 +395,7 @@ form.addEventListener(
 function openPayment() {
   if (!dialog.open) dialog.showModal();
   resize();
+  if (started && pending && local) verify();
   start();
 }
 function resize() {
@@ -373,6 +447,7 @@ async function post(path, data) {
   return r.json();
 }
 function result(title, detail) {
+  $('#receipt').hidden = true;
   form.hidden = true;
   $('#resultado').hidden = false;
   $('#resultado h3').textContent = title;
@@ -387,7 +462,40 @@ function clearPending() {
   remember(orderKey, '');
   remember(orderKey + '-country', '');
 }
+function showReference(voucher) {
+  const initial = $('#receipt').hidden;
+  displayVoucher(market, price, preview, voucher || {});
+  if (initial) {
+    dialog.scrollTop = 0;
+    $('#receipt h3').focus({ preventScroll: true });
+  }
+  statusBox.textContent = '';
+  if (!preview && dialog.open)
+    poll = setTimeout(() => {
+      if (dialog.open && pending) verify();
+    }, 12000);
+}
+$('#check-payment').onclick = () => {
+  if (!preview) return verify();
+  $('#receipt').hidden = true;
+  form.hidden = false;
+  busy = false;
+  state();
+  $('#use-local').focus({ preventScroll: true });
+};
 async function verify() {
+  if (checking || !pending) return;
+  checking = true;
+  clearTimeout(poll);
+  $('#check-payment').disabled = true;
+  try {
+    await checkStatus();
+  } finally {
+    checking = false;
+    $('#check-payment').disabled = false;
+  }
+}
+async function checkStatus() {
   retry.hidden = true;
   busy = true;
   state();
@@ -408,10 +516,18 @@ async function verify() {
     if (['failed', 'canceled', 'refused', 'declined', 'expired'].includes(order.status)) {
       clearPending();
       busy = false;
-      await mount();
-      statusBox.textContent = t.declined;
+      $('#receipt').hidden = true;
+      form.hidden = false;
+      if (!local) await mount();
+      else state();
+      statusBox.textContent =
+        local && order.status === 'expired'
+          ? 'La referencia ha vencido. Puedes solicitar otra.'
+          : t.declined;
       return;
     }
+    if (local && order.method === 'voucher' && ['pending', 'processing'].includes(order.status))
+      return showReference(order.voucher);
   } catch {}
   statusBox.textContent = t.pending;
   retry.hidden = false;
@@ -431,6 +547,7 @@ form.onsubmit = async (event) => {
   event.preventDefault();
   if (busy || pay.disabled || pending) return;
   const wallet = event.submitter === apple;
+  if (wallet && market.local) return;
   if (wallet && !preview) return;
   const ref = crypto.randomUUID();
   const { amount, currency, country: code } = market;
@@ -441,33 +558,45 @@ form.onsubmit = async (event) => {
   statusBox.textContent = '';
   try {
     if (preview) {
-      const data = await post('simular', { ref, country: code });
+      const data = await post('simular', {
+        ref,
+        country: code,
+        ...(local ? { method: 'voucher' } : {}),
+      });
       if (data.status !== 'simulated' || data.amount !== amount || data.currency !== currency)
         throw Error();
+      if (local) return showReference(data.voucher);
       return result(t.done, (wallet ? 'Apple Pay' : t.card) + ' · ' + price + ' · ' + t.demoNote);
     }
-    await elements.submit({
-      createTransaction: async ({ token }) => {
-        if (pending) throw Error();
-        pending = ref;
-        sessionStorage.setItem(orderKey + '-country', code);
-        sessionStorage.setItem(orderKey, ref);
-        try {
-          return await post('pagar', {
-            ref,
-            token,
-            country: code,
-            billing: details,
-            email: buyerEmail,
-            quote: currency + '-' + amount,
-          });
-        } catch (err) {
-          if ([400, 403, 412, 413, 422].includes(err.status)) clearPending();
-          if (err.status === 412) retry.hidden = false;
-          throw err;
-        }
-      },
-    });
+    const create = async (payload) => {
+      if (pending) throw Error();
+      sessionStorage.setItem(orderKey + '-country', code);
+      sessionStorage.setItem(orderKey + '-method', local ? 'voucher' : 'credit_card');
+      sessionStorage.setItem(orderKey, ref);
+      pending = ref;
+      try {
+        return await post('pagar', {
+          ref,
+          country: code,
+          email: buyerEmail,
+          quote: currency + '-' + amount,
+          ...payload,
+        });
+      } catch (err) {
+        if ([400, 403, 412, 413, 422].includes(err.status)) clearPending();
+        if (err.status === 412) retry.hidden = false;
+        throw err;
+      }
+    };
+    if (local) {
+      const payment = await create({
+        method: 'voucher',
+        billing: { name: $('#local-name').value },
+        document: { type: $('#doc-type').value, number: $('#doc-number').value },
+      });
+      if (['pending', 'processing'].includes(payment.status)) return showReference(payment.voucher);
+    } else
+      await elements.submit({ createTransaction: ({ token }) => create({ token, billing: details }) });
   } catch {}
   if (pending) return verify();
   busy = false;

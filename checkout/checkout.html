@@ -14,6 +14,15 @@
         <div class="total"><span id="iso"></span> <strong id="total"></strong></div>
       </div>
       <p id="ambiente">A preparar o pagamento…</p>
+      <div id="methods" role="group" aria-label="Método de pago" hidden>
+        <button type="button" id="use-card" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg> Tarjeta
+        </button>
+        <button type="button" id="use-local" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="method-symbol"/></svg><span></span>
+        </button>
+      </div>
+      <button type="button" id="more-methods" hidden><span></span> <b aria-hidden="true">›</b></button>
       <label for="mail" id="destination"></label>
       <input type="email" id="mail" required maxlength="254" autocapitalize="none" spellcheck="false" autocomplete="email">
       <div id="expresso" hidden>
@@ -22,6 +31,15 @@
         </button>
         <div class="separador"></div>
       </div>
+      <fieldset id="local-payment" hidden disabled>
+        <legend></legend>
+        <p id="local-hint"></p>
+        <label>Nombre completo<input type="text" id="local-name" required maxlength="100" autocomplete="name"></label>
+        <div class="doc-row">
+          <label>Documento<select id="doc-type"></select></label>
+          <label>Número de documento<input id="doc-number" required minlength="4" maxlength="30" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>
+        </div>
+      </fieldset>
       <details id="billing">
         <summary></summary>
         <div class="fields"></div>
@@ -37,6 +55,16 @@
       <button class="pagar" disabled type="submit">…</button>
       <small id="aviso"></small>
     </form>
+    <div id="other-checkout" hidden>
+      <div><strong>Hotmart</strong><button type="button" id="back-other"></button></div>
+      <p></p><div id="other-frame"></div>
+    </div>
+    <div id="receipt" hidden>
+      <h3 tabindex="-1"></h3><strong></strong>
+      <div class="steps"></div>
+      <p class="delivery"></p>
+      <button type="button" class="pagar" id="check-payment"></button>
+    </div>
     <div id="resultado" hidden>
       <h3 tabindex="-1"></h3><p></p>
       <button class="pagar" id="voltar" type="button"></button>

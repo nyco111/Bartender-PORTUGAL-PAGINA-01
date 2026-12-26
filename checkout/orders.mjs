@@ -21,7 +21,7 @@ export function authenticate(raw, headers, key, now = Date.now()) {
   return timingSafeEqual(expected, Buffer.from(signature.slice(7), 'hex'));
 }
 
-export function checkPayment(data, id, { amount, currency }) {
+export function checkPayment(data, id, { amount, currency, method = 'credit_card' }) {
   if (
     !data ||
     typeof data.id !== 'string' ||
@@ -29,8 +29,8 @@ export function checkPayment(data, id, { amount, currency }) {
     (id && data.id !== id) ||
     typeof data.status !== 'string' ||
     data.currency !== currency ||
-    data.amount !== amount ||
-    data.method !== 'credit_card'
+    (method === 'voucher' ? (data.base_amount ?? data.amount) : data.amount) !== amount ||
+    data.method !== method
   )
     throw Error('Transação incompatível com o pedido.');
 }
@@ -53,23 +53,24 @@ export function openOrders(path) {
     currency: "TEXT DEFAULT 'EUR'",
     amount: 'INTEGER DEFAULT 1999',
     delivered: 'TEXT',
+    method: "TEXT DEFAULT 'credit_card'",
   })) {
     if (!columns.some((c) => c.name === key))
       db.exec('ALTER TABLE orders ADD COLUMN ' + key + ' ' + definition);
   }
   const get = db.prepare(
-    'SELECT payment AS id, status,country,currency,amount,delivered FROM orders WHERE ref=?',
+    'SELECT payment AS id, status,country,currency,amount,method,delivered FROM orders WHERE ref=?',
   );
   const reserve = db.prepare(
-    'INSERT OR IGNORE INTO orders(ref,country,currency,amount) VALUES(?,?,?,?)',
+    'INSERT OR IGNORE INTO orders(ref,country,currency,amount,method) VALUES(?,?,?,?,?)',
   );
   const attach = db.prepare('UPDATE orders SET payment=?, status=? WHERE ref=? AND payment IS NULL');
   const record = db.prepare('INSERT OR IGNORE INTO events(id,ref,kind) VALUES(?,?,?)');
   const update = db.prepare('UPDATE orders SET status=? WHERE ref=?');
   return {
-    reserve(ref, country = 'PT') {
+    reserve(ref, country = 'PT', method = 'credit_card') {
       const { amount, currency } = market(country);
-      return reserve.run(ref, country, currency, amount).changes === 1;
+      return reserve.run(ref, country, currency, amount, method).changes === 1;
     },
     delivered: (ref, status) =>
       db.prepare('UPDATE orders SET delivered=? WHERE ref=? AND status=?').run(status, ref, status),

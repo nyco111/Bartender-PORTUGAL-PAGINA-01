@@ -1,6 +1,6 @@
 # Checkout internacional do Kit Completo
 
-O ficheiro index.html da raiz continua a usar a Hotmart. Este módulo serve uma versão alternativa da mesma página, com a janela de pagamento em seis idiomas para sete mercados. A língua do kit vendido é português. O checkout identifica essa língua antes da compra.
+O ficheiro index.html da raiz continua a usar a Hotmart. Este módulo serve uma versão alternativa da mesma página, com a janela de pagamento em seis idiomas para catorze mercados. A língua do kit vendido é português. O checkout identifica essa língua antes da compra.
 
 ## Prévia local
 
@@ -15,10 +15,37 @@ Na pasta checkout, com Node.js 22.13 ou posterior, execute `node server.mjs`. Ab
 | Alemanha | Alemão | 19,00 EUR |
 | Reino Unido | Inglês britânico | 15,00 GBP |
 | Estados Unidos | Inglês americano | 17,99 USD |
+| México | Espanhol | 372,00 MXN |
+| Argentina | Espanhol | 34 450,00 ARS |
+| Chile | Espanhol | 19 394 CLP |
+| Colômbia | Espanhol | 66 002,00 COP |
+| Peru | Espanhol | 67,00 PEN |
+| Uruguai | Espanhol | 775,00 UYU |
+| Costa Rica | Espanhol | 8 399,00 CRC |
 
 Os preços vêm da oferta existente. Não há conversão automática de moeda. Em prévia, o país indicado no URL tem prioridade inicial, seguido da seleção desta sessão. Sem indicação, tenta-se a localização por IP já usada na página e usa-se a região do navegador ou Portugal como alternativa. O país pode ser corrigido antes do pagamento. Uma resposta de localização tardia não altera o formulário em utilização.
 
 A prévia envia apenas a referência e o país ao simulador local. Use apenas dados fictícios. O Apple Pay é ilustrativo e só aparece nesta prévia. A integração do cartão usa o Payment Element v3 nos dois modos com credenciais. Os campos alojados são traduzidos conforme os idiomas disponíveis no SDK da Pagou.ai.
+
+## Métodos locais
+
+A opção de cartão usa o Payment Element. A segunda opção usa [pagamentos locais da Pagou.ai](https://developer.pagou.ai/payments/vouchers/accept-payments) com method=voucher, sem token de cartão. Na [prévia do México](http://localhost:51793/?country=MX#pagamento) escolha SPEI e simule a geração de uma referência sem valor. No formulário de teste local, os documentos são fictícios e nunca saem do navegador.
+
+| País | Opção local | Documentos da API |
+| --- | --- | --- |
+| MX | Transferência SPEI | RFC, CURP |
+| AR | Pagamento local, incluindo Mercado Pago quando habilitado | DNI, CUIT |
+| CL | Webpay | RUT, RUN |
+| CO | Pagamento local, incluindo PSE quando habilitado | CC, NIT |
+| PE | Agente ou banco | DNI, RUC |
+| UY | Redpagos | CI, RUC |
+| CR | Pagamento em dinheiro | CDI |
+
+Em produção, PAGOU_LIVE_COUNTRIES ativa países para cartão. Configure PAGOU_VOUCHER_COUNTRIES com o subconjunto, separado por vírgulas, em que os métodos locais foram verificados na conta. A lista de vouchers começa vazia. Use PAGOU_AR_ROUTE=mercadopago ou PAGOU_CO_ROUTE=pse apenas se a Pagou.ai confirmar a respetiva rota. Estas variáveis controlam o nome mostrado, pois o processador determina o método efetivo. A página não ativa serviços no painel. O boleto brasileiro fica fora do catálogo.
+
+Os montantes usam duas casas decimais na API de vouchers, incluindo CLP. O servidor confere base_amount quando há conversão. Uma referência emitida continua pendente. A janela consulta a mesma transação e mostra os dados recebidos pelo servidor, incluindo instruções tardias. A referência da encomenda fica na sessão do separador. Não volte a pagar sem confirmar o estado. A consulta ao banco ou a autorização de um pagamento pode abrir uma página externa. Configure as notificações de pagamento e reembolso para garantir o acesso após a confirmação.
+
+“Mais formas de pagamento” e “Outro país” reutilizam a oferta Hotmart dentro da janela em produção. A Hotmart controla as opções e o preço final desse fluxo, independentemente do seletor da Pagou.ai. OXXO, PayPal e carteiras não são garantidos por este módulo. A prévia e o sandbox nunca carregam o checkout real da Hotmart.
 
 ## Verificação antes de aceitar pagamentos
 
