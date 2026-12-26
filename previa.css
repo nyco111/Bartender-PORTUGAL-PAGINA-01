@@ -13,7 +13,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
   color: #442814;
   font: 14px/1.4 system-ui, sans-serif;
   border: 0;
-  border-radius: 21px;
+  border-radius: 15px;
   background: #fff9f2;
   box-shadow: 0 16px 55px #230d0555;
 }
@@ -66,7 +66,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .kit-total strong, .kit-market strong { font: 22px var(--heading-font); color: #11672b; }
 .kit-content h3 { font-size: 14px; margin: 12px 0 6px; }
 .kit-content small { font-size: 12px; font-weight: 400; }
-.kit-email, .extra { border: 1px solid #e3c8b2; border-radius: 12px; background: white; }
+.kit-email, .extra { border: 1px solid #e3c8b2; border-radius: 8px; background: white; }
 .kit-email { padding: 10px 12px; color: #78553a; }
 .extra { margin: 10px 0; overflow: hidden; }
 .extra:has(input:checked) { border-color: #138544; background: #f2faf1; }
@@ -94,8 +94,8 @@ html:has(#pagamento[open]) { overflow: hidden; }
 }
 .kit-actions { padding: 0 5% max(15px, env(safe-area-inset-bottom)); }
 #pagamento .kit-actions > button {
-  width: 100%; background: linear-gradient(#329144,#096727); border-radius: 25px;
-  color: white; min-height: 46px; box-shadow: 0 4px 9px #12522025;
+  width: 100%; background: linear-gradient(#329144,#096727); border-radius: 6px;
+  color: white; min-height: 50px; font-size: 16px; box-shadow: 0 2px 5px #1252201a;
 }
 .kit-review ul { margin: 0; padding: 0; list-style: none; }
 .kit-review li { border-bottom: 1px solid #e3c8b2; padding: 12px 0; font-size: 13px; }
@@ -317,12 +317,13 @@ html:has(#pagamento[open]) { overflow: hidden; }
 #pagamento .pay-options button {
   display: flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 44px; background: white; border: 1px solid #e3c8b2;
-  position: relative; border-radius: 13px; font-weight: 750;
+  position: relative; border-radius: 7px; font-weight: 750;
   box-shadow: 0 1px 2px #733f1e0d;
 }
 .pay-options img { mix-blend-mode: multiply; display: block; height: 36px; width: 85px; object-fit: contain; }
 .pay-options [data-option="Cartão"] img { width: 30px; height: 23px; }
-.pay-options [data-option="Multibanco"] img,
+.pay-options [data-option="Multibanco"] img { width: 84px; height: auto; }
+.pay-options [data-option="MB WAY"] img { width: 56px; height: auto; }
 .pay-options [data-option="PayPal"] img { transform: scale(1.33); clip-path: inset(16% 12%); }
 #pagamento .pay-options [aria-pressed=true] {
   border-color: #14813c; box-shadow: inset 0 0 0 1px #14813c; background: #f5fcf4;
@@ -342,11 +343,11 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .pay-panel { margin-top: 10px; }
 .pay-panel p, .method-detail p { font-size: 13px; line-height: 1.42; margin: 4px 0 0; color: #684c39; }
 .wallet, .bank, .method-detail {
-  background: white; border: 1px solid #e3c8b2; border-radius: 12px; padding: 12px;
+  background: white; border: 1px solid #e3c8b2; border-radius: 8px; padding: 12px;
 }
 .wallet { display: flex; align-items: center; gap: 12px; }
 .wallet-art, .paypal-art { flex: none; width: 42px; height: 42px; }
-.paypal-art { overflow: hidden; background: #eef6ff; border-radius: 12px; isolation: isolate; }
+.paypal-art { overflow: hidden; background: #eef6ff; border-radius: 8px; isolation: isolate; }
 .paypal-art img { width: 142px; max-width: none; height: auto; transform: translate(-1px,-21px); mix-blend-mode: multiply; }
 .bank-details { display: flex; justify-content: space-between; margin: 0; gap: 6px; flex-wrap: wrap; }
 .bank .bank-details { margin-top: 10px; padding-top: 8px; border-top: 1px solid #f1e1d4; }
@@ -355,7 +356,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .bank-details dd[data-amount] { color: #11672b; }
 .mobile-pay label { display: block; font-size: 13px; font-weight: 650; margin-bottom: 6px; }
 .phone-field, .phone-field span { display: flex; align-items: center; }
-.phone-field { border: 1px solid #e3c8b2; background: white; border-radius: 11px; padding: 0 12px; min-height: 46px; }
+.phone-field { border: 1px solid #e3c8b2; background: white; border-radius: 7px; padding: 0 12px; min-height: 46px; }
 .phone-field span { gap: 7px; padding-right: 10px; border-right: 1px solid #e3c8b2; }
 .phone-field img { border-radius: 3px; }
 #pagamento #mobile { border: none; outline: none; font: 16px system-ui; width: 100%; min-width: 0; color: inherit; padding: 8px 0 8px 12px; }
@@ -365,7 +366,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .wallet select {
   width: 100%; margin: 5px 0 2px; min-height: 42px; padding: 0 7px;
   font: 16px system-ui; color: inherit; background: #fffaf4; cursor: pointer;
-  border: 1px solid #e3c8b2; border-radius: 9px;
+  border: 1px solid #e3c8b2; border-radius: 7px;
 }
 .wallet select:focus-visible { outline: 2px solid #188043; }
 .wallet p { font-size: 12px; }
@@ -373,13 +374,37 @@ html:has(#pagamento[open]) { overflow: hidden; }
   .wallet { gap: 6px; padding: 8px; }
   .wallet select { padding-inline: 2px; }
 }
-#pagamento .kit-pay[data-method="PayPal"] { background: #ffc439; color: #102d63; box-shadow: 0 4px 9px #8d5b0020; }
-#pagamento .kit-pay[data-method="Apple Pay"] { background: #080808; }
+.kit-pay [data-action] {
+  display: flex; justify-content: center; align-items: center; gap: 8px; line-height: 1.2;
+}
+.kit-pay img { display: block; width: auto; height: 22px; }
+#pagamento .kit-pay[data-method="Multibanco"] { background: #12569b; }
+.kit-pay [data-action="Multibanco"] img {
+  width: 101px; height: auto; filter: brightness(0) invert(1);
+}
+#pagamento .kit-pay[data-method="MB WAY"] {
+  background: #fff; color: #1d1d1b; border: 2px solid #e21f26;
+}
+.kit-pay [data-action="MB WAY"] img { height: 32px; }
+#pagamento .kit-pay[data-method="PayPal"] {
+  background: #ffc439; color: #142c4c; font-size: 18px; font-weight: 600;
+  box-shadow: 0 2px 5px #8d5b001a;
+}
+.kit-pay [data-action="PayPal"] { gap: 5px; }
+#pagamento .kit-pay[data-method="Apple Pay"] { background: #000; font-weight: 500; }
+.pay-options .kit-apple img, .kit-pay [data-action="Apple Pay"] img {
+  height: 24px; width: auto; mix-blend-mode: normal; filter: invert(1);
+}
+.kit-pay [data-action="Apple Pay"] { gap: 5px; }
+#pagamento .kit-pay:active { filter: brightness(.92); }
+@media (max-width: 345px) {
+  #pagamento .kit-pay[data-method="Multibanco"] { font-size: 14px; }
+}
 .card-fields { display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin:0; padding:0; border:0; min-width:0; }
 .card-fields legend { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); }
 .card-fields label {
   position:relative; padding:5px 10px 3px; min-width:0;
-  background:#fff; color:#75412b; font-size:11px; border:1px solid #e3c8b2; border-radius:9px;
+  background:#fff; color:#75412b; font-size:11px; border:1px solid #e3c8b2; border-radius:7px;
 }
 .card-fields label:nth-of-type(-n+2) { grid-column: 1 / -1; }
 .card-fields input {

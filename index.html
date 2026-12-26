@@ -770,7 +770,7 @@
     main picture.responsive-art { display: contents; }
 
   </style>
-  <link rel="stylesheet" href="previa.css?v=5">
+  <link rel="stylesheet" href="previa.css?v=6">
 </head>
 <body>
   <main aria-label="Apresentação do Kit Completo Bartender de Respeito">
@@ -1353,10 +1353,10 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
         <h3 id="payment-options-title">Forma de pagamento</h3>
         <div class="pay-options" role="group" aria-labelledby="payment-options-title">
           <button type="button" aria-pressed="true" data-option="Cartão"><img src="assets/pay-card.svg" alt="">Cartão</button>
-          <button type="button" aria-pressed="false" data-option="Multibanco"><img src="assets/pay-multibanco.svg" alt="Multibanco"></button>
-          <button type="button" aria-pressed="false" data-option="MB WAY"><img src="assets/pay-mbway.svg" alt="MB WAY"></button>
+          <button type="button" aria-pressed="false" data-option="Multibanco"><img src="assets/pay-multibanco.svg?v=6" alt="Multibanco"></button>
+          <button type="button" aria-pressed="false" data-option="MB WAY"><img src="assets/pay-mbway.svg?v=6" alt="MB WAY"></button>
           <button type="button" aria-pressed="false" data-option="PayPal"><img src="assets/pay-paypal.svg" alt="PayPal"></button>
-          <button type="button" aria-pressed="false" data-option="Apple Pay" class="kit-apple">Apple Pay</button>
+          <button type="button" aria-pressed="false" data-option="Apple Pay" class="kit-apple"><img src="assets/pay-apple.svg" alt="Apple Pay"></button>
         </div>
         <div class="pay-panel" data-panel="Cartão">
           <fieldset class="card-fields">
@@ -1519,11 +1519,17 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
         <div class="kit-total" aria-live="polite" aria-atomic="true"><b>Total · Só o kit</b><button type="button" class="jump">Ver extras ↓</button><strong>19,99 €</strong></div>
       </div>
       <div class="kit-actions">
-        <button class="kit-pay" type="button" data-method="Cartão">Comprar agora · 19,99 €</button>
+        <button class="kit-pay" type="button" data-method="Cartão">
+          <span data-action="Cartão"><img src="assets/pay-card.svg" alt="">Pagar com cartão</span>
+          <span data-action="Multibanco" hidden>Gerar referência <img src="assets/pay-multibanco.svg?v=6" alt="Multibanco"></span>
+          <span data-action="MB WAY" hidden>Pagar com <img src="assets/pay-mbway.svg?v=6" alt="MB WAY"></span>
+          <span data-action="PayPal" hidden>Pague com <img src="assets/pay-paypal-wordmark.svg" alt="PayPal"></span>
+          <span data-action="Apple Pay" hidden>Pagar com <img src="assets/pay-apple.svg" alt="Apple Pay"></span>
+        </button>
         <button class="kit-back" type="button" hidden>Voltar à seleção</button>
       </div>
     </div>
   </dialog>
-  <script src="previa.js?v=5"></script>
+  <script src="previa.js?v=6"></script>
 </body>
 </html>

@@ -27,7 +27,9 @@
     find('.kit-bottom .kit-total b').textContent = extras.length ? 'Total · Kit + ' + extras.length + (extras.length === 1 ? ' extra' : ' extras') : 'Total · Só o kit';
     find('.kit-bottom .kit-total strong').textContent = total;
     modal.querySelectorAll('[data-amount]').forEach(el => el.textContent = total);
-    pay.textContent = 'Comprar agora · ' + total;
+    const action = pay.querySelector('[data-action]:not([hidden])');
+    const label = [action.textContent.trim(), action.querySelector('img').alt].filter(Boolean).join(' ');
+    pay.setAttribute('aria-label', label + ' · ' + total);
   }
 
   form.addEventListener('change', update);
@@ -48,6 +50,9 @@
     panels.forEach(panel => panel.hidden = panel.dataset.panel !== button.dataset.option);
     card.disabled = button.dataset.option !== 'Cartão';
     pay.dataset.method = button.dataset.option;
+    pay.querySelectorAll('[data-action]').forEach(action => {
+      action.hidden = action.dataset.action !== button.dataset.option;
+    });
     update();
   }
   payOptions.forEach(button => button.addEventListener('click', () => setMethod(button)));
