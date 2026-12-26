@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src https://pay.hotmart.com; script-src 'self' 'unsafe-inline' https://checkout.hotmart.com">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" as="image" type="image/avif" imagesizes="min(100vw, 1058px)" imagesrcset="assets/01-hero-480.avif?v=2 480w, assets/01-hero-800.avif?v=2 800w, assets/01-hero-1058.avif?v=2 1058w" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/anton-latin.woff2" crossorigin>
@@ -15,7 +15,7 @@
   <link rel="alternate" type="text/plain" hreflang="pt-PT" href="texto-pagina-venta.txt">
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico">
   <meta name="robots" content="noindex,nofollow">
-  <title>Prévia · Bartender de Respeito — Kit Completo</title>
+  <title>Prévia Hotmart · Bartender de Respeito — Kit Completo</title>
   <style>
     @font-face {
       font-family: Anton;
@@ -770,7 +770,7 @@
     main picture.responsive-art { display: contents; }
 
   </style>
-  <link rel="stylesheet" href="previa.css?v=3">
+  <link rel="stylesheet" href="previa.css?v=hm1">
 </head>
 <body>
   <main aria-label="Apresentação do Kit Completo Bartender de Respeito">
@@ -975,7 +975,7 @@
     <section class="offer" aria-label="Oferta do Kit Completo">
       <header class="offer__intro">
         <h2 class="section-title">Aproveita esta oportunidade! <span class="section-title__accent">312 receitas de cocktails explicadas passo a passo</span></h2>
-        <p>Hoje podes adquirir o Kit Completo por <strong data-offer-inline-price>19,99 €</strong>. Pagas uma única vez e tens acesso às 312 fichas visuais, à app e aos 4 guias extra.</p>
+        <p>Hoje podes adquirir o Kit Completo por <strong data-offer-inline-price>19,99 € + IVA</strong>. Pagas uma única vez e tens acesso às 312 fichas visuais, à app e aos 4 guias extra.</p>
       </header>
       <picture class="offer__art">
         <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/08-offerta-cutout-480.avif?v=kit-completo 480w, assets/08-offerta-cutout-800.avif?v=kit-completo 800w, assets/08-offerta-cutout-1058.avif?v=kit-completo 1058w">
@@ -985,6 +985,7 @@
       <p class="offer__today">Oferta especial de hoje <time data-offer-date hidden></time></p>
       <p class="offer__price" data-offer-price><span class="offer__currency" data-price-prefix>EUR </span><span data-price-major>19</span><span class="offer__cents" data-price-minor>,99</span><span class="offer__currency offer__currency--suffix" data-price-suffix> €</span></p>
       <div class="offer__action">
+        <small class="tax-note">Acresce o IVA aplicável</small>
         <a class="offer__checkout" href="#pagamento" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M2 3h3l3 12h11l2-8H6"/>
@@ -1024,7 +1025,7 @@
     <section id="oferta" class="offer" aria-label="Oferta do Kit Completo">
       <header class="offer__intro">
         <h2 class="section-title">Aproveita esta oportunidade! <span class="section-title__accent">312 receitas de cocktails explicadas passo a passo</span></h2>
-        <p>Hoje podes adquirir o Kit Completo por <strong data-offer-inline-price>19,99 €</strong>. Pagas uma única vez e tens acesso às 312 fichas visuais, à app e aos 4 guias extra.</p>
+        <p>Hoje podes adquirir o Kit Completo por <strong data-offer-inline-price>19,99 € + IVA</strong>. Pagas uma única vez e tens acesso às 312 fichas visuais, à app e aos 4 guias extra.</p>
       </header>
       <picture class="offer__art">
         <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/08-offerta-cutout-480.avif?v=kit-completo 480w, assets/08-offerta-cutout-800.avif?v=kit-completo 800w, assets/08-offerta-cutout-1058.avif?v=kit-completo 1058w">
@@ -1034,6 +1035,7 @@
       <p class="offer__today">Oferta especial de hoje <time data-offer-date hidden></time></p>
       <p class="offer__price" data-offer-price><span class="offer__currency" data-price-prefix>EUR </span><span data-price-major>19</span><span class="offer__cents" data-price-minor>,99</span><span class="offer__currency offer__currency--suffix" data-price-suffix> €</span></p>
       <div class="offer__action">
+        <small class="tax-note">Acresce o IVA aplicável</small>
         <a class="offer__checkout" href="#pagamento" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M2 3h3l3 12h11l2-8H6"/>
@@ -1335,145 +1337,52 @@ function iniciarData(){
 
 iniciarCarrosseis(); iniciarApp(); iniciarData();
 </script>
-  <dialog id="pagamento" aria-labelledby="kit-title" aria-describedby="simulation">
+  <dialog id="pagamento" aria-labelledby="kit-title">
     <button class="close-kit" type="button" aria-label="Fechar" autofocus>×</button>
     <div class="kit-scroll">
       <header class="kit-header">
         <div>
           <small>Kit completo</small>
-          <h2 id="kit-title">312 fichas<br>de cocktails</h2>
+          <h2 id="kit-title">312 fichas <br>de cocktails</h2>
           <span>App + 4 guias extra</span>
         </div>
         <img src="assets/08-offerta-cutout-480.avif?v=kit-completo" width="480" height="329" alt="" loading="lazy">
       </header>
-      <section class="kit-content">
-        <div class="kit-market"><b><img src="assets/flag-pt.svg" width="22" alt="">Portugal</b><strong>19,99 €</strong></div>
-        <p id="simulation">Simulação · Usa dados fictícios · Extras com preços de teste</p>
-        <div class="pay-options" role="group" aria-label="Forma de pagamento">
-          <button type="button" aria-pressed="true" data-option="Cartão"><img src="assets/pay-card.svg" alt="">Cartão</button>
-          <button type="button" aria-pressed="false" data-option="Multibanco"><img src="assets/pay-multibanco.svg" alt="Multibanco"></button>
-          <button type="button" aria-pressed="false" data-option="MB WAY"><img src="assets/pay-mbway.svg" alt="MB WAY"></button>
-          <button type="button" aria-pressed="false" data-option="PayPal"><img src="assets/pay-paypal.svg" alt="PayPal"></button>
-          <button type="button" aria-pressed="false" data-option="Apple Pay" class="kit-apple">Apple Pay</button>
+      <form id="kit-intro">
+        <div class="market">
+          <span><img src="assets/flag-pt.svg" width="22" alt="">Portugal</span>
+          <span><strong>19,99 €</strong> + IVA</span>
         </div>
-        <label class="email-title" for="demo-email">Onde queres receber o kit?</label>
-        <input id="demo-email" class="kit-email" type="email" autocomplete="off" spellcheck="false" maxlength="100" value="teste@example.com" placeholder="teste@example.com" required>
-        <div class="pay-panel" data-panel="Cartão">
-          <fieldset class="test-fields">
-            <legend>Cartão de teste</legend>
-            <label>Nome no cartão
-              <input type="text" maxlength="70" autocomplete="off" value="Alex Test" placeholder="Nome de teste" required>
-            </label>
-            <label class="card-number">Número do cartão
-              <input type="text" inputmode="numeric" maxlength="19" autocomplete="off" value="4242 4242 4242 4242" placeholder="4242 4242 4242 4242" data-format="number" required>
-              <i aria-hidden="true">VISA</i>
-            </label>
-            <label>Validade
-              <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" value="12/34" placeholder="MM/AA" data-format="expiry" required>
-            </label>
-            <label>Código de segurança
-              <input type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="123" placeholder="123" data-format="security" required>
-            </label>
-          </fieldset>
-          <div class="test-help">
-            <small>Usa apenas os dados fictícios.</small>
-            <button type="button" class="reset-demo">Repor dados de teste</button>
+        <label for="kit-email">Onde queres receber o teu kit?</label>
+        <p id="email-info">A Hotmart vai usar este e-mail para preencher os teus dados e enviar o acesso após a compra.</p>
+        <div class="email-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg>
+          <input id="kit-email" type="email" autocomplete="email" inputmode="email" placeholder="O teu e-mail" enterkeyhint="go" maxlength="254" spellcheck="false" autocapitalize="none" aria-describedby="email-info" required>
+        </div>
+        <button class="continue" type="submit">Continuar para o pagamento
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+        <div class="notice">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+          Checkout real da Hotmart · Pagamento único
+        </div>
+      </form>
+      <section id="kit-payment" aria-label="Pagamento na Hotmart" hidden>
+        <div class="payment-bar">
+          <button type="button" class="edit" aria-label="Voltar ao e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <b id="payment-title">312 fichas de cocktails</b><span>Pagamento real</span>
+        </div>
+        <div class="payment-body">
+          <div id="hotmart-host" inert></div>
+          <div class="loading">
+            <img src="assets/08-offerta-cutout-480.avif?v=kit-completo" width="160" height="110" alt="">
+            <p role="status" tabindex="-1">A preparar o pagamento na Hotmart…</p>
+            <button class="retry" type="button" hidden>Tentar novamente</button>
           </div>
-        </div>
-        <div class="pay-panel alternative" data-panel="Apple Pay" hidden>
-          <b>Pagamento com Apple Pay</b>
-          <p>Podes escolher os extras abaixo. No fim, simula o pagamento sem usar um cartão real.</p>
-        </div>
-        <div class="pay-panel alternative" data-panel="Multibanco" hidden>
-          <b>Pagamento por Multibanco</b>
-          <p>Na compra real, usarias a entidade, a referência e o montante para pagar no banco. Nesta simulação não é emitida uma referência válida.</p>
-        </div>
-        <div class="pay-panel alternative" data-panel="MB WAY" hidden>
-          <b>Pagamento por MB WAY</b>
-          <p>Na compra real, confirmarias o pedido na app MB WAY. Esta simulação não envia notificações.</p>
-        </div>
-        <div class="pay-panel alternative" data-panel="PayPal" hidden>
-          <b>Pagamento por PayPal</b>
-          <p>Na compra real, confirmarias o valor na tua conta PayPal. Nesta simulação não precisas de iniciar sessão.</p>
-        </div>
-        <h3 class="extra-heading" tabindex="-1">Completa o teu kit <small>· Opcional</small></h3>
-        <div class="extra">
-          <div class="extra-info">
-            <label for="PT-NATAL-50" class="art" data-id="PT-NATAL-50"><img src="assets/pt-natal-50.webp" width="224" height="280" alt="" loading="lazy"></label>
-            <div>
-              <label class="extra-title" for="PT-NATAL-50">Oferta Especial de Natal – 50 Cocktails Natalícios</label>
-              <p id="desc-PT-NATAL-50" class="short">Leva a magia das festas para o teu copo! Descobre 50 receitas de cocktails festivos, desde os cremosos eggnog aos spritz frutados. Com sabores da época, como a canela e os arandos, este guia dá-te ideias para brindar às festas com estilo.</p>
-              <button class="read-more" type="button" aria-expanded="false" aria-controls="desc-PT-NATAL-50">Ler mais</button>
-            </div>
-          </div>
-          <label class="extra-action">
-            <input type="checkbox" id="PT-NATAL-50" value="499">
-            <span>Adicionar à compra</span>
-            <strong>+ 4,99 €</strong>
-          </label>
-        </div>
-        <div class="extra">
-          <div class="extra-info">
-            <label for="PT-DECOR-160" class="art" data-id="PT-DECOR-160"><img src="assets/pt-decor-160.webp" width="224" height="224" alt="" loading="lazy"></label>
-            <div>
-              <label class="extra-title" for="PT-DECOR-160">Toque Final: 160 Guarnições e Decorações para Cocktails</label>
-              <p id="desc-PT-DECOR-160" class="short">Aprende a apresentar os teus cocktails de forma mais apelativa e profissional. Este guia digital reúne ideias simples para usares fruta, ervas aromáticas, rebordos decorados e outros pormenores que valorizam cada bebida, mesmo que estejas a dar os primeiros passos.</p>
-              <button class="read-more" type="button" aria-expanded="false" aria-controls="desc-PT-DECOR-160">Ler mais</button>
-            </div>
-          </div>
-          <label class="extra-action">
-            <input type="checkbox" id="PT-DECOR-160" value="499">
-            <span>Adicionar à compra</span>
-            <strong>+ 4,99 €</strong>
-          </label>
-        </div>
-        <div class="extra">
-          <div class="extra-info">
-            <label for="PT-BEBIDAS" class="art" data-id="PT-BEBIDAS"><img src="assets/pt-bebidas.webp" width="224" height="224" alt="" loading="lazy"></label>
-            <div>
-              <label class="extra-title" for="PT-BEBIDAS">Bebidas Antirressaca – 60 Receitas e Soluções para o Dia Seguinte</label>
-              <p id="desc-PT-BEBIDAS" class="short">Acordaste de ressaca e não sabes o que fazer? Este guia digital reúne bebidas e sugestões práticas para o dia a seguir a uma festa. Inclui receitas refrescantes com ingredientes fáceis de encontrar e conselhos simples, explicados passo a passo, para saberes o que preparar e como cuidar de ti sem complicações.</p>
-              <button class="read-more" type="button" aria-expanded="false" aria-controls="desc-PT-BEBIDAS">Ler mais</button>
-            </div>
-          </div>
-          <label class="extra-action">
-            <input type="checkbox" id="PT-BEBIDAS" value="399">
-            <span>Adicionar à compra</span>
-            <strong>+ 3,99 €</strong>
-          </label>
-        </div>
-        <div class="extra">
-          <div class="extra-info">
-            <label for="PT-LICOR-165" class="art" data-id="PT-LICOR-165"><img src="assets/pt-licor-165.webp" width="224" height="224" alt="" loading="lazy"></label>
-            <div>
-              <label class="extra-title" for="PT-LICOR-165">A Arte dos Licores Caseiros – 165 Receitas Ilustradas</label>
-              <p id="desc-PT-LICOR-165" class="short">Descobre 165 receitas de licores caseiros com um guia prático e ilustrado. Neste livro digital de 332 páginas, encontras os ingredientes, os utensílios e as instruções ilustradas para acompanhares cada preparação passo a passo. Explora receitas com citrinos, fruta, frutos vermelhos, frutos secos, café, cacau, ervas, flores e especiarias, além de cremes e variantes aromáticas. Experimenta novas combinações e prepara licores artesanais em casa. Receitas com álcool destinadas exclusivamente a adultos.</p>
-              <button class="read-more" type="button" aria-expanded="false" aria-controls="desc-PT-LICOR-165">Ler mais</button>
-            </div>
-          </div>
-          <label class="extra-action">
-            <input type="checkbox" id="PT-LICOR-165" value="599">
-            <span>Adicionar à compra</span>
-            <strong>+ 5,99 €</strong>
-          </label>
         </div>
       </section>
-      <section class="kit-review" hidden>
-        <h2 tabindex="-1">Resumo da simulação</h2>
-        <p class="kit-method"></p>
-        <ul></ul>
-        <div class="kit-total"><b>Total</b><strong></strong></div>
-        <p>Esta demonstração não cobra qualquer valor, não envia e-mails nem dá acesso ao kit.</p>
-      </section>
-      <div class="kit-bottom">
-        <div class="kit-total" aria-live="polite" aria-atomic="true"><b>Total · Só o kit</b><button type="button" class="jump">Ver extras ↓</button><strong>19,99 €</strong></div>
-      </div>
-      <div class="kit-actions">
-        <button class="kit-pay" type="button" data-method="Cartão">Simular com cartão · 19,99 €</button>
-        <button class="kit-back" type="button" hidden>Voltar à seleção</button>
-      </div>
     </div>
   </dialog>
-  <script src="previa.js?v=3"></script>
+  <script src="previa.js?v=hm1"></script>
 </body>
 </html>

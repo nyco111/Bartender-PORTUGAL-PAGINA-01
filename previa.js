@@ -1,194 +1,151 @@
-// Prévia da oferta portuguesa. Não recolhe dados nem inicia transações.
+// Prévia local com oferta real. Só a Hotmart recolhe os dados de pagamento.
 (() => {
-  const modal = document.querySelector('#pagamento');
-  const find = selector => modal.querySelector(selector);
-  const form = find('.kit-content');
-  const review = find('.kit-review');
+  const dialog = document.querySelector('#pagamento');
+  const find = selector => dialog.querySelector(selector);
+  const form = find('#kit-intro');
+  const email = find('#kit-email');
+  const payment = find('#kit-payment');
+  const host = find('#hotmart-host');
+  const loading = find('.loading');
+  const status = find('[role=status]');
+  const retry = find('.retry');
   const scroll = find('.kit-scroll');
-  const pay = find('.kit-pay');
-  const back = find('.kit-back');
-  const totalRow = find('.kit-bottom');
-  const base = 1999;
-  const euros = cents => (cents / 100).toFixed(2).replace('.', ',') + ' €';
-  let lastScroll = 0;
-  let lastButton;
+  let sdk, timer, attempt = 0;
 
-  function cart() {
-    const extras = [...form.querySelectorAll('input:checked')].map(input => ({
-      title: input.closest('.extra').querySelector('.extra-title').textContent,
-      price: Number(input.value)
-    }));
-    const total = euros(extras.reduce((sum, item) => sum + item.price, base));
-    return { extras, total };
+  function loadSDK() {
+    if (window.checkoutElements) return Promise.resolve(window.checkoutElements);
+    if (!sdk) sdk = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://checkout.hotmart.com/lib/hotmart-checkout-elements.js';
+      script.onload = () => window.checkoutElements ? resolve(window.checkoutElements) : reject();
+      script.onerror = () => reject();
+      document.head.append(script);
+    }).catch(() => { sdk = null; throw new Error('Hotmart indisponível'); });
+    return sdk;
   }
 
-  function update() {
-    const { extras, total } = cart();
-    find('.kit-bottom .kit-total b').textContent = extras.length ? 'Total · Kit + ' + extras.length + (extras.length === 1 ? ' extra' : ' extras') : 'Total · Só o kit';
-    find('.kit-bottom .kit-total strong').textContent = total;
-    pay.textContent = 'Simular com ' + (pay.dataset.method === 'Cartão' ? 'cartão' : pay.dataset.method) + ' · ' + total;
-  }
-
-  form.addEventListener('change', update);
-  form.querySelectorAll('.read-more').forEach(button => {
-    button.addEventListener('click', () => {
-      const collapsed = button.previousElementSibling.classList.toggle('short');
-      button.setAttribute('aria-expanded', String(!collapsed));
-      button.textContent = collapsed ? 'Ler mais' : 'Ler menos';
-    });
-  });
-
-  const payOptions = [...modal.querySelectorAll('[data-option]')];
-  const panels = [...modal.querySelectorAll('[data-panel]')];
-  const card = find('.test-fields');
-  const demo = [...card.querySelectorAll('input')];
-  const mail = find('#demo-email');
-  function setMethod(button) {
-    payOptions.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    panels.forEach(panel => panel.hidden = panel.dataset.panel !== button.dataset.option);
-    card.disabled = button.dataset.option !== 'Cartão';
-    pay.dataset.method = button.dataset.option;
-    update();
-  }
-  payOptions.forEach(button => button.addEventListener('click', () => setMethod(button)));
-
-  const jump = find('.jump');
-  const heading = find('.extra-heading');
-  const inExtras = () =>
-    heading.getBoundingClientRect().top <= scroll.getBoundingClientRect().top + 60 ||
-    (scroll.scrollTop > 0 && scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 2);
-  function showJumpLabel() {
-    const label = inExtras() ? 'Pagamento ↑' : 'Ver extras ↓';
-    if (jump.textContent !== label) jump.textContent = label;
-  }
-  scroll.addEventListener('scroll', showJumpLabel, { passive: true });
-  jump.addEventListener('click', () => {
-    const goingBack = inExtras();
-    const target = goingBack ? find('.pay-options [aria-pressed=true]') : heading;
-    target.focus({ preventScroll: true });
-    const top = heading.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
-    scroll.scrollTo({ top: goingBack ? 0 : top - 4,
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  });
-
-  function resetTestData() {
-    for (const field of [mail, ...demo]) {
-      field.value = field.defaultValue;
-      field.setCustomValidity('');
-    }
-  }
-  find('.reset-demo').addEventListener('click', resetTestData);
-  for (const field of [mail, ...demo]) {
-    field.addEventListener('input', () => {
-      field.setCustomValidity('');
-      const kind = field.dataset.format;
-      if (!kind) return;
-      const digits = field.value.replace(/\D/g, '');
-      if (kind === 'number') field.value = digits.slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
-      if (kind === 'expiry') field.value = digits.slice(0, 4).replace(/^(\d\d)(\d)/, '$1/$2');
-      if (kind === 'security') field.value = digits.slice(0, 3);
-    });
-  }
-
-  function validTestInput(method) {
-    if (!mail.reportValidity()) return false;
-    if (method !== 'Cartão') return true;
-    for (const field of demo) {
-      const invalid = field.dataset.format && field.value !== field.defaultValue;
-      field.setCustomValidity(invalid ? 'Usa o valor de teste ' + field.defaultValue + ' ou repõe os dados.' : '');
-      if (!field.reportValidity()) return false;
-    }
-    return true;
-  }
-
-  // Manter o campo ativo ao alcance quando o teclado ocupar parte do ecrã.
-  function fitKeyboard() {
-    if (!modal.open) return;
-    const viewport = window.visualViewport;
-    modal.style.setProperty('--visible-height', (viewport?.height || innerHeight) + 'px');
-    modal.style.setProperty('--visible-top', (viewport?.offsetTop || 0) + 'px');
-    const focus = document.activeElement;
-    if (focus.matches('.test-fields input, .kit-email')) {
-      const field = focus.getBoundingClientRect();
-      const box = scroll.getBoundingClientRect();
-      const bottom = Math.min(box.bottom, totalRow.getBoundingClientRect().top);
-      if (field.bottom > bottom - 12 || field.top < box.top + 24)
-        scroll.scrollTop += field.top - box.top - (bottom - box.top - field.height) / 2;
-    }
-  }
-  window.visualViewport?.addEventListener('resize', fitKeyboard);
-  window.visualViewport?.addEventListener('scroll', fitKeyboard);
-  window.addEventListener('resize', fitKeyboard);
-  modal.addEventListener('focusin', () => requestAnimationFrame(fitKeyboard));
-  modal.addEventListener('close', resetTestData);
-
-  function showSummary(button) {
-    if (!validTestInput(button.dataset.method)) return;
-    const { extras, total } = cart();
-    lastScroll = scroll.scrollTop;
-    lastButton = button;
-    const lines = [{ title: 'Kit completo · 312 fichas', price: base }, ...extras];
-    review.querySelector('ul').replaceChildren(...lines.map(item => {
-      const li = document.createElement('li');
-      const price = document.createElement('b');
-      price.textContent = euros(item.price);
-      li.append(item.title, price);
-      return li;
-    }));
-    find('.kit-method').textContent = (button.dataset.method === 'Cartão' ? 'Cartão de teste ···· 4242' : button.dataset.method) + ' · Portugal';
-    find('.kit-review strong').textContent = total;
-    form.hidden = totalRow.hidden = pay.hidden = true;
-    review.hidden = back.hidden = false;
+  function resetPayment() {
+    attempt++;
+    clearTimeout(timer);
+    host.replaceChildren();
+    host.inert = true;
+    payment.hidden = true;
+    form.hidden = false;
+    dialog.classList.remove('paying');
+    dialog.setAttribute('aria-labelledby', 'kit-title');
     scroll.scrollTop = 0;
-    find('.kit-review h2').focus({ preventScroll: true });
   }
-  pay.addEventListener('click', () => showSummary(pay));
 
-  function showCart() {
-    review.hidden = back.hidden = true;
-    form.hidden = totalRow.hidden = pay.hidden = false;
-    update();
+  async function mountPayment() {
+    const id = ++attempt;
+    clearTimeout(timer);
+    email.blur();
+    host.replaceChildren();
+    dialog.classList.add('paying');
+    dialog.setAttribute('aria-labelledby', 'payment-title');
+    form.hidden = true;
+    payment.hidden = loading.hidden = false;
+    retry.hidden = host.inert = true;
+    status.textContent = 'A preparar o pagamento na Hotmart…';
+    scroll.scrollTop = 0;
+    status.focus({ preventScroll: true });
+
+    function failed() {
+      if (attempt !== id || !host.inert) return;
+      clearTimeout(timer);
+      status.textContent = 'Não foi possível carregar o pagamento. Verifica a ligação e tenta novamente.';
+      retry.hidden = false;
+    }
+    function ready() {
+      if (attempt !== id || !host.inert) return;
+      clearTimeout(timer);
+      loading.hidden = true;
+      host.inert = false;
+      scroll.scrollTop = 0;
+    }
+    timer = setTimeout(failed, 18000);
+    try {
+      const elements = await loadSDK();
+      if (attempt !== id) return;
+      const address = email.value.trim();
+      const checkout = elements.init('inlineCheckout', {
+        offer: 'w3xa0gbq',
+        countryIsoCode: 'PT',
+        locale: 'pt-PT',
+        prefilledInfo: address ? { email: address } : {},
+        visibilityOptions: { hideCouponOption: '1' },
+        onLoad: ready,
+        onLoadDataError: failed
+      });
+      checkout.mount('#hotmart-host');
+      const frame = host.querySelector('iframe');
+      if (!frame) return failed();
+      frame.title = 'Pagamento seguro na Hotmart';
+      frame.addEventListener('error', failed, { once: true });
+    } catch { failed(); }
   }
-  back.addEventListener('click', () => {
-    showCart();
-    scroll.scrollTop = lastScroll;
-    showJumpLabel();
-    lastButton.focus({ preventScroll: true });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    mountPayment();
   });
+  retry.addEventListener('click', mountPayment);
+  find('.edit').addEventListener('click', () => {
+    resetPayment();
+    email.focus({ preventScroll: true });
+  });
+
+  function resize() {
+    if (!dialog.open) return;
+    const viewport = window.visualViewport;
+    dialog.style.setProperty('--visible-height', (viewport?.height || innerHeight) + 'px');
+    dialog.style.setProperty('--visible-top', (viewport?.offsetTop || 0) + 'px');
+    if (document.activeElement === email) {
+      const bottom = find('.continue').getBoundingClientRect().bottom;
+      const limit = scroll.getBoundingClientRect().bottom - 12;
+      if (bottom > limit) scroll.scrollTop += bottom - limit;
+    }
+  }
+  window.visualViewport?.addEventListener('resize', resize);
+  window.visualViewport?.addEventListener('scroll', resize);
+  window.addEventListener('resize', resize);
+  email.addEventListener('focus', () => requestAnimationFrame(resize));
 
   function close(event) {
     event.preventDefault();
-    if (modal.classList.contains('closing')) return;
+    if (dialog.classList.contains('closing')) return;
     const finish = () => {
-      modal.close();
-      modal.classList.remove('closing');
+      dialog.close();
+      resetPayment();
+      form.reset();
+      dialog.classList.remove('closing');
     };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
-    modal.classList.add('closing');
+    dialog.classList.add('closing');
     setTimeout(finish, 165);
   }
-  modal.addEventListener('cancel', close);
+  dialog.addEventListener('cancel', close);
   find('.close-kit').addEventListener('click', close);
-  modal.addEventListener('click', e => {
-    if (e.target !== modal) return;
-    const box = modal.getBoundingClientRect();
-    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) close(e);
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) close(event);
   });
-  function open(event) {
-    event.preventDefault();
-    if (modal.open) return;
-    showCart();
-    modal.showModal();
-    fitKeyboard();
+  function open() {
+    if (dialog.open) return;
+    dialog.showModal();
+    resize();
     scroll.scrollTop = 0;
-    showJumpLabel();
+    loadSDK().catch(() => {});
   }
-  document.querySelectorAll('.offer__checkout').forEach(link => link.addEventListener('click', open));
-  const offer = document.querySelector('#oferta');
-  if (location.hash === '#pagamento' || location.hash === '#oferta') {
-    const position = () => offer.scrollIntoView({ block: 'end' });
-    position();
-    window.addEventListener('load', position, { once: true });
-    if (location.hash === '#pagamento') offer.querySelector('.offer__checkout').click();
+  document.querySelectorAll('.offer__checkout').forEach(link => {
+    link.addEventListener('click', event => { event.preventDefault(); open(); });
+  });
+  if (['#oferta', '#pagamento', '#hotmart'].includes(location.hash)) {
+    document.querySelector('#oferta').scrollIntoView({ block: 'end' });
+    if (location.hash !== '#oferta') open();
+    // Acesso direto à oferta para verificar o checkout sem partilhar um e-mail.
+    if (location.hash === '#hotmart') mountPayment();
   }
 })();

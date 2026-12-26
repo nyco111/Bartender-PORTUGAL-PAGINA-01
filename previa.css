@@ -1,394 +1,91 @@
 html:has(#pagamento[open]) { overflow: hidden; }
-#oferta { scroll-margin-top: 12px; }
+.tax-note { display: block; text-align: center; font: 14px/1.4 system-ui; color: #683717; margin: 0 0 8px; }
 #pagamento {
-  position: fixed;
-  inset: auto 0;
-  margin: 0 auto;
-  padding: 0;
-  width: min(94vw, 464px);
-  max-width: none;
-  max-height: calc(100vh - 24px);
-  max-height: calc(100dvh - 24px);
-  overflow: hidden;
-  color: #442814;
-  font: 14px/1.4 system-ui, sans-serif;
-  border: 0;
-  border-radius: 21px;
-  background: #fff9f2;
+  --height: var(--visible-height, 100dvh);
+  position: fixed; inset: auto 0; top: calc(var(--visible-top, 0px) + var(--height) / 2);
+  translate: 0 -50%; margin: 0 auto; padding: 0; width: min(94vw,464px);
+  max-width: none; max-height: calc(100vh - 20px); max-height: calc(var(--height) - 20px);
+  border: 0; border-radius: 21px; overflow: hidden; outline: none;
+  background: #fff9f2; color: #482814; font: 14px/1.45 system-ui,sans-serif;
   box-shadow: 0 16px 55px #230d0555;
 }
-#pagamento[open] { display: flex; flex-direction: column; }
 #pagamento::backdrop { background: #241509c9; backdrop-filter: blur(5px); }
-.kit-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; min-height: 0; }
-#pagamento button {
-  cursor: pointer;
-  color: inherit;
-  font: inherit;
-  font-weight: 700;
-  background: transparent;
-  border: none;
-}
-#pagamento button:focus-visible, #pagamento input:focus-visible { outline: 2px solid #176d35; outline-offset: 2px; }
+#pagamento [hidden], #pagamento.paying .kit-header { display: none; }
+.kit-scroll { max-height: inherit; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+#pagamento button { cursor: pointer; color: inherit; font: inherit; font-weight: 700; background: transparent; border: 0; }
+#pagamento button:focus-visible { outline: 2px solid #176d35; outline-offset: 2px; }
 #pagamento .close-kit {
-  position: absolute;
-  right: 9px;
-  top: 9px;
-  z-index: 1;
-  background: #fff6ed;
-  border-radius: 50%;
-  color: #743b13;
-  font: bold 21px/1 system-ui;
-  width: 32px;
-  height: 32px;
-  box-shadow: 0 1px 4px #71380121;
+  position: absolute; top: 8px; right: 9px; z-index: 3; padding: 0;
+  width: 32px; height: 32px; border-radius: 50%; color: #743b13; font: bold 22px/1 system-ui;
+  background: #fff6ed; box-shadow: 0 1px 4px #71380121;
 }
-.close-kit::after { content: ""; position: absolute; inset: -6px; }
-.kit-header, .kit-total, .kit-market, .kit-review li {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-}
+.close-kit::after { content: ""; position: absolute; inset: -5px; }
 .kit-header {
-  padding: 12px 9% 12px 5%;
-  background: var(--offer-background);
-  border-bottom: 1px solid #ecb484;
-  font: 15px var(--heading-font);
-  color: #763d12;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 13px 9% 13px 5%; background: var(--offer-background); border-bottom: 1px solid #ecb484;
+  font: clamp(13px, 4vw, 15px) var(--heading-font); color: #763d12;
 }
 .kit-header img { width: 47%; height: auto; }
 .kit-header small { color: #992d16; letter-spacing: 1px; text-transform: uppercase; }
-.kit-header h2, .kit-review h2 {
-  font: clamp(21px, 6.6vw, 30px)/1.1 var(--heading-font);
-  color: #a35307;
-  margin: 5px 0;
+.kit-header h2 { font: clamp(20px,6.6vw,30px)/1.1 var(--heading-font); color: #a35307; margin: 5px 0; }
+#kit-intro { padding: 0 5% max(17px,env(safe-area-inset-bottom)); }
+.market, .market span, .notice, #pagamento .continue, .payment-bar { display: flex; align-items: center; gap: 8px; }
+.market { justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #edd5c1; margin-bottom: 16px; font-weight: 650; }
+.market img { border-radius: 3px; }
+.market strong { font: 23px var(--heading-font); color: #11672b; }
+#kit-intro label { display: block; font-size: clamp(16px,4.7vw,19px); font-weight: 750; letter-spacing: -.5px; }
+#email-info { margin: 5px 0 14px; font-size: 13px; color: #694b38; }
+#pagamento svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; width: 19px; height: 19px; flex: none; }
+.email-field { position: relative; }
+.email-field svg { position: absolute; top: 15px; left: 14px; color: #146835; pointer-events: none; }
+#kit-email {
+  display: block; width: 100%; padding: 0 12px 0 43px; height: 49px; border-radius: 12px;
+  background: white; border: 1px solid #d9bca5; color: #452311; font: 16px system-ui;
 }
-.kit-content, .kit-review { padding: 12px 5% 0; }
-.kit-market b { display: flex; gap: 8px; align-items: center; }
-.kit-market img { border-radius: 3px; }
-.kit-total strong, .kit-market strong { font: 22px var(--heading-font); color: #11672b; }
-#simulation { margin: 4px 0; color: #964411; font-size: 11px; font-weight: 600; }
-.kit-content h3 { font-size: 14px; margin: 12px 0 6px; }
-.kit-content small { font-size: 12px; font-weight: 400; }
-.kit-email, .extra { border: 1px solid #e3c8b2; border-radius: 12px; background: white; }
-.kit-email { padding: 10px 12px; color: #78553a; }
-.extra { margin: 10px 0; overflow: hidden; }
-.extra:has(input:checked) { border-color: #138544; background: #f2faf1; }
-.extra:focus-within { border-color: #138544; }
-.extra-info { display: flex; gap: 6px; padding: 12px 12px 6px 5px; }
-.extra label { cursor: pointer; }
-.extra-title { display: block; font-weight: 700; line-height: 1.27; }
-.extra-info p { color: #655043; margin: 5px 0 0; font-size: 12.5px; line-height: 1.38; }
-.extra-info .short { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.art { flex: none; width: clamp(77px, 22vw, 98px); filter: drop-shadow(0 2px 2px #48251335); }
-.art img { display: block; width: 100%; height: auto; }
-#pagamento .read-more { color: #864004; font-size: 12px; text-decoration: underline; text-underline-offset: 2px; min-height: 30px; padding: 2px 0; }
-.extra-action {
-  display: flex; gap: 8px; align-items: center;
-  min-height: 44px; padding: 8px 13px; background: #fff4e8;
-  border-top: 1px solid #eed8c2; font-weight: 650; font-size: 13px;
+#kit-email:focus { outline: 2px solid #167637; outline-offset: -1px; }
+#pagamento .continue, #pagamento .retry {
+  justify-content: center; margin-top: 13px; width: 100%; min-height: 49px; border-radius: 26px;
+  background: linear-gradient(#329144,#096727); color: white; box-shadow: 0 4px 9px #12522025;
 }
-.extra-action:has(:checked) { background: #e2f5e6; color: #0d6230; border-color: #c2e5c9; }
-.extra-action input { accent-color: #137a38; width: 18px; height: 18px; margin: 0; cursor: pointer; }
-.extra-action strong { margin-left: auto; color: #146833; font-weight: 800; font-size: 15px; white-space: nowrap; }
-.kit-total { margin: 8px 0; }
-.kit-bottom {
-  position: sticky; bottom: 0; z-index: 1;
-  border-top: 1px solid #edcfb0; background: #fff9f2; padding: 8px 5%;
+#pagamento .continue:hover { filter: brightness(1.06); }
+.notice { justify-content: center; margin-top: 15px; font-size: clamp(10px,3vw,12px); color: #63432f; gap: 4px; }
+.notice svg { color: #146835; }
+#pagamento.paying { width: min(100vw,540px); background: white; }
+.payment-bar {
+  position: sticky; top: 0; z-index: 2; height: 48px; padding: 0 52px 0 0; gap: 0;
+  background: var(--offer-background); border-bottom: 1px solid #efc6a5;
 }
-.kit-actions { padding: 0 5% max(15px, env(safe-area-inset-bottom)); }
-#pagamento .kit-actions > button {
-  width: 100%; background: linear-gradient(#329144,#096727); border-radius: 25px;
-  color: white; min-height: 46px; box-shadow: 0 4px 9px #12522025;
+.payment-bar b { font: 16px var(--heading-font); color: #874407; }
+.payment-bar span { margin-left: auto; font-size: 12px; color: #754423; font-weight: 600; }
+#pagamento .edit { width: 40px; height: 44px; display: grid; place-items: center; }
+.payment-body { position: relative; min-height: min(360px,calc(var(--height) - 70px)); }
+/* A barra de compra da Hotmart fica no fundo da janela visível. */
+#hotmart-host iframe {
+  display: block; width: 100%; min-width: 0 !important; min-height: 0 !important;
+  height: calc(var(--height) - 68px) !important;
 }
-.kit-review ul { margin: 0; padding: 0; list-style: none; }
-.kit-review li { border-bottom: 1px solid #e3c8b2; padding: 12px 0; font-size: 13px; }
-.kit-review li b { white-space: nowrap; }
-.kit-review p { font-size: 13px; }
-@media (max-width: 360px) {
-  .extra-action { font-size: 12px; padding: 8px; }
-  .extra-info { padding-right: 8px; gap: 4px; }
-  .extra-title { font-size: 13px; }
-  .kit-header { font-size: 13px; }
+#hotmart-host[inert] { position: absolute; width: 100%; visibility: hidden; height: 1px; overflow: hidden; }
+.loading { position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; padding: 12px 8%; background: #fff9f2; text-align: center; }
+.loading img { object-fit: contain; max-height: min(110px,22dvh); }
+.loading p { margin: 14px 0 0; font-weight: 650; outline: none; }
+@media (max-width: 540px) {
+  #pagamento.paying { border-radius: 15px; }
+}
+@media (max-width: 355px) {
+  .payment-bar b { font-size: 14px; }
+  .payment-bar span { font-size: 11px; }
+}
+@media (max-height: 500px) {
+  .kit-header { padding-block: 7px; }
+  .kit-header img { max-width: 110px; }
+  .kit-header h2 { font-size: 20px; }
+  .loading img { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes kit-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
-  @keyframes shade-in { from { opacity: 0; } to { opacity: 1; } }
-  #pagamento[open] { animation: kit-in .24s ease-out; }
-  #pagamento[open]::backdrop { animation: shade-in .24s ease; }
+  @keyframes kit-in { from { opacity: 0; transform: translateY(9px) scale(.985); } }
+  @keyframes shade-in { from { opacity: 0; } }
+  #pagamento[open] { animation: kit-in .23s ease-out; }
+  #pagamento[open]::backdrop, #hotmart-host:not([inert]) { animation: shade-in .2s ease; }
   #pagamento[open].closing { animation: kit-in .16s ease-in reverse both; }
   #pagamento[open].closing::backdrop { animation: shade-in .16s ease-in reverse both; }
-}
-
-/* Contornos das capas originais. */
-.art[data-id="PT-DECOR-160"] img {
-  clip-path:polygon(12.05% 3.13%,89.73% 3.13%,90.63% 4.46%,90.63% 95.09%,89.73% 96.43%,12.05% 96.43%,
-    11.36% 96.21%,11.36% 95.76%,11.36% 95.31%,11.36% 94.87%,11.36% 94.42%,11.36% 93.97%,
-    9.13% 93.53%,9.13% 93.08%,9.13% 92.63%,9.13% 92.19%,9.13% 91.74%,9.13% 91.29%,
-    9.58% 90.85%,11.36% 90.4%,11.36% 89.96%,11.36% 89.51%,9.13% 89.06%,8.68% 88.62%,
-    9.13% 88.17%,9.13% 87.72%,9.13% 87.28%,9.13% 86.83%,10.47% 86.38%,11.36% 85.94%,
-    11.36% 85.49%,9.58% 85.04%,9.13% 84.6%,9.13% 84.15%,9.13% 83.71%,9.13% 83.26%,
-    9.13% 82.81%,10.02% 82.37%,11.36% 81.92%,11.36% 81.47%,9.58% 81.03%,9.13% 80.58%,
-    9.13% 80.13%,9.13% 79.69%,9.13% 79.24%,9.13% 78.79%,9.58% 78.35%,11.36% 77.9%,
-    11.36% 77.46%,11.36% 77.01%,9.13% 76.56%,8.68% 76.12%,9.13% 75.67%,9.13% 75.22%,
-    9.13% 74.78%,9.13% 74.33%,10.92% 73.88%,11.36% 73.44%,11.36% 72.99%,9.13% 72.54%,
-    9.13% 72.1%,9.13% 71.65%,9.13% 71.21%,9.13% 70.76%,9.13% 70.31%,10.02% 69.87%,
-    11.36% 69.42%,11.36% 68.97%,9.58% 68.53%,9.13% 68.08%,9.13% 67.63%,9.13% 67.19%,
-    9.13% 66.74%,9.13% 66.29%,9.58% 65.85%,11.36% 65.4%,11.36% 64.96%,10.47% 64.51%,
-    9.13% 64.06%,9.13% 63.62%,9.13% 63.17%,9.13% 62.72%,9.13% 62.28%,9.13% 61.83%,
-    10.47% 61.38%,11.36% 60.94%,11.36% 60.49%,9.13% 60.04%,9.13% 59.6%,9.13% 59.15%,
-    9.13% 58.71%,9.13% 58.26%,9.13% 57.81%,10.02% 57.37%,11.36% 56.92%,11.36% 56.47%,
-    9.58% 56.03%,9.13% 55.58%,9.13% 55.13%,9.13% 54.69%,9.13% 54.24%,9.13% 53.79%,
-    9.58% 53.35%,11.36% 52.9%,11.36% 52.46%,10.92% 52.01%,9.13% 51.56%,9.13% 51.12%,
-    9.13% 50.67%,9.13% 50.22%,9.13% 49.78%,9.13% 49.33%,10.47% 48.88%,11.36% 48.44%,
-    11.36% 47.99%,9.58% 47.54%,9.13% 47.1%,9.13% 46.65%,9.13% 46.21%,9.13% 45.76%,
-    9.13% 45.31%,9.58% 44.87%,11.36% 44.42%,11.36% 43.97%,10.02% 43.53%,9.13% 43.08%,
-    8.68% 42.63%,9.13% 42.19%,9.13% 41.74%,9.13% 41.29%,9.58% 40.85%,10.92% 40.4%,
-    11.36% 39.96%,11.36% 39.51%,9.13% 39.06%,9.13% 38.62%,9.13% 38.17%,9.13% 37.72%,
-    9.13% 37.28%,9.13% 36.83%,9.58% 36.38%,11.36% 35.94%,11.36% 35.49%,11.36% 35.04%,
-    9.13% 34.6%,9.13% 34.15%,9.13% 33.71%,9.13% 33.26%,9.13% 32.81%,9.13% 32.37%,
-    10.02% 31.92%,11.36% 31.47%,11.36% 31.03%,10.02% 30.58%,9.13% 30.13%,9.13% 29.69%,
-    9.13% 29.24%,9.13% 28.79%,9.13% 28.35%,9.58% 27.9%,10.47% 27.46%,11.36% 27.01%,
-    11.36% 26.56%,9.58% 26.12%,9.13% 25.67%,9.13% 25.22%,9.13% 24.78%,9.13% 24.33%,
-    9.13% 23.88%,9.58% 23.44%,11.36% 22.99%,11.36% 22.54%,11.36% 22.1%,9.13% 21.65%,
-    9.13% 21.21%,9.13% 20.76%,9.13% 20.31%,9.13% 19.87%,9.13% 19.42%,9.58% 18.97%,
-    11.36% 18.53%,11.36% 18.08%,10.02% 17.63%,9.13% 17.19%,9.13% 16.74%,9.13% 16.29%,
-    9.13% 15.85%,9.13% 15.4%,9.13% 14.96%,10.02% 14.51%,11.36% 14.06%,11.36% 13.62%,
-    9.13% 13.17%,9.13% 12.72%,9.13% 12.28%,9.13% 11.83%,9.13% 11.38%,9.13% 10.94%,
-    9.58% 10.49%,11.36% 10.04%,11.36% 9.6%,10.02% 9.15%,9.13% 8.71%,9.13% 8.26%,
-    9.13% 7.81%,9.13% 7.37%,9.13% 6.92%,9.13% 6.47%,10.47% 6.03%,11.36% 5.58%,
-    11.36% 5.13%,11.36% 4.69%,11.36% 4.24%,11.36% 3.79%);
-  transform:scale(1.055);
-}
-.art[data-id="PT-LICOR-165"] img {
-  clip-path:polygon(13.84% 2.23%,87.5% 2.23%,88.39% 3.57%,88.39% 96.43%,87.5% 97.77%,13.84% 97.77%,
-    13.15% 97.54%,13.15% 97.1%,13.15% 96.65%,11.36% 96.21%,10.47% 95.76%,10.02% 95.31%,
-    10.02% 94.87%,9.58% 94.42%,9.58% 93.97%,10.02% 93.53%,10.47% 93.08%,11.36% 92.63%,
-    13.15% 92.19%,11.81% 91.74%,10.47% 91.29%,10.02% 90.85%,10.02% 90.4%,10.02% 89.96%,
-    10.02% 89.51%,10.02% 89.06%,10.02% 88.62%,12.25% 88.17%,13.15% 87.72%,13.15% 87.28%,
-    10.92% 86.83%,10.02% 86.38%,10.02% 85.94%,10.02% 85.49%,10.02% 85.04%,10.02% 84.6%,
-    10.02% 84.15%,10.92% 83.71%,13.15% 83.26%,13.15% 82.81%,10.92% 82.37%,10.02% 81.92%,
-    10.02% 81.47%,10.02% 81.03%,10.02% 80.58%,10.02% 80.13%,10.02% 79.69%,10.92% 79.24%,
-    13.15% 78.79%,13.15% 78.35%,11.36% 77.9%,10.47% 77.46%,10.02% 77.01%,10.02% 76.56%,
-    10.02% 76.12%,10.02% 75.67%,10.02% 75.22%,10.47% 74.78%,12.7% 74.33%,13.15% 73.88%,
-    13.15% 73.44%,10.47% 72.99%,10.02% 72.54%,10.02% 72.1%,10.02% 71.65%,10.02% 71.21%,
-    10.02% 70.76%,10.47% 70.31%,10.92% 69.87%,13.15% 69.42%,13.15% 68.97%,10.92% 68.53%,
-    10.02% 68.08%,10.02% 67.63%,10.02% 67.19%,10.02% 66.74%,10.02% 66.29%,10.02% 65.85%,
-    10.92% 65.4%,13.15% 64.96%,13.15% 64.51%,11.36% 64.06%,10.47% 63.62%,10.02% 63.17%,
-    10.02% 62.72%,10.02% 62.28%,10.02% 61.83%,10.02% 61.38%,10.47% 60.94%,13.15% 60.49%,
-    13.15% 60.04%,11.36% 59.6%,10.47% 59.15%,10.02% 58.71%,10.02% 58.26%,10.02% 57.81%,
-    10.02% 57.37%,10.02% 56.92%,10.02% 56.47%,12.7% 56.03%,13.15% 55.58%,11.81% 55.13%,
-    10.47% 54.69%,10.02% 54.24%,10.02% 53.79%,10.02% 53.35%,10.02% 52.9%,10.02% 52.46%,
-    10.47% 52.01%,12.25% 51.56%,13.15% 51.12%,12.25% 50.67%,10.47% 50.22%,10.02% 49.78%,
-    10.02% 49.33%,10.02% 48.88%,10.02% 48.44%,10.02% 47.99%,10.02% 47.54%,10.92% 47.1%,
-    13.15% 46.65%,13.15% 46.21%,10.92% 45.76%,10.02% 45.31%,10.02% 44.87%,10.02% 44.42%,
-    10.02% 43.97%,10.02% 43.53%,10.02% 43.08%,11.36% 42.63%,13.15% 42.19%,13.15% 41.74%,
-    10.92% 41.29%,10.02% 40.85%,10.02% 40.4%,10.02% 39.96%,10.02% 39.51%,10.02% 39.06%,
-    10.02% 38.62%,10.92% 38.17%,13.15% 37.72%,13.15% 37.28%,10.92% 36.83%,10.02% 36.38%,
-    10.02% 35.94%,10.02% 35.49%,10.02% 35.04%,10.02% 34.6%,10.02% 34.15%,10.47% 33.71%,
-    13.15% 33.26%,13.15% 32.81%,11.36% 32.37%,10.47% 31.92%,10.02% 31.47%,10.02% 31.03%,
-    10.02% 30.58%,10.02% 30.13%,10.02% 29.69%,10.47% 29.24%,13.15% 28.79%,13.15% 28.35%,
-    11.36% 27.9%,10.47% 27.46%,10.02% 27.01%,10.02% 26.56%,10.02% 26.12%,10.02% 25.67%,
-    10.02% 25.22%,10.47% 24.78%,11.81% 24.33%,13.15% 23.88%,11.36% 23.44%,10.47% 22.99%,
-    10.02% 22.54%,10.02% 22.1%,10.02% 21.65%,10.02% 21.21%,10.02% 20.76%,10.47% 20.31%,
-    12.25% 19.87%,13.15% 19.42%,12.25% 18.97%,10.92% 18.53%,10.02% 18.08%,10.02% 17.63%,
-    10.02% 17.19%,10.02% 16.74%,10.02% 16.29%,10.02% 15.85%,10.92% 15.4%,13.15% 14.96%,
-    13.15% 14.51%,11.36% 14.06%,10.47% 13.62%,10.02% 13.17%,10.02% 12.72%,10.02% 12.28%,
-    10.02% 11.83%,10.02% 11.38%,10.47% 10.94%,12.7% 10.49%,13.15% 10.04%,11.36% 9.6%,
-    10.47% 9.15%,10.02% 8.71%,9.58% 8.26%,9.58% 7.81%,9.58% 7.37%,10.02% 6.92%,
-    10.02% 6.47%,10.47% 6.03%,13.15% 5.58%,13.15% 5.13%,13.15% 4.69%,13.15% 4.24%,
-    13.15% 3.79%,13.15% 3.35%,13.15% 2.9%);
-  transform:scale(1.055);
-}
-
-@media (max-height: 890px) {
-  .kit-header { padding-block: 9px; }
-  .kit-header img { width: 42%; max-width: 152px; margin-right: 6px; }
-  .kit-header h2 { font-size: 25px; }
-  .kit-content { padding-top: 8px; }
-  .kit-content h3 { margin-top: 8px; }
-  .extra { margin: 7px 0; }
-  .extra-info { padding-top: 9px; padding-bottom: 3px; }
-  .kit-email { padding-block: 8px; }
-}
-@media (max-height: 680px) {
-  .kit-header { padding-block: 7px; }
-  .kit-header h2 { font-size: 20px; }
-  .kit-header img { max-width: 110px; margin-right: 14px; }
-}
-
-.kit-bottom .kit-total { margin: 0; }
-.art[data-id="PT-BEBIDAS"] img {
-  clip-path:polygon(12.05% 3.13%,88.84% 3.13%,89.73% 4.46%,89.73% 95.09%,88.84% 96.43%,12.05% 96.43%,
-    11.36% 96.21%,11.36% 95.76%,11.36% 95.31%,11.36% 94.87%,11.36% 94.42%,11.36% 93.97%,
-    9.13% 93.53%,9.13% 93.08%,9.13% 92.63%,9.13% 92.19%,8.68% 91.74%,9.13% 91.29%,
-    10.02% 90.85%,11.36% 90.4%,11.36% 89.96%,11.36% 89.51%,9.13% 89.06%,8.68% 88.62%,
-    9.13% 88.17%,9.13% 87.72%,9.13% 87.28%,9.13% 86.83%,10.92% 86.38%,11.36% 85.94%,
-    11.36% 85.49%,9.58% 85.04%,9.13% 84.6%,8.68% 84.15%,9.13% 83.71%,9.13% 83.26%,
-    9.13% 82.81%,10.02% 82.37%,11.36% 81.92%,11.36% 81.47%,10.47% 81.03%,9.13% 80.58%,
-    8.68% 80.13%,9.13% 79.69%,9.13% 79.24%,9.13% 78.79%,9.58% 78.35%,11.36% 77.9%,
-    11.36% 77.46%,11.36% 77.01%,9.13% 76.56%,8.68% 76.12%,9.13% 75.67%,9.13% 75.22%,
-    9.13% 74.78%,9.13% 74.33%,10.92% 73.88%,11.36% 73.44%,11.36% 72.99%,9.13% 72.54%,
-    9.13% 72.1%,9.13% 71.65%,9.13% 71.21%,9.13% 70.76%,9.13% 70.31%,10.02% 69.87%,
-    11.36% 69.42%,11.36% 68.97%,9.58% 68.53%,9.13% 68.08%,9.13% 67.63%,9.13% 67.19%,
-    9.13% 66.74%,9.13% 66.29%,9.58% 65.85%,11.36% 65.4%,11.36% 64.96%,11.36% 64.51%,
-    9.13% 64.06%,8.68% 63.62%,9.13% 63.17%,9.13% 62.72%,9.13% 62.28%,9.13% 61.83%,
-    10.92% 61.38%,11.36% 60.94%,11.36% 60.49%,9.13% 60.04%,9.13% 59.6%,9.13% 59.15%,
-    9.13% 58.71%,9.13% 58.26%,9.13% 57.81%,10.02% 57.37%,11.36% 56.92%,11.36% 56.47%,
-    9.58% 56.03%,9.13% 55.58%,8.68% 55.13%,9.13% 54.69%,8.68% 54.24%,9.13% 53.79%,
-    9.58% 53.35%,11.36% 52.9%,11.36% 52.46%,11.36% 52.01%,9.13% 51.56%,9.13% 51.12%,
-    9.13% 50.67%,9.13% 50.22%,9.13% 49.78%,9.13% 49.33%,10.47% 48.88%,11.36% 48.44%,
-    11.36% 47.99%,9.58% 47.54%,9.13% 47.1%,8.68% 46.65%,9.13% 46.21%,9.13% 45.76%,
-    9.13% 45.31%,9.58% 44.87%,11.36% 44.42%,11.36% 43.97%,10.47% 43.53%,9.13% 43.08%,
-    8.68% 42.63%,9.13% 42.19%,9.13% 41.74%,9.13% 41.29%,9.58% 40.85%,11.36% 40.4%,
-    11.36% 39.96%,11.36% 39.51%,9.13% 39.06%,9.13% 38.62%,9.13% 38.17%,9.13% 37.72%,
-    9.13% 37.28%,9.13% 36.83%,10.02% 36.38%,11.36% 35.94%,11.36% 35.49%,11.36% 35.04%,
-    9.13% 34.6%,8.68% 34.15%,9.13% 33.71%,9.13% 33.26%,9.13% 32.81%,9.13% 32.37%,
-    10.47% 31.92%,11.36% 31.47%,11.36% 31.03%,10.47% 30.58%,9.13% 30.13%,8.68% 29.69%,
-    9.13% 29.24%,9.13% 28.79%,9.13% 28.35%,9.58% 27.9%,11.36% 27.46%,11.36% 27.01%,
-    11.36% 26.56%,9.58% 26.12%,9.13% 25.67%,8.68% 25.22%,9.13% 24.78%,8.68% 24.33%,
-    9.13% 23.88%,9.58% 23.44%,11.36% 22.99%,11.36% 22.54%,11.36% 22.1%,9.13% 21.65%,
-    9.13% 21.21%,9.13% 20.76%,9.13% 20.31%,8.68% 19.87%,9.13% 19.42%,10.02% 18.97%,
-    11.36% 18.53%,11.36% 18.08%,11.36% 17.63%,9.13% 17.19%,8.68% 16.74%,9.13% 16.29%,
-    9.13% 15.85%,9.13% 15.4%,9.13% 14.96%,10.47% 14.51%,11.36% 14.06%,11.36% 13.62%,
-    9.13% 13.17%,9.13% 12.72%,9.13% 12.28%,9.13% 11.83%,9.13% 11.38%,9.13% 10.94%,
-    9.58% 10.49%,11.36% 10.04%,11.36% 9.6%,10.47% 9.15%,9.13% 8.71%,8.68% 8.26%,
-    9.13% 7.81%,9.13% 7.37%,9.13% 6.92%,9.58% 6.47%,10.92% 6.03%,11.36% 5.58%,
-    11.36% 5.13%,11.36% 4.69%,11.36% 4.24%,11.36% 3.79%);
-  transform:scale(1.055);
-}
-.art[data-id="PT-NATAL-50"] img {
-  clip-path:polygon(5.36% 1.07%,96.88% 1.07%,97.77% 2.14%,97.77% 97.14%,96.88% 98.21%,5.36% 98.21%,
-    4.67% 98.04%,4.67% 97.68%,4.67% 97.32%,4.67% 96.96%,4.67% 96.61%,4.67% 96.25%,
-    4.67% 95.89%,4.67% 95.54%,4.67% 95.18%,3.77% 94.82%,1.99% 94.46%,1.54% 94.11%,
-    1.54% 93.75%,1.54% 93.39%,1.54% 93.04%,1.54% 92.68%,1.54% 92.32%,1.54% 91.96%,
-    2.43% 91.61%,4.67% 91.25%,4.67% 90.89%,3.33% 90.54%,1.99% 90.18%,1.54% 89.82%,
-    1.54% 89.46%,1.54% 89.11%,1.54% 88.75%,1.54% 88.39%,1.54% 88.04%,1.99% 87.68%,
-    4.67% 87.32%,4.67% 86.96%,4.67% 86.61%,2.88% 86.25%,1.99% 85.89%,1.54% 85.54%,
-    1.54% 85.18%,1.54% 84.82%,1.54% 84.46%,1.54% 84.11%,1.54% 83.75%,2.43% 83.39%,
-    4.67% 83.04%,4.67% 82.68%,2.88% 82.32%,1.99% 81.96%,1.54% 81.61%,1.54% 81.25%,
-    1.54% 80.89%,1.54% 80.54%,1.54% 80.18%,1.54% 79.82%,1.99% 79.46%,3.33% 79.11%,
-    4.67% 78.75%,3.33% 78.39%,1.99% 78.04%,1.54% 77.68%,1.54% 77.32%,1.54% 76.96%,
-    1.54% 76.61%,1.54% 76.25%,1.54% 75.89%,1.54% 75.54%,1.99% 75.18%,4.67% 74.82%,
-    4.67% 74.46%,2.88% 74.11%,1.99% 73.75%,1.54% 73.39%,1.54% 73.04%,1.54% 72.68%,
-    1.99% 72.32%,1.54% 71.96%,1.54% 71.61%,1.54% 71.25%,2.43% 70.89%,4.67% 70.54%,
-    3.77% 70.18%,2.43% 69.82%,1.99% 69.46%,1.54% 69.11%,1.54% 68.75%,1.54% 68.39%,
-    1.54% 68.04%,1.54% 67.68%,1.54% 67.32%,1.99% 66.96%,3.33% 66.61%,4.67% 66.25%,
-    3.33% 65.89%,2.43% 65.54%,1.54% 65.18%,1.54% 64.82%,1.54% 64.46%,1.54% 64.11%,
-    1.54% 63.75%,1.54% 63.39%,1.99% 63.04%,2.43% 62.68%,4.22% 62.32%,3.77% 61.96%,
-    2.88% 61.61%,1.99% 61.25%,1.54% 60.89%,1.54% 60.54%,1.54% 60.18%,1.54% 59.82%,
-    1.54% 59.46%,1.54% 59.11%,1.99% 58.75%,2.88% 58.39%,4.22% 58.04%,3.33% 57.68%,
-    2.43% 57.32%,1.54% 56.96%,1.54% 56.61%,1.54% 56.25%,1.54% 55.89%,1.54% 55.54%,
-    1.54% 55.18%,1.54% 54.82%,1.99% 54.46%,3.33% 54.11%,4.67% 53.75%,2.88% 53.39%,
-    1.99% 53.04%,1.54% 52.68%,1.54% 52.32%,1.54% 51.96%,1.54% 51.61%,1.54% 51.25%,
-    1.54% 50.89%,1.99% 50.54%,2.43% 50.18%,3.77% 49.82%,3.77% 49.46%,2.43% 49.11%,
-    1.99% 48.75%,1.54% 48.39%,1.54% 48.04%,1.54% 47.68%,1.54% 47.32%,1.54% 46.96%,
-    1.54% 46.61%,1.99% 46.25%,2.88% 45.89%,4.22% 45.54%,3.33% 45.18%,2.43% 44.82%,
-    1.99% 44.46%,1.54% 44.11%,1.54% 43.75%,1.54% 43.39%,1.54% 43.04%,1.54% 42.68%,
-    1.54% 42.32%,1.99% 41.96%,3.33% 41.61%,4.22% 41.25%,2.88% 40.89%,1.99% 40.54%,
-    1.54% 40.18%,1.54% 39.82%,1.54% 39.46%,1.54% 39.11%,1.54% 38.75%,1.54% 38.39%,
-    1.99% 38.04%,2.43% 37.68%,3.77% 37.32%,3.33% 36.96%,2.43% 36.61%,1.99% 36.25%,
-    1.54% 35.89%,1.54% 35.54%,1.54% 35.18%,1.54% 34.82%,1.54% 34.46%,1.54% 34.11%,
-    1.99% 33.75%,2.88% 33.39%,4.22% 33.04%,2.88% 32.68%,1.99% 32.32%,1.54% 31.96%,
-    1.54% 31.61%,1.54% 31.25%,1.54% 30.89%,1.54% 30.54%,1.54% 30.18%,1.54% 29.82%,
-    1.99% 29.46%,3.33% 29.11%,4.67% 28.75%,2.88% 28.39%,1.99% 28.04%,1.54% 27.68%,
-    1.54% 27.32%,1.54% 26.96%,1.54% 26.61%,1.54% 26.25%,1.54% 25.89%,1.99% 25.54%,
-    2.43% 25.18%,3.77% 24.82%,3.77% 24.46%,2.43% 24.11%,1.99% 23.75%,1.54% 23.39%,
-    1.54% 23.04%,1.54% 22.68%,1.54% 22.32%,1.54% 21.96%,1.54% 21.61%,1.99% 21.25%,
-    2.88% 20.89%,3.77% 20.54%,2.88% 20.18%,1.99% 19.82%,1.54% 19.46%,1.54% 19.11%,
-    1.54% 18.75%,1.54% 18.39%,1.54% 18.04%,1.54% 17.68%,1.54% 17.32%,2.43% 16.96%,
-    3.33% 16.61%,3.77% 16.25%,2.43% 15.89%,1.99% 15.54%,1.54% 15.18%,1.54% 14.82%,
-    1.54% 14.46%,1.54% 14.11%,1.54% 13.75%,1.54% 13.39%,1.99% 13.04%,2.43% 12.68%,
-    3.77% 12.32%,2.88% 11.96%,2.43% 11.61%,1.54% 11.25%,1.54% 10.89%,1.54% 10.54%,
-    1.54% 10.18%,1.54% 9.82%,1.54% 9.46%,1.99% 9.11%,2.43% 8.75%,3.77% 8.39%,
-    3.77% 8.04%,2.43% 7.68%,1.99% 7.32%,1.54% 6.96%,1.54% 6.61%,1.54% 6.25%,
-    1.54% 5.89%,1.54% 5.54%,1.54% 5.18%,1.99% 4.82%,2.43% 4.46%,3.77% 4.11%,
-    4.67% 3.75%,4.67% 3.39%,4.67% 3.04%,4.67% 2.68%,4.67% 2.32%,4.67% 1.96%,
-    4.67% 1.61%);
-  transform:scale(1);
-}
-
-/* Seleção de pagamento e dados fictícios da prévia. */
-#pagamento [hidden] { display: none; }
-#pagamento {
-  max-height: calc(var(--visible-height, 100dvh) - 20px);
-  outline: none;
-  inset-block-start: calc(var(--visible-top, 0px) + var(--visible-height, 100dvh) / 2);
-  translate: 0 -50%;
-}
-.kit-scroll { scroll-padding-block: 44px 60px; }
-.pay-options button { isolation: isolate; }
-.pay-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 10px 0 12px; }
-#pagamento .pay-options button {
-  display: flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 44px; background: white; border: 1px solid #e3c8b2;
-  position: relative; border-radius: 13px; font-weight: 750;
-  box-shadow: 0 1px 2px #733f1e0d;
-}
-.pay-options img { mix-blend-mode: multiply; display: block; height: 36px; width: 85px; object-fit: contain; }
-.pay-options [data-option="Cartão"] img { width: 30px; height: 23px; }
-.pay-options [data-option="Multibanco"] img,
-.pay-options [data-option="PayPal"] img { transform: scale(1.33); clip-path: inset(16% 12%); }
-#pagamento .pay-options [aria-pressed=true] {
-  border-color: #14813c; box-shadow: inset 0 0 0 1px #14813c; background: #f5fcf4;
-  color: #135b2b;
-}
-.pay-options [aria-pressed=true]::after {
-  content: "✓"; position: absolute; display: grid; place-items: center;
-  top: -6px; right: -4px; width: 17px; height: 17px;
-  border-radius: 50%; color: white; font-size: 12px;
-  background: #138342; border: 2px solid #fff9f2;
-}
-#pagamento .pay-options .kit-apple {
-  grid-column: 1 / -1; background: #050505; color: white; font-size: 17px;
-}
-.email-title { display: block; margin-bottom: 5px; font-weight: 700; }
-.kit-email { width: 100%; min-height: 42px; font: inherit; color: inherit; }
-.pay-panel { margin-top: 10px; }
-.alternative { padding: 12px; border: 1px solid #e3c8b2; border-radius: 12px; background: #fff; }
-.alternative p { font-size: 13px; line-height: 1.4; margin: 5px 0 0; }
-.test-fields { display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin:0; padding:0; border:0; min-width:0; }
-.test-fields legend { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); }
-.test-fields label {
-  position:relative; padding:5px 10px 3px; min-width:0;
-  background:#fff; color:#75412b; font-size:11px; border:1px solid #e3c8b2; border-radius:9px;
-}
-.test-fields label:nth-of-type(-n+2) { grid-column: 1 / -1; }
-.test-fields input {
-  display:block; width:100%; min-width:0; border:none; background:transparent; padding:0;
-  color:#38291f; font: 15px/1.55 system-ui; font-variant-numeric:tabular-nums;
-}
-.test-fields .card-number input { padding-right:40px; }
-.test-fields .card-number i { position:absolute; bottom:5px; right:10px; font-size:14px; color:#153d90; font-weight:900; }
-.test-fields label:focus-within, .kit-email:focus { outline:2px solid #188043; outline-offset:0; }
-#pagamento .test-fields input:focus-visible { outline:0; }
-.test-help { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#795341; }
-#pagamento .test-help :is(small,button) { font-size:11px; }
-#pagamento .test-help button { text-decoration:underline; color:#135b2b; min-height:32px; padding:0; }
-.kit-content .extra-heading { margin-top:8px; border-top:1px solid #e7cdb9; padding-top:10px; }
-@media (max-width: 600px) {
-  .test-fields input, .kit-email { font-size:16px; }
-  #pagamento { width:min(96vw,464px); }
-  .kit-content, .kit-actions, .kit-bottom { padding-inline:4%; }
-}
-@media (max-width: 345px) {
-  .test-fields label { padding-inline:6px; font-size:10px; }
-  .test-fields .card-number i { right:6px; font-size:12px; }
-}
-@media (max-height: 490px) {
-  .kit-bottom { padding: 5px 4%; }
-}
-
-#pagamento .jump {
-  font-size: 12px;
-  min-height: 32px;
-  color: #14592d;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  padding: 0 3px;
-}
-.kit-bottom .kit-total { gap: 3px; }
-.kit-bottom .kit-total strong { white-space: nowrap; }
-.extra-heading:focus { outline: none; }
-.art[data-id="PT-NATAL-50"] { width: clamp(65px,18vw,79px); margin-inline: 6px; }
-@media(max-width:360px) {
-  .kit-bottom .kit-total b, #pagamento .jump { font-size: 11px; }
-  .kit-bottom .kit-total strong { font-size: 19px; }
 }
