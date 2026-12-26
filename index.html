@@ -13,7 +13,8 @@
   <meta property="og:description" content="Bartender de Respeito é um kit digital com 312 fichas visuais de cocktails em 13 volumes. Inclui uma app para consultar as receitas e 4 guias extra.">
   <link rel="alternate" type="text/plain" hreflang="pt-PT" href="texto-pagina-venta.txt">
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico">
-  <title>Bartender de Respeito — Kit Completo</title>
+  <meta name="robots" content="noindex,nofollow">
+  <title>Prévia · Bartender de Respeito — Kit Completo</title>
   <style>
     @font-face {
       font-family: Anton;
@@ -768,212 +769,7 @@
     main picture.responsive-art { display: contents; }
 
   </style>
-  <style>
-    html:has(#pagamento[open]) { overflow: hidden; }
-    #pagamento {
-      --pad: clamp(18px, 6vw, 30px);
-      width: min(560px, 96vw); max-width: 96vw; margin: auto;
-      position: fixed; top: var(--inicio, 0px);
-      bottom: calc(100% - var(--inicio, 0px) - var(--altura, 100%));
-      max-height: min(94vh, calc(var(--altura, 100vh) - 16px)); overflow: auto;
-      border: 0; border-radius: 21px; padding: 0; overscroll-behavior: contain;
-      background: #ffe5ce var(--offer-background); color: #5d3d2a;
-      box-shadow: 0 24px 80px #13080166; font: 15px/1.4 system-ui, sans-serif;
-      scrollbar-width: thin; scrollbar-color: #bd875a transparent; scroll-padding-top: 52px;
-    }
-    #pagamento::backdrop { background: rgb(21 14 9 / .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-    @media (prefers-reduced-motion: no-preference) {
-      #pagamento[open] { animation: abrir-pagamento 260ms cubic-bezier(.2,.8,.25,1); }
-      #pagamento[open]::backdrop { animation: revelar-fundo 210ms ease-out; }
-      #pagamento[data-saida] { animation: fechar-pagamento 180ms ease-in both; }
-      #pagamento[data-saida]::backdrop { animation: ocultar-fundo 180ms ease-in both; }
-      @keyframes abrir-pagamento {
-        from { opacity: 0; transform: translateY(10px) scale(.985); }
-        to { opacity: 1; transform: none; }
-      }
-      @keyframes revelar-fundo { from { opacity: 0; } to { opacity: 1; } }
-      @keyframes ocultar-fundo { to { opacity: 0; } }
-      @keyframes fechar-pagamento {
-        to { opacity: 0; transform: translateY(8px) scale(.985); }
-      }
-    }
-    #pagamento header {
-      position: sticky; top: 0; z-index: 1; background: #ffe5ce var(--offer-background);
-      padding: 2px 4px 2px clamp(12px, 4vw, 22px); border-bottom: 1px solid var(--offer-join-tint);
-      display: flex; align-items: center; gap: clamp(4px, 1.4vw, 10px);
-    }
-    #pagamento header strong {
-      display: inline-flex; align-items: center; gap: 5px; line-height: 1.2;
-      color: var(--heading-brown); font-size: clamp(13px, 3.5vw, 16px); letter-spacing: -.025em;
-    }
-    #pagamento header form { margin-left: auto; }
-    #pagamento header svg { color: #096d29; flex: none; }
-    #pagamento p { text-align: center; padding: 16px; margin: 0; }
-    #pagamento[data-email] { width: min(470px, 92vw); }
-    #pagamento[data-email] header { display: contents; }
-    #pagamento[data-email] header strong { display: none; }
-    #pagamento[data-email] header button { position: absolute; top: 2px; right: 2px; z-index: 1; }
-    #pagamento header button {
-      border: 0; width: 44px; height: 44px; cursor: pointer;
-      color: var(--heading-brown); font: 22px/1 Arial, sans-serif; border-radius: 50%;
-      background: radial-gradient(circle, #fff4e4cc 44%, transparent 47%);
-    }
-    #pagamento header button:hover { color: #952719; }
-    #pagamento header button:focus-visible { outline: 2px solid var(--heading-brown); outline-offset: -7px; }
-    #pagamento[open][data-formulario] {
-      display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
-      width: min(832px, 96vw);
-      height: min(94vh, calc(var(--altura, 100vh) - 16px));
-      overflow: hidden; padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    /* O contador da Hotmart ocupa o topo. Os controlos ficam fora da
-       área de deslocamento, sem cobrir campos, avisos ou o botão final. */
-    #pagamento[data-formulario] header {
-      grid-area: -2 / 1; position: static;
-      border-top: 1px solid var(--offer-join-tint); border-bottom: 0;
-    }
-    #pagamento[data-email] .kit-espera { display: none; }
-    .kit-espera:not([hidden]) {
-      grid-area: 1 / 1; overflow: auto; overscroll-behavior: contain;
-      display: flex; flex-direction: column; align-items: center; gap: 14px;
-      padding-block: 14px;
-    }
-    #pagamento .kit-espera p:not([hidden]) {
-      display: flex; gap: 12px; align-items: center; justify-content: center;
-      padding: 0 18px; max-width: 420px; font-weight: 600; color: var(--heading-brown);
-    }
-    #pagamento .kit-espera [role="status"] { margin-top: auto; }
-    .kit-espera[data-carregar] p::before {
-      content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%;
-      border: 3px solid #096d2930; border-top-color: #096d29;
-    }
-    .kit-espera button {
-      background: #10663c; color: white; cursor: pointer; border: none;
-      padding: 13px 24px; font: 700 15px system-ui, sans-serif; border-radius: 24px;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .kit-espera[data-carregar] p::before { animation: rodar .8s linear infinite; }
-      @keyframes rodar { to { transform: rotate(360deg); } }
-      #hotmart-checkout:not([inert]) { animation: revelar-fundo 160ms ease-out; }
-    }
-    .kit-espera .kit-entrega {
-      width: min(100%, 480px, 64vh); margin: 0 auto auto; flex: none;
-    }
-    /* Uma única área de deslocamento para o formulário e o resumo da compra. */
-    #hotmart-checkout {
-      grid-area: 1 / 1; min-height: 0; overflow: hidden; overflow: clip;
-      display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-      justify-items: center;
-    }
-    #hotmart-checkout[inert] { visibility: hidden; }
-    /* Usar a própria barra junto ao botão de fechar durante uma ligação lenta. */
-    #pagamento[data-lento] header strong { visibility: hidden; }
-    #pagamento[data-lento] .kit-espera {
-      grid-row: 2; z-index: 2; margin-right: 50px;
-      flex-direction: row; justify-content: flex-start; padding-block: 3px;
-      gap: 6px; font-size: 13px;
-    }
-    #pagamento[data-lento] .kit-espera p:not([hidden]) { margin: 0; padding: 0 0 0 12px; gap: 7px; }
-    #pagamento[data-lento] .kit-entrega { display: none; }
-    #pagamento[data-lento] .kit-espera button { padding: 9px 10px; font-size: 13px; }
-    #hotmart-checkout:not(:empty) {
-      background: white;
-    }
-    #hotmart-checkout iframe {
-      display: block; border: 0; border-radius: inherit;
-      width: 100%; height: 100%;
-    }
-    @media (max-width: 600px), (max-height: 500px) and (max-width: 932px) {
-      #pagamento[open][data-formulario] {
-        width: 100%; max-width: 100%; border-radius: 0;
-        height: var(--altura, 100vh); max-height: none;
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      #pagamento[data-formulario] header { padding-block: 0; }
-    }
-    @media (max-width: 600px) {
-      /* Aumentar a área útil e manter margem para os dígitos do contador
-         em ecrãs estreitos. A largura do botão acompanha a dos campos. */
-      #hotmart-checkout iframe {
-        --escala: .9;
-        --margem: clamp(0px, 100vw - 378px, 11px);
-        width: calc((100% + 2 * var(--margem)) / var(--escala));
-        height: calc(100% / var(--escala));
-        transform: scale(var(--escala)); transform-origin: top center;
-      }
-    }
-    #pagamento[data-email] .kit-entrega,
-    #pagamento:not([data-email]) .kit-banner { display: none; }
-    .kit-entrega { position: relative; margin: 0 0 10px; opacity: 0; }
-    .kit-entrega.pronta { opacity: 1; }
-    .kit-entrega img { display: block; width: 100%; height: auto; }
-    /* O ficheiro 09 inclui um selo antigo. Usar a garantia da oferta no mesmo local. */
-    .kit-entrega .kit-selo { position: absolute; width: 16.8%; top: 15.85%; left: 37.95%; }
-    .kit-banner {
-      position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center;
-      padding: 18px var(--pad); min-height: clamp(134px, 35vw, 163px);
-      color: var(--heading-brown);
-    }
-    .kit-banner::after {
-      content: ""; position: absolute; inset: auto var(--pad) 0; height: 1px;
-      background: var(--offer-join-tint);
-    }
-    .kit-banner b {
-      display: block; color: #9b231a;
-      font: 400 clamp(13px, 3.7vw, 17px)/1.2 var(--heading-font);
-      letter-spacing: .075em; text-transform: uppercase;
-    }
-    .kit-banner strong { display: block; margin: 7px 0; font: 400 clamp(23px, 6.7vw, 32px)/1.11 var(--heading-font); }
-    @supports (background-clip: text) {
-      .kit-banner strong { background: var(--heading-amber); background-clip: text; color: transparent; }
-    }
-    @media (forced-colors: active) {
-      .kit-banner strong { color: CanvasText; }
-    }
-    .kit-banner span {
-      display: block; color: var(--heading-brown);
-      font: 400 clamp(13px, 3.7vw, 17px)/1.25 var(--heading-font); letter-spacing: .015em;
-    }
-    .kit-banner img { position: absolute; width: 46%; height: auto; right: 8%; top: 51%; transform: translateY(-50%); }
-    .kit-form { padding: 23px var(--pad) 20px; }
-    .kit-form label { display: block; color: var(--heading-brown); font-size: clamp(17px, 4.8vw, 21px); font-weight: 700; letter-spacing: -.035em; line-height: 1.28; }
-    .kit-form small { display: block; margin: 7px 0 17px; font-size: 14px; line-height: 1.45; }
-    #pagamento svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .kit-email { position: relative; color: var(--heading-brown); }
-    .kit-email svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; }
-    .kit-email:focus-within { color: #096d29; }
-    .kit-email input, .kit-form button {
-      width: 100%; font: inherit; font-size: 16px;
-      padding: 14px 12px; min-height: 54px;
-    }
-    .kit-email input { background: white; color: #2c1b12; padding-left: 48px; border: 1px solid #be916b; border-radius: 12px; }
-    .kit-email input:focus { outline: 3px solid #177c2b20; border-color: #177c2b; }
-    .kit-email input:user-invalid { border-color: #b2381a; outline-color: #b2381a25; }
-    .kit-form button {
-      display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px;
-      font-weight: 700; letter-spacing: -.02em; cursor: pointer;
-    }
-    .kit-form footer {
-      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-      gap: 6px; font-size: 12px; margin-top: 17px;
-    }
-    .kit-form footer svg { color: #096d29; }
-    @media (max-width: 365px) {
-      .kit-form button { font-size: 14px; gap: 5px; }
-      .kit-form footer { font-size: 11px; }
-    }
-    /* O teclado pode reduzir apenas a área visível, sem alterar as media queries. */
-    [data-compacto] .kit-banner { min-height: 0; padding-block: 10px; }
-    [data-compacto] .kit-banner strong { font-size: clamp(18px, 5vw, 24px); margin: 2px 0; }
-    [data-compacto] .kit-banner :is(br, span, b, img) { display: none; }
-    [data-compacto] .kit-form { padding-block: 11px; }
-    [data-compacto] .kit-form small { font-size: 13px; margin: 4px 0 10px; }
-    [data-compacto] :is(.kit-form button, .kit-email input) { padding-block: 10px; min-height: 46px; }
-    [data-compacto] .kit-form :is(button, footer) { margin-top: 10px; }
-    [data-minimo] .kit-banner, [data-minimo] .kit-form :is(small, footer) { display: none; }
-    [data-minimo] .kit-form label { display: block; margin: 0 26px 8px 0; }
-    [data-minimo] .kit-form { padding-block: 8px; }
-  </style>
+  <link rel="stylesheet" href="previa.css">
 </head>
 <body>
   <main aria-label="Apresentação do Kit Completo Bartender de Respeito">
@@ -1173,7 +969,7 @@
     <section class="guarantee" aria-labelledby="garanzia-title">
       <h2 id="garanzia-title" class="section-title">Garantia de reembolso de 15 dias</h2>
       <picture class="responsive-art"><source type="image/avif" sizes="min(74vw, 460px)" srcset="assets/09-garanzia-480.avif?v=15 480w, assets/09-garanzia-800.avif?v=15 800w, assets/09-garanzia-1254.avif?v=15 1254w"><img src="assets/09-garanzia.webp?v=15" alt="Garantia incondicional de 15 dias" width="640" height="628" loading="lazy" decoding="async"></picture>
-      <p>Se o Kit Completo não for para ti, podes pedir o <strong>reembolso integral nos 15 dias seguintes à compra</strong>. Acede ao <a href="https://refund.hotmart.com/">portal de reembolsos da Hotmart</a> com o número da transação que consta do e-mail de confirmação e segue as instruções.</p>
+      <p>Se o Kit Completo não for para ti, podes pedir o <strong>reembolso integral nos 15 dias seguintes à compra</strong>.</p>
     </section>
     <section class="offer" aria-label="Oferta do Kit Completo">
       <header class="offer__intro">
@@ -1188,7 +984,7 @@
       <p class="offer__today">Oferta especial de hoje <time data-offer-date hidden></time></p>
       <p class="offer__price" data-offer-price><span class="offer__currency" data-price-prefix>EUR </span><span data-price-major>19</span><span class="offer__cents" data-price-minor>,99</span><span class="offer__currency offer__currency--suffix" data-price-suffix> €</span></p>
       <div class="offer__action">
-        <a class="offer__checkout" href="https://pay.hotmart.com/P109188287W?off=w3xa0gbq&amp;checkoutMode=10" target="_top" rel="noopener noreferrer">
+        <a class="offer__checkout" href="#pagamento" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M2 3h3l3 12h11l2-8H6"/>
             <circle cx="9" cy="20" r="1"/>
@@ -1214,17 +1010,17 @@
       </header>
     </section>
     <section class="faq" id="faq" aria-labelledby="faq-title"><div class="faq__inner"><h2 id="faq-title" class="section-title">Perguntas frequentes</h2>
-<details name="faq"><summary>O pagamento é único?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Sim. Pagas uma única vez na Hotmart, sem renovação mensal ou anual. O acesso é vitalício e inclui as futuras atualizações do Kit Completo.</p></details>
+<details name="faq"><summary>O pagamento é único?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Sim. Pagas uma única vez, sem renovação mensal ou anual. O acesso é vitalício e inclui as futuras atualizações do Kit Completo.</p></details>
 <details name="faq"><summary>Posso usar o kit no telemóvel?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Sim. O índice rápido da app permite-te pesquisar pelo nome e encontrar a ficha visual em segundos. Podes consultar as doses e os passos no telemóvel atrás do balcão. Também podes usar a app no computador.</p></details>
 <details name="faq"><summary>É um curso com certificado?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">O Kit Completo é um receituário digital com fichas ilustradas e guias práticos. Não inclui certificado.</p></details>
-<details name="faq"><summary>Como posso pedir um reembolso?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Podes pedir o reembolso integral nos 15 dias seguintes à compra. Acede ao <a href="https://refund.hotmart.com/">portal de reembolsos da Hotmart</a> e introduz o número da transação que consta do e-mail de confirmação.</p></details>
+<details name="faq"><summary>Como posso pedir um reembolso?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Podes pedir o reembolso integral nos 15 dias seguintes à compra. </p></details>
 <details name="faq"><summary>O que inclui o Kit Completo?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Recebes 312 fichas visuais em 13 volumes ilustrados e acesso à app para procurar receitas e guardar favoritos. Inclui 4 guias extra, O Código da Cristalaria, Conversas de Bartender, Operação sem Caos e 20 Cocktails para Começar.</p></details>
 <details name="faq"><summary>Como são elaboradas as fichas de cocktails?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Preparamos as fichas e pedimos a profissionais de confiança que trabalham em bares, restaurantes, bares de praia e eventos que as revejam. Após a aprovação, publicamos as fichas ilustradas. O seu contributo ajuda-nos a apresentar receitas claras e fáceis de seguir.</p></details>
 <details name="faq"><summary>Preciso de experiência para começar?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Podes começar do zero. As fichas mostram os ingredientes, as doses, o copo, o gelo e a preparação passo a passo.</p></details>
 <details name="faq"><summary>O kit é útil se já trabalho num bar?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Sim. Podes rever receitas e consultar doses, técnicas, copos e guarnições durante o serviço.</p></details>
-<details name="faq"><summary>Como e quando recebo o acesso?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Após a confirmação do pagamento, a Hotmart envia as instruções para o e-mail usado na compra. Usa o mesmo e-mail para criares a tua conta na app.</p></details>
+<details name="faq"><summary>Como e quando recebo o acesso?<span class="faq__chevron" aria-hidden="true"></span></summary><p class="faq__answer">Após a confirmação do pagamento, enviamos as instruções para o e-mail usado na compra. Usa o mesmo e-mail para criares a tua conta na app.</p></details>
 </div></section>
-    <section class="offer" aria-label="Oferta do Kit Completo">
+    <section id="oferta" class="offer" aria-label="Oferta do Kit Completo">
       <header class="offer__intro">
         <h2 class="section-title">Aproveita esta oportunidade! <span class="section-title__accent">312 receitas de cocktails explicadas passo a passo</span></h2>
         <p>Hoje podes adquirir o Kit Completo por <strong data-offer-inline-price>19,99 €</strong>. Pagas uma única vez e tens acesso às 312 fichas visuais, à app e aos 4 guias extra.</p>
@@ -1237,7 +1033,7 @@
       <p class="offer__today">Oferta especial de hoje <time data-offer-date hidden></time></p>
       <p class="offer__price" data-offer-price><span class="offer__currency" data-price-prefix>EUR </span><span data-price-major>19</span><span class="offer__cents" data-price-minor>,99</span><span class="offer__currency offer__currency--suffix" data-price-suffix> €</span></p>
       <div class="offer__action">
-        <a class="offer__checkout" href="https://pay.hotmart.com/P109188287W?off=w3xa0gbq&amp;checkoutMode=10" target="_top" rel="noopener noreferrer">
+        <a class="offer__checkout" href="#pagamento" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M2 3h3l3 12h11l2-8H6"/>
             <circle cx="9" cy="20" r="1"/>
@@ -1249,7 +1045,7 @@
     </section>
   </main>
   <footer class="site-footer">
-    <p><strong>Bartender de Respeito</strong> Produto digital. Pagamento processado pela Hotmart.</p>
+    <p><strong>Bartender de Respeito</strong> Produto digital. Prévia sem cobrança ou entrega.</p>
   </footer>
   <script>
 const legendas = [
@@ -1261,84 +1057,6 @@ const legendas = [
   "Cria a tua conta com o mesmo e-mail que usaste na compra ou inicia sessão para consultar o receituário.",
   "Se já tens uma conta, introduz o e-mail e a palavra-passe para voltares às fichas guardadas."
 ];
-
-function apresentarPrecos(){
-    (async () => {
-      const prices = {
-        AR: 'ARS $ 34.450,00',
-        BZ: 'USD US$17.99',
-        BO: 'BOB Bs 227,00',
-        CA: 'CAD $30.45',
-        CL: 'CLP $19.394',
-        CO: 'COP $ 66.002',
-        CR: 'CRC ₡8 399,00',
-        EC: 'USD $17,99',
-        SV: 'USD $17.99',
-        US: 'USD $17.99',
-        GT: 'GTQ Q 147.00',
-        GY: 'USD US$17.99',
-        GF: 'EUR 19,00 €',
-        HN: 'HNL L 512.00',
-        MX: 'MXN $372.00',
-        PA: 'PAB B/. 19.00',
-        PY: 'PYG Gs. 119.945',
-        PE: 'PEN S/ 67.00',
-        PR: 'USD $17.99',
-        DO: 'DOP RD$1,164.00',
-        SR: '$17.99',
-        UY: 'UYU $ 775,00',
-        VE: 'USD 17,99',
-        DE: 'EUR 19,00 €',
-        AD: 'EUR 19,00 €',
-        BE: 'EUR 19,00 €',
-        ES: 'EUR 19,00 €',
-        FR: 'EUR 19,00 €',
-        IE: 'EUR €19.00',
-        IT: 'EUR 19,00 €',
-        NL: 'EUR €19.00',
-        PT: 'EUR 19,99 €',
-        GB: 'GBP £15.00',
-        CH: 'CHF 17.00 CHF',
-      };
-      const defaultPrice = prices.PT;
-      const readCountry = (search) => {
-        const params = new URLSearchParams(search);
-        return params.get('country') || params.get('pais') || '';
-      };
-      let country = readCountry(window.location.search);
-      if (!country && window.parent !== window) {
-        try { country = readCountry(window.parent.location.search); } catch {}
-      }
-      if (!country) {
-        try {
-          const response = await fetch('https://api.country.is/', {
-            signal: AbortSignal.timeout?.(2500),
-            priority: 'low',
-            referrerPolicy: 'no-referrer'
-          });
-          if (response.ok) {
-            const location = await response.json();
-            if (typeof location?.country === 'string') country = location.country;
-          }
-        } catch {
-          // The EUR values in the HTML also cover failed location requests.
-        }
-      }
-
-      const countryCode = country.trim().toUpperCase();
-      const price = Object.hasOwn(prices, countryCode) ? prices[countryCode] : defaultPrice;
-      const [, prefix, major, minor, suffix] = price.match(/^(\D*)(\d+(?:[., ]\d{3})*)([.,]\d{2})?(.*)$/);
-      document.querySelectorAll('[data-offer-inline-price]').forEach(node => { node.textContent = price; });
-      document.querySelectorAll('[data-offer-price]').forEach(node => {
-        node.querySelector('[data-price-prefix]').textContent = prefix;
-        node.querySelector('[data-price-major]').textContent = major;
-        node.querySelector('[data-price-minor]').textContent = minor || '';
-        node.querySelector('[data-price-suffix]').textContent = suffix;
-        node.classList.toggle('offer__price--long', major.length > 3);
-        node.setAttribute('aria-label', price);
-      });
-    })();
-    }
 
 function iniciarCarrosseis(){
     document.querySelectorAll('[data-carousel]').forEach(carousel => {
@@ -1614,227 +1332,71 @@ function iniciarData(){
       window.setInterval(updateDate, 60_000);
     }
 
-apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
+iniciarCarrosseis(); iniciarApp(); iniciarData();
 </script>
-  <dialog id="pagamento" data-email aria-labelledby="pagamento-titulo">
-    <header>
-      <strong id="pagamento-titulo"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>Pagamento seguro</strong>
-      <form method="dialog"><button aria-label="Fechar">×</button></form>
-    </header>
-    <div class="kit-banner">
-      <div><b>Kit completo</b><strong>312 fichas <br>de cocktails</strong><span>App + 4 guias extra</span></div>
-      <picture>
-        <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/08-offerta-cutout-480.avif?v=kit-completo 480w, assets/08-offerta-cutout-800.avif?v=kit-completo 800w, assets/08-offerta-cutout-1058.avif?v=kit-completo 1058w">
-        <img src="assets/08-offerta-cutout.webp?v=kit-completo" width="1058" height="725" alt="" loading="lazy" decoding="async">
-      </picture>
-    </div>
-    <form id="email-acesso">
-      <div class="kit-form">
-        <label for="email-kit">Onde queres receber o teu kit?</label>
-        <small id="aviso-email">A Hotmart envia-te o acesso por e-mail. Se já tens conta, usa o mesmo endereço.</small>
-        <div class="kit-email">
-          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
-          <input id="email-kit" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="O teu e-mail" aria-describedby="aviso-email">
+  <dialog id="pagamento" aria-labelledby="kit-title" aria-describedby="simulation">
+    <button class="close-kit" type="button" aria-label="Fechar" autofocus>×</button>
+    <div class="kit-scroll">
+      <header class="kit-header">
+        <div>
+          <small>Kit completo</small>
+          <h2 id="kit-title">312 fichas<br>de cocktails</h2>
+          <span>App + 4 guias extra</span>
         </div>
-        <button type="submit">Continuar para o pagamento<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-        <footer>
-          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
-          Pagamento seguro
-        </footer>
-      </div>
-    </form>
-    <div class="kit-espera" hidden>
-      <p role="status"></p>
-      <button type="button" id="repetir" hidden>Tentar novamente</button>
-      <div class="kit-entrega">
-        <picture>
-          <source type="image/avif" srcset="assets/checkout-entrega-kit.avif">
-          <img src="assets/checkout-entrega-kit.webp" width="1211" height="1299" alt="Kit digital com 312 fichas ilustradas de cocktails, 4 bónus e acesso à app. Conclui o pagamento, recebe o acesso por e-mail e começa a usar o kit." loading="lazy" decoding="async">
-        </picture>
-        <picture>
-          <source type="image/avif" srcset="assets/09-garanzia-480.avif?v=15">
-          <img class="kit-selo" src="assets/09-garanzia.webp?v=15" width="480" height="480" alt="Garantia de reembolso de 15 dias" loading="lazy">
-        </picture>
-      </div>
+        <img src="assets/08-offerta-cutout-480.avif?v=kit-completo" width="480" height="329" alt="" loading="lazy">
+      </header>
+      <section class="kit-content">
+        <div class="kit-market"><b><img src="assets/flag-pt.svg" width="22" alt="">Portugal</b><strong>19,99 €</strong></div>
+        <p id="simulation">Simulação · Sem cobrança · Preços dos extras ilustrativos</p>
+        <h3>Onde queres receber o kit?</h3>
+        <div class="kit-email">teste@example.com</div>
+        <h3>Completa o teu kit <small>· Opcional</small></h3>
+        <div class="extra">
+          <div class="extra-info">
+            <label for="PT-DECOR-160" class="art" data-id="PT-DECOR-160"><img src="assets/pt-decor-160.webp" width="224" height="224" alt="" loading="lazy"></label>
+            <div>
+              <label class="extra-title" for="PT-DECOR-160">Toque Final: 160 Guarnições e Decorações para Cocktails</label>
+              <p id="desc-PT-DECOR-160" class="short">Aprende a apresentar os teus cocktails de forma mais apelativa e profissional. Este guia digital reúne ideias simples para usares fruta, ervas aromáticas, rebordos decorados e outros pormenores que valorizam cada bebida, mesmo que estejas a dar os primeiros passos.</p>
+              <button class="read-more" type="button" aria-expanded="false" aria-controls="desc-PT-DECOR-160">Ler mais</button>
+            </div>
+          </div>
+          <label class="extra-action">
+            <input type="checkbox" id="PT-DECOR-160" value="499">
+            <span>Adicionar à compra</span>
+            <strong>+ 4,99 €</strong>
+          </label>
+        </div>
+        <div class="extra">
+          <div class="extra-info">
+            <label for="PT-LICOR-165" class="art" data-id="PT-LICOR-165"><img src="assets/pt-licor-165.webp" width="224" height="224" alt="" loading="lazy"></label>
+            <div>
+              <label class="extra-title" for="PT-LICOR-165">A Arte dos Licores Caseiros – 165 Receitas Ilustradas</label>
+              <p id="desc-PT-LICOR-165" class="short">Descobre 165 receitas de licores caseiros com um guia prático e ilustrado. Neste livro digital de 332 páginas, encontras os ingredientes, os utensílios e as instruções ilustradas para acompanhares cada preparação passo a passo. Explora receitas com citrinos, fruta, frutos vermelhos, frutos secos, café, cacau, ervas, flores e especiarias, além de cremes e variantes aromáticas. Experimenta novas combinações e prepara licores artesanais em casa. Receitas com álcool destinadas exclusivamente a adultos.</p>
+              <button class="read-more" type="button" aria-expanded="false" aria-controls="desc-PT-LICOR-165">Ler mais</button>
+            </div>
+          </div>
+          <label class="extra-action">
+            <input type="checkbox" id="PT-LICOR-165" value="599">
+            <span>Adicionar à compra</span>
+            <strong>+ 5,99 €</strong>
+          </label>
+        </div>
+      </section>
+      <section class="kit-review" hidden>
+        <h2 tabindex="-1">Resumo da simulação</h2>
+        <p class="kit-method"></p>
+        <ul></ul>
+        <div class="kit-total"><b>Total</b><strong></strong></div>
+        <p>Esta demonstração não cobra qualquer valor, não envia e-mails nem dá acesso ao kit.</p>
+      </section>
     </div>
-    <div id="hotmart-checkout" inert></div>
+    <div class="kit-bottom">
+      <div class="kit-total" aria-live="polite" aria-atomic="true"><b>Total · Só o kit</b><strong>19,99 €</strong></div>
+      <button class="kit-apple" type="button" data-method="Apple Pay" aria-label="Simular com Apple Pay">Apple Pay</button>
+      <button class="kit-pay" type="button" data-method="Cartão">Simular com cartão · 19,99 €</button>
+      <button class="kit-back" type="button" hidden>Voltar à seleção</button>
+    </div>
   </dialog>
-  <script>
-    (() => {
-      const dialog = document.querySelector('#pagamento');
-      const links = document.querySelectorAll('a.offer__checkout');
-      if (!dialog.showModal || !links.length) return;
-      const url = new URL(links[0].href);
-      if (url.origin !== 'https://pay.hotmart.com' || !url.searchParams.has('off')) return;
-      const status = dialog.querySelector('[role="status"]');
-      const form = dialog.querySelector('#email-acesso');
-      const banner = dialog.querySelector('.kit-entrega');
-      const painel = dialog.querySelector('#hotmart-checkout');
-      const espera = dialog.querySelector('.kit-espera');
-      const repetir = dialog.querySelector('#repetir');
-      const fechar = dialog.querySelector('header form button');
-      const campo = form.querySelector('input');
-      const viewport = window.visualViewport;
-      const toque = matchMedia('(any-pointer: coarse)');
-      const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
-      let observador;
-      let preparado = false;
-
-      function ajustarJanela() {
-        if (dialog.hasAttribute('data-saida')) return;
-        const altura = viewport?.height ?? window.innerHeight;
-        const teclado = window.innerHeight - altura > 100 && viewport?.scale === 1;
-        // Deixar espaço para a barra de sugestões do teclado no iPhone.
-        const util = altura - (teclado && altura > 260 ? 48 : 0);
-        dialog.style.setProperty('--inicio', (viewport?.offsetTop ?? 0) + 'px');
-        dialog.style.setProperty('--altura', util + 'px');
-        dialog.toggleAttribute('data-compacto', util < 500);
-        dialog.toggleAttribute('data-minimo', util < 310);
-      }
-
-      function fecharJanela(event) {
-        event.preventDefault();
-        if (!dialog.open || dialog.hasAttribute('data-saida')) return;
-        if (reduzirMovimento.matches) return dialog.close();
-        dialog.setAttribute('data-saida', '');
-        const fim = () => {
-          clearTimeout(limite);
-          dialog.removeEventListener('animationend', aoTerminar);
-          dialog.close();
-          dialog.removeAttribute('data-saida');
-        };
-        const aoTerminar = e => {
-          if (e.animationName === 'fechar-pagamento') fim();
-        };
-        const limite = setTimeout(fim, 250);
-        dialog.addEventListener('animationend', aoTerminar);
-      }
-      dialog.querySelector('form[method="dialog"]').addEventListener('submit', fecharJanela);
-      dialog.addEventListener('cancel', fecharJanela);
-      dialog.addEventListener('close', () => {
-        window.removeEventListener('resize', ajustarJanela);
-        viewport?.removeEventListener('resize', ajustarJanela);
-        viewport?.removeEventListener('scroll', ajustarJanela);
-      });
-
-      // Preparar os recursos sem abrir uma sessão de pagamento nem enviar o e-mail.
-      function prepararCheckout() {
-        if (preparado) return;
-        preparado = true;
-        observador?.disconnect();
-        const ligacaoPagamento = document.createElement('link');
-        ligacaoPagamento.rel = 'preconnect';
-        ligacaoPagamento.href = url.origin;
-        document.head.append(ligacaoPagamento);
-        dialog.querySelectorAll('img').forEach(img => {
-          img.fetchPriority = 'low';
-          img.loading = 'eager';
-          img.decode?.().catch(() => {});
-        });
-      }
-      const ligacao = navigator.connection;
-      if ('IntersectionObserver' in window && !ligacao?.saveData && !/2g$/.test(ligacao?.effectiveType)) {
-        observador = new IntersectionObserver(entries => {
-          if (entries.some(entry => entry.isIntersecting)) prepararCheckout();
-        });
-        document.querySelectorAll('[data-carousel], .offer').forEach(section => observador.observe(section));
-      }
-
-      function iniciarPagamento() {
-        repetir.hidden = true;
-        espera.hidden = false;
-        espera.scrollTop = 0;
-        espera.setAttribute('data-carregar', '');
-        status.textContent = 'A preparar o pagamento seguro…';
-        painel.setAttribute('aria-busy', 'true');
-        fechar.focus({ preventScroll: true });
-        let pendente = true;
-        // Recursos secundários da Hotmart podem atrasar o evento load mesmo
-        // com os campos disponíveis. Não apagar um formulário em utilização.
-        const aviso = setTimeout(() => {
-          dialog.setAttribute('data-lento', '');
-          status.textContent = 'A carregar a Hotmart…';
-          painel.removeAttribute('inert');
-        }, 4000);
-        const limite = setTimeout(() => {
-          espera.removeAttribute('data-carregar');
-          status.textContent = 'Pagamento seguro';
-          repetir.textContent = 'Recarregar';
-          repetir.hidden = false;
-        }, 20000);
-        function terminar() {
-          pendente = false;
-          clearTimeout(aviso);
-          clearTimeout(limite);
-          checkout.removeEventListener('focus', apresentar);
-          dialog.removeAttribute('data-lento');
-          repetir.hidden = true;
-          espera.removeAttribute('data-carregar');
-          painel.removeAttribute('aria-busy');
-        }
-        function fail() {
-          if (!pendente) return;
-          terminar();
-          painel.replaceChildren();
-          painel.setAttribute('inert', '');
-          status.textContent = 'Não foi possível carregar o pagamento. Verifica a ligação e tenta novamente.';
-          repetir.textContent = 'Tentar novamente';
-          repetir.hidden = false;
-          espera.scrollTop = 0;
-        }
-        function apresentar() {
-          if (!pendente) return;
-          terminar();
-          repetir.onclick = null;
-          form.reset();
-          espera.hidden = true;
-          painel.removeAttribute('inert');
-        }
-        // A página da oferta (checkoutMode=10) coloca o botão à largura
-        // dos campos, logo abaixo do total. A Hotmart processa a compra.
-        const destino = new URL(url);
-        destino.searchParams.set('email', campo.value.trim());
-        const checkout = document.createElement('iframe');
-        checkout.title = 'Pagamento seguro na Hotmart';
-        checkout.allow = 'clipboard-write; payment *';
-        checkout.referrerPolicy = 'strict-origin-when-cross-origin';
-        repetir.onclick = () => {
-          if (pendente) terminar();
-          painel.setAttribute('inert', '');
-          iniciarPagamento();
-        };
-        if (!navigator.onLine) return fail();
-        checkout.addEventListener('error', fail, { once: true });
-        checkout.addEventListener('focus', apresentar, { once: true });
-        checkout.addEventListener('load', apresentar, { once: true });
-        checkout.src = destino.href;
-        painel.replaceChildren(checkout);
-      }
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        if (form.hidden || dialog.hasAttribute('data-saida')) return;
-        dialog.removeAttribute('data-email');
-        dialog.setAttribute('data-formulario', '');
-        form.hidden = true;
-        iniciarPagamento();
-        Promise.all(Array.from(banner.querySelectorAll('img'), img => img.decode()))
-          .then(() => banner.classList.add('pronta'))
-          .catch(() => { banner.hidden = true; });
-      });
-      links.forEach(link => link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.href !== url.href) return;
-        ajustarJanela();
-        dialog.showModal();
-        event.preventDefault();
-        window.addEventListener('resize', ajustarJanela);
-        viewport?.addEventListener('resize', ajustarJanela);
-        viewport?.addEventListener('scroll', ajustarJanela);
-        if (!form.hidden) {
-          prepararCheckout();
-          if (!toque.matches && !navigator.maxTouchPoints) campo.focus({ preventScroll: true });
-        }
-      }));
-    })();
-  </script>
+  <script src="previa.js"></script>
 </body>
 </html>
