@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" as="image" type="image/avif" imagesizes="min(100vw, 1058px)" imagesrcset="assets/01-hero-480.avif?v=2 480w, assets/01-hero-800.avif?v=2 800w, assets/01-hero-1058.avif?v=2 1058w" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/anton-latin.woff2" crossorigin>
-  <link rel="preconnect" href="https://static.hotmart.com" crossorigin>
   <link rel="preconnect" href="https://pay.hotmart.com" crossorigin>
-  <link rel="stylesheet" href="https://static.hotmart.com/css/hotmart-fb.min.css">
   <meta name="theme-color" content="#fce2ca">
   <meta name="description" content="Bartender de Respeito é um kit digital com 312 fichas visuais de cocktails em 13 volumes. Inclui uma app para consultar as receitas e 4 guias extra.">
   <meta property="og:type" content="website">
@@ -614,13 +612,6 @@
       }
     }
     .offer__checkout:focus-visible { outline: 3px solid #653615; outline-offset: 4px; }
-    .offer__checkout-fallback {
-      display: block; width: fit-content; margin: 14px auto 0;
-      padding: 0; border: 0; background: none; cursor: pointer;
-      color: #75402a; font: 600 clamp(12px, 2.2vw, 16px)/1.35 Arial, sans-serif;
-      text-align: center; text-decoration: underline; text-underline-offset: 3px;
-    }
-    .offer__checkout-fallback:focus-visible { outline: 3px solid #653615; outline-offset: 4px; }
     .offer__tax-note {
       display: block; margin: 0 auto 12px; color: #75402a;
       font: 600 clamp(12px, 2.2vw, 16px)/1.35 Arial, sans-serif; text-align: center;
@@ -998,7 +989,7 @@
       <p class="offer__price" data-offer-price><span class="offer__currency" data-price-prefix>EUR </span><span data-price-major>19</span><span class="offer__cents" data-price-minor>,99</span><span class="offer__currency offer__currency--suffix" data-price-suffix> €</span></p>
       <small class="offer__tax-note" data-pt-tax-note>Em Portugal, total com IVA na Hotmart: 21,19 €.</small>
       <div class="offer__action">
-        <a class="offer__checkout hotmart-fb hotmart__button-checkout" href="https://pay.hotmart.com/P109188287W?off=w3xa0gbq&amp;checkoutMode=2" onclick="return false;">
+        <a class="offer__checkout" href="https://pay.hotmart.com/P109188287W?off=w3xa0gbq&amp;checkoutMode=10" target="_top" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M2 3h3l3 12h11l2-8H6"/>
             <circle cx="9" cy="20" r="1"/>
@@ -1006,7 +997,6 @@
           </svg>
           <span>SIM, QUERO O KIT COMPLETO</span>
         </a>
-        <button class="offer__checkout-fallback" type="button">Abrir pagamento diretamente na Hotmart</button>
       </div>
     </section>
     <section class="bonus-guides art-titled" aria-label="Compra hoje e recebe 4 guias extra">
@@ -1049,7 +1039,7 @@
       <p class="offer__price" data-offer-price><span class="offer__currency" data-price-prefix>EUR </span><span data-price-major>19</span><span class="offer__cents" data-price-minor>,99</span><span class="offer__currency offer__currency--suffix" data-price-suffix> €</span></p>
       <small class="offer__tax-note" data-pt-tax-note>Em Portugal, total com IVA na Hotmart: 21,19 €.</small>
       <div class="offer__action">
-        <a class="offer__checkout hotmart-fb hotmart__button-checkout" href="https://pay.hotmart.com/P109188287W?off=w3xa0gbq&amp;checkoutMode=2" onclick="return false;">
+        <a class="offer__checkout" href="https://pay.hotmart.com/P109188287W?off=w3xa0gbq&amp;checkoutMode=10" target="_top" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M2 3h3l3 12h11l2-8H6"/>
             <circle cx="9" cy="20" r="1"/>
@@ -1057,7 +1047,6 @@
           </svg>
           <span>SIM, QUERO O KIT COMPLETO</span>
         </a>
-        <button class="offer__checkout-fallback" type="button">Abrir pagamento diretamente na Hotmart</button>
       </div>
     </section>
   </main>
@@ -1430,21 +1419,5 @@ function iniciarData(){
 
 apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
 </script>
-  <script src="https://static.hotmart.com/checkout/widget.min.js" defer></script>
-  <script>
-    (() => {
-      const actions = [...document.querySelectorAll('.offer__action')];
-      const links = actions.map(action => action.querySelector('.hotmart__button-checkout'));
-      const fallbackUrl = 'https://pay.hotmart.com/P109188287W?off=w3xa0gbq&checkoutMode=10';
-      actions.forEach(action => action.querySelector('.offer__checkout-fallback')
-        .addEventListener('click', () => { location.assign(fallbackUrl); }));
-      // O widget remove links da Hotmart se a sua verificação de rede falhar.
-      // Preservar os botões da oferta e a saída direta nesse caso.
-      const observer = new MutationObserver(() => links.forEach((link, index) => {
-        if (!link.isConnected) actions[index].prepend(link);
-      }));
-      actions.forEach(action => observer.observe(action, { childList: true }));
-    })();
-  </script>
 </body>
 </html>
