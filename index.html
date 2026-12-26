@@ -802,20 +802,16 @@
       padding: 2px 4px 2px clamp(12px, 4vw, 22px); border-bottom: 1px solid var(--offer-join-tint);
       display: flex; align-items: center; gap: clamp(4px, 1.4vw, 10px);
     }
-    #pagamento header strong, #pagamento header a {
+    #pagamento header strong {
       display: inline-flex; align-items: center; gap: 5px; line-height: 1.2;
+      color: var(--heading-brown); font-size: clamp(13px, 3.5vw, 16px); letter-spacing: -.025em;
     }
-    #pagamento header strong { color: var(--heading-brown); font-size: clamp(13px, 3.5vw, 16px); letter-spacing: -.025em; }
-    #pagamento header a {
-      margin-left: auto; min-height: 40px; font-size: clamp(11px, 3vw, 13px); font-weight: 600;
-      color: #0e5227; text-decoration: none;
-    }
-    #pagamento header a:hover { text-decoration: underline; }
+    #pagamento header form { margin-left: auto; }
     #pagamento header svg { color: #096d29; flex: none; }
     #pagamento p { text-align: center; padding: 16px; margin: 0; }
     #pagamento[data-email] { width: min(470px, 92vw); }
     #pagamento[data-email] header { display: contents; }
-    #pagamento[data-email] header strong, #pagamento[data-email] header a { display: none; }
+    #pagamento[data-email] header strong { display: none; }
     #pagamento[data-email] header button { position: absolute; top: 2px; right: 2px; z-index: 1; }
     #pagamento header button {
       border: 0; width: 44px; height: 44px; cursor: pointer;
@@ -825,18 +821,20 @@
     #pagamento header button:hover { color: #952719; }
     #pagamento header button:focus-visible { outline: 2px solid var(--heading-brown); outline-offset: -7px; }
     #pagamento[open][data-formulario] {
-      display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+      display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
       width: min(832px, 96vw);
       height: min(94vh, calc(var(--altura, 100vh) - 16px));
-      overflow: hidden; padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+      overflow: hidden; padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    #pagamento header #ver-kit {
-      width: auto; padding: 0 7px; font: 600 12px system-ui, sans-serif;
-      background: none; text-decoration: underline; text-underline-offset: 3px;
+    /* O contador da Hotmart ocupa o topo. Os controlos ficam fora da
+       área de deslocamento, sem cobrir campos, avisos ou o botão final. */
+    #pagamento[data-formulario] header {
+      grid-area: -2 / 1; position: static;
+      border-top: 1px solid var(--offer-join-tint); border-bottom: 0;
     }
-    #pagamento[data-email] #ver-kit, #pagamento[data-email] .kit-espera { display: none; }
+    #pagamento[data-email] .kit-espera { display: none; }
     .kit-espera:not([hidden]) {
-      grid-area: 2 / 1; overflow: auto; overscroll-behavior: contain;
+      grid-area: 1 / 1; overflow: auto; overscroll-behavior: contain;
       display: flex; flex-direction: column; align-items: center; gap: 14px;
       padding-block: 14px;
     }
@@ -862,20 +860,24 @@
       width: min(100%, 480px, 64vh); margin: 0 auto auto; flex: none;
     }
     /* Uma única área de deslocamento para o formulário e o resumo da compra. */
-    #hotmart-checkout { grid-area: 2 / 1; min-height: 0; overflow: hidden; }
-    #hotmart-checkout[inert] { visibility: hidden; }
-    #pagamento[open][data-lento] { grid-template-rows: auto auto minmax(0, 1fr); }
-    #pagamento[data-lento] #hotmart-checkout { grid-row: 3; }
-    #pagamento[data-lento] .kit-espera {
-      flex-direction: row; justify-content: center; padding-block: 5px;
-      gap: 4px; font-size: 13px;
+    #hotmart-checkout {
+      grid-area: 1 / 1; min-height: 0; overflow: hidden; overflow: clip;
+      display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      justify-items: center;
     }
+    #hotmart-checkout[inert] { visibility: hidden; }
+    /* Usar a própria barra junto ao botão de fechar durante uma ligação lenta. */
+    #pagamento[data-lento] header strong { visibility: hidden; }
+    #pagamento[data-lento] .kit-espera {
+      grid-row: 2; z-index: 2; margin-right: 50px;
+      flex-direction: row; justify-content: flex-start; padding-block: 3px;
+      gap: 6px; font-size: 13px;
+    }
+    #pagamento[data-lento] .kit-espera p:not([hidden]) { margin: 0; padding: 0 0 0 12px; gap: 7px; }
     #pagamento[data-lento] .kit-entrega { display: none; }
-    #pagamento[data-lento] .kit-espera button { padding: 9px 12px; font-size: 13px; }
+    #pagamento[data-lento] .kit-espera button { padding: 9px 10px; font-size: 13px; }
     #hotmart-checkout:not(:empty) {
-      margin-inline: clamp(4px, 1.5vw, 12px);
       background: white;
-      border-radius: 15px; box-shadow: 0 2px 12px #743b131a;
     }
     #hotmart-checkout iframe {
       display: block; border: 0; border-radius: inherit;
@@ -888,7 +890,17 @@
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
       #pagamento[data-formulario] header { padding-block: 0; }
-      #pagamento[data-formulario] #hotmart-checkout { margin-inline: 0; border-radius: 0; }
+    }
+    @media (max-width: 600px) {
+      /* Aumentar a área útil e manter margem para os dígitos do contador
+         em ecrãs estreitos. A largura do botão acompanha a dos campos. */
+      #hotmart-checkout iframe {
+        --escala: .9;
+        --margem: clamp(0px, 100vw - 378px, 11px);
+        width: calc((100% + 2 * var(--margem)) / var(--escala));
+        height: calc(100% / var(--escala));
+        transform: scale(var(--escala)); transform-origin: top center;
+      }
     }
     #pagamento[data-email] .kit-entrega,
     #pagamento:not([data-email]) .kit-banner { display: none; }
@@ -946,12 +958,9 @@
       gap: 6px; font-size: 12px; margin-top: 17px;
     }
     .kit-form footer svg { color: #096d29; }
-    #email-acesso footer a { display: inline-flex; align-items: center; gap: 3px; padding-left: 10px; margin-left: 4px; border-left: 1px solid var(--offer-join-tint); color: #0e5227; font-size: inherit; font-weight: 600; text-decoration: none; }
-    #email-acesso footer a:hover { text-decoration: underline; }
     @media (max-width: 365px) {
       .kit-form button { font-size: 14px; gap: 5px; }
       .kit-form footer { font-size: 11px; }
-      #pagamento header a svg { display: none; }
     }
     /* O teclado pode reduzir apenas a área visível, sem alterar as media queries. */
     [data-compacto] .kit-banner { min-height: 0; padding-block: 10px; }
@@ -1609,9 +1618,7 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
 </script>
   <dialog id="pagamento" data-email aria-labelledby="pagamento-titulo">
     <header>
-      <strong id="pagamento-titulo"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>Pagamento</strong>
-      <button type="button" id="ver-kit" aria-controls="resumo-kit" aria-expanded="false" hidden>Ver kit</button>
-      <a target="_top" rel="noopener noreferrer">Abrir na Hotmart<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+      <strong id="pagamento-titulo"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>Pagamento seguro</strong>
       <form method="dialog"><button aria-label="Fechar">×</button></form>
     </header>
     <div class="kit-banner">
@@ -1624,7 +1631,7 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
     <form id="email-acesso">
       <div class="kit-form">
         <label for="email-kit">Onde queres receber o teu kit?</label>
-        <small id="aviso-email">Só tens de escrever o e-mail uma vez. A Hotmart envia-te o acesso ao kit.</small>
+        <small id="aviso-email">A Hotmart envia-te o acesso por e-mail. Se já tens conta, usa o mesmo endereço.</small>
         <div class="kit-email">
           <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
           <input id="email-kit" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="O teu e-mail" aria-describedby="aviso-email">
@@ -1633,11 +1640,10 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         <footer>
           <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
           Pagamento seguro
-          <a target="_top" rel="noopener noreferrer">Abrir na Hotmart<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
         </footer>
       </div>
     </form>
-    <div id="resumo-kit" class="kit-espera" hidden>
+    <div class="kit-espera" hidden>
       <p role="status"></p>
       <button type="button" id="repetir" hidden>Tentar novamente</button>
       <div class="kit-entrega">
@@ -1660,14 +1666,12 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       if (!dialog.showModal || !links.length) return;
       const url = new URL(links[0].href);
       if (url.origin !== 'https://pay.hotmart.com' || !url.searchParams.has('off')) return;
-      dialog.querySelectorAll('a').forEach(link => { link.href = url.href; });
       const status = dialog.querySelector('[role="status"]');
       const form = dialog.querySelector('#email-acesso');
       const banner = dialog.querySelector('.kit-entrega');
       const painel = dialog.querySelector('#hotmart-checkout');
       const espera = dialog.querySelector('.kit-espera');
       const repetir = dialog.querySelector('#repetir');
-      const verKit = dialog.querySelector('#ver-kit');
       const fechar = dialog.querySelector('header form button');
       const campo = form.querySelector('input');
       const viewport = window.visualViewport;
@@ -1708,7 +1712,6 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       dialog.querySelector('form[method="dialog"]').addEventListener('submit', fecharJanela);
       dialog.addEventListener('cancel', fecharJanela);
       dialog.addEventListener('close', () => {
-        if (verKit.getAttribute('aria-expanded') === 'true') mostrarKit(false);
         window.removeEventListener('resize', ajustarJanela);
         viewport?.removeEventListener('resize', ajustarJanela);
         viewport?.removeEventListener('scroll', ajustarJanela);
@@ -1737,15 +1740,6 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         document.querySelectorAll('[data-carousel], .offer').forEach(section => observador.observe(section));
       }
 
-      function mostrarKit(abrir) {
-        espera.hidden = !abrir;
-        painel.toggleAttribute('inert', abrir);
-        verKit.setAttribute('aria-expanded', String(abrir));
-        verKit.textContent = abrir ? 'Voltar' : 'Ver kit';
-        espera.scrollTop = 0;
-      }
-      verKit.addEventListener('click', () => mostrarKit(espera.hidden));
-
       function iniciarPagamento() {
         repetir.hidden = true;
         espera.hidden = false;
@@ -1763,9 +1757,11 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
           painel.removeAttribute('inert');
         }, 4000);
         const limite = setTimeout(() => {
-          status.textContent = 'Se não abrir, tenta de novo.';
+          espera.removeAttribute('data-carregar');
+          status.textContent = 'Pagamento seguro';
+          repetir.textContent = 'Recarregar';
           repetir.hidden = false;
-        }, 15000);
+        }, 20000);
         function terminar() {
           pendente = false;
           clearTimeout(aviso);
@@ -1781,7 +1777,8 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
           terminar();
           painel.replaceChildren();
           painel.setAttribute('inert', '');
-          status.textContent = 'Não foi possível carregar o pagamento. Tenta novamente ou seleciona «Abrir na Hotmart».';
+          status.textContent = 'Não foi possível carregar o pagamento. Verifica a ligação e tenta novamente.';
+          repetir.textContent = 'Tentar novamente';
           repetir.hidden = false;
           espera.scrollTop = 0;
         }
@@ -1790,9 +1787,8 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
           terminar();
           repetir.onclick = null;
           form.reset();
-          status.hidden = true;
-          mostrarKit(false);
-          verKit.hidden = !banner.classList.contains('pronta');
+          espera.hidden = true;
+          painel.removeAttribute('inert');
         }
         // A página da oferta (checkoutMode=10) coloca o botão à largura
         // dos campos, logo abaixo do total. A Hotmart processa a compra.
@@ -1822,10 +1818,7 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         form.hidden = true;
         iniciarPagamento();
         Promise.all(Array.from(banner.querySelectorAll('img'), img => img.decode()))
-          .then(() => {
-            banner.classList.add('pronta');
-            if (status.hidden) verKit.hidden = false;
-          })
+          .then(() => banner.classList.add('pronta'))
           .catch(() => { banner.hidden = true; });
       });
       links.forEach(link => link.addEventListener('click', event => {
