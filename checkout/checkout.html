@@ -14,15 +14,10 @@
         <div class="total"><span id="iso"></span> <strong id="total"></strong></div>
       </div>
       <p id="ambiente">A preparar o pagamento…</p>
-      <div id="methods" role="group" aria-label="Método de pago" hidden>
-        <button type="button" id="use-card" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg> Tarjeta
-        </button>
-        <button type="button" id="use-local" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="method-symbol"/></svg><span></span>
-        </button>
+      <div id="methods" role="group" hidden>
+        <button type="button" id="use-card" aria-pressed="true"><img src="/assets/pay-card.svg" alt=""><span></span></button>
+        <button type="button" id="use-local" aria-pressed="false" hidden><img alt=""><span></span></button>
       </div>
-      <button type="button" id="more-methods" hidden><span></span> <b aria-hidden="true">›</b></button>
       <label for="mail" id="destination"></label>
       <input type="email" id="mail" required maxlength="254" autocapitalize="none" spellcheck="false" autocomplete="email">
       <div id="expresso" hidden>

@@ -1,96 +1,156 @@
-// Rotas adicionais da mesma oferta. O fornecedor apresenta os meios elegíveis para cada comprador.
-const labels = {
+// Apenas marcas que já estejam disponíveis na oferta do vendedor.
+const copy = {
   pt: [
-    'Mais formas de pagamento',
+    'Cartão',
     'Voltar',
-    'A Hotmart confirma os métodos disponíveis e o total final para o teu país.',
-    'Na prévia, o pagamento real está desativado.',
+    'Forma de pagamento',
+    'Seleciona {name} na Hotmart para confirmar o pagamento e o total.',
+    'Prévia sem cobrança.',
   ],
   es: [
-    'Más formas de pago',
+    'Tarjeta',
     'Volver',
-    'Hotmart confirma los métodos disponibles y el importe final para tu país.',
-    'Los pagos reales están desactivados en esta demostración.',
+    'Forma de pago',
+    'Selecciona {name} en Hotmart para confirmar el pago y el total.',
+    'Simulación sin cargos.',
   ],
   de: [
-    'Weitere Zahlungsarten',
+    'Karte',
     'Zurück',
-    'Hotmart zeigt die verfügbaren Zahlungsarten und den Endbetrag für dein Land.',
-    'Zahlungen sind in der Vorschau deaktiviert.',
+    'Zahlungsart',
+    'Wähle {name} bei Hotmart und bestätige den Gesamtbetrag.',
+    'Vorschau ohne Abbuchung.',
   ],
   it: [
-    'Altri metodi di pagamento',
+    'Carta',
     'Indietro',
-    'Hotmart conferma le modalità disponibili e il totale per il tuo paese.',
-    'Pagamenti disattivati in questa anteprima.',
+    'Metodo di pagamento',
+    'Seleziona {name} su Hotmart per confermare il pagamento e il totale.',
+    'Anteprima senza addebito.',
   ],
   fr: [
-    'Autres moyens de paiement',
+    'Carte',
     'Retour',
-    'Hotmart indique les options disponibles et le total pour votre pays.',
-    'Les paiements sont désactivés dans cet aperçu.',
+    'Moyen de paiement',
+    'Sélectionnez {name} sur Hotmart et confirmez le montant.',
+    'Aperçu sans débit.',
   ],
   en: [
-    'More payment options',
+    'Card',
     'Back',
-    'Hotmart confirms available methods and the final total for your country.',
-    'Real payments are disabled in this preview.',
+    'Payment method',
+    'Choose {name} on Hotmart to confirm your payment and total.',
+    'Preview only. No charge.',
   ],
 };
+const brandNames = {
+  paypal: 'PayPal',
+  mbway: 'MB WAY',
+  multibanco: 'Multibanco',
+  efecty: 'Efecty',
+  nequi: 'Nequi',
+  addi: 'Addi',
+  oxxo: 'OXXO',
+};
 const $ = (q) => document.querySelector(q);
-export function alternative(locale, config, email) {
-  const [label, back, info, disabled] = labels[locale.slice(0, 2)];
-  const btn = $('#more-methods'),
-    panel = $('#other-checkout'),
+
+export function closeAlternative() {
+  $('#other-frame').replaceChildren();
+  $('#pagamento').classList.remove('other-active', 'brand-preview');
+  $('#other-checkout').hidden = true;
+  $('#dados').hidden = false;
+  for (const pill of document.querySelectorAll('#methods [data-brand]'))
+    pill.setAttribute('aria-pressed', 'false');
+}
+export function alternative(m, config, email, restore) {
+  closeAlternative();
+  const [card, back, heading, info, demo] = copy[m.locale.slice(0, 2)];
+  const group = $('#methods'),
     host = $('#other-frame'),
+    panel = $('#other-checkout'),
     dialog = $('#pagamento');
-  btn.hidden = false;
-  $('#more-methods span').textContent = label;
+  const brands = m.brands || [];
+  const count = 1 + Number(!!m.local) + brands.length;
+  group.hidden = count < 2;
+  group.dataset.count = count;
+  group.setAttribute('aria-label', heading);
+  group.querySelectorAll('[data-brand]').forEach((el) => el.remove());
+  $('#use-card span').textContent = card;
+  $('#use-local').hidden = !m.local;
   $('#back-other').textContent = back;
-  btn.onclick = () => {
+
+  function open(brand, btn) {
     if (btn.disabled) return;
-    $('#dados').hidden = true;
+    closeAlternative();
+    const name = brandNames[brand];
+    const real = config.mode === 'production';
+    for (const node of group.querySelectorAll('button'))
+      node.setAttribute('aria-pressed', String(node === btn));
     $('#retry').hidden = true;
     $('#estado').textContent = '';
+    $('#dados').hidden = real || !name;
     panel.hidden = false;
-    $('#other-checkout p').textContent = info + (config.mode === 'production' ? '' : ' ' + disabled);
+    $('#other-checkout strong').textContent = name ? name + ' · Hotmart' : 'Hotmart';
+    $('#other-checkout p').textContent =
+      (name ? info.replace('{name}', name) + ' ' : '') + (real ? '' : demo);
+    $('#back-other').onclick = () => {
+      closeAlternative();
+      restore();
+      btn.focus({ preventScroll: true });
+    };
     dialog.scrollTop = 0;
+    if (!real) {
+      dialog.classList.add('brand-preview');
+      if (!name) $('#back-other').focus({ preventScroll: true });
+      return;
+    }
     $('#back-other').focus({ preventScroll: true });
-    if (config.mode !== 'production') return;
     const url = new URL(config.hotmart);
     if (url.origin !== 'https://pay.hotmart.com' || !url.searchParams.get('off')) return;
     if (email.value && email.validity.valid) url.searchParams.set('email', email.value.trim());
-    const iframe = document.createElement('iframe');
-    iframe.title = label + ' · Hotmart';
-    iframe.allow = 'payment https://pay.hotmart.com; clipboard-write https://pay.hotmart.com';
-    iframe.referrerPolicy = 'no-referrer';
-    iframe.src = url.href;
+    const frame = document.createElement('iframe');
+    frame.title = $('#other-checkout strong').textContent;
+    frame.allow = 'payment https://pay.hotmart.com; clipboard-write https://pay.hotmart.com';
+    frame.referrerPolicy = 'no-referrer';
+    frame.src = url.href;
     dialog.classList.add('other-active');
-    host.replaceChildren(iframe);
-  };
-  $('#back-other').onclick = () => {
-    host.replaceChildren();
-    dialog.classList.remove('other-active');
-    panel.hidden = true;
-    $('#dados').hidden = false;
-    btn.focus({ preventScroll: true });
-  };
+    host.replaceChildren(frame);
+  }
+  for (const brand of brands) {
+    const pill = document.createElement('button'),
+      img = new Image();
+    pill.type = 'button';
+    pill.dataset.brand = brand;
+    pill.setAttribute('aria-pressed', 'false');
+    pill.setAttribute('aria-label', brandNames[brand]);
+    img.alt = brandNames[brand];
+    img.src = '/assets/pay-' + brand + '.svg';
+    pill.append(img);
+    pill.onclick = () => open(brand, pill);
+    group.append(pill);
+  }
+  return () => open(null, $('#country'));
 }
-
-const icons = {
-  bank: 'M2 9 12 3l10 6H2Zm1 11h18M6 12v5m6-5v5m6-5v5',
-  cash: 'M2 5h20v14H2zM8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M5 12h.2m13.6 0h.2',
-  wallet: 'M20 8H5a2 2 0 1 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8m1 4h-6v4h6z',
-};
 export function renderLocal(m, preview, live, selected) {
   const info = m.local;
-  $('#methods').hidden = !info;
   $('#local-payment').hidden = $('#local-payment').disabled = !selected;
   $('#use-local').setAttribute('aria-pressed', String(selected));
   $('#use-card').setAttribute('aria-pressed', String(!selected));
-  if (!info) return;
-  $('#method-symbol').setAttribute('d', icons[info.icon]);
-  $('#use-local span').textContent = info.label;
+  if (!info) {
+    $('#use-local img').removeAttribute('src');
+    return;
+  }
+  const brand = { Webpay: 'webpay', PSE: 'pse', 'Mercado Pago': 'mercadopago' }[info.label];
+  const img = $('#use-local img');
+  img.src = '/assets/pay-' + (brand || info.icon) + '.svg';
+  img.alt = brand ? info.label : '';
+  $('#use-local').dataset.logo = brand || '';
+  $('#use-local').setAttribute('aria-label', info.label);
+  $('#use-local span').textContent = brand
+    ? ''
+    : info.label === 'Pago en efectivo'
+      ? 'Efectivo'
+      : info.label;
   $('#local-payment legend').textContent = info.label;
   $('#local-hint').textContent = info.hint;
   $('#doc-type').replaceChildren(...info.docs.map((d) => new Option(d, d)));

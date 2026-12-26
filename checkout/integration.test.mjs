@@ -13,6 +13,7 @@ test('Pagamento internacional, recuperação, entrega e reembolso com serviços 
     CHECKOUT_DB: ':memory:',
     PAGOU_LIVE_COUNTRIES: 'PT,US,GB,MX,CL',
     PAGOU_VOUCHER_COUNTRIES: 'MX',
+    HOTMART_METHODS: 'MX:oxxo,PT:paypal',
     PAGOU_LIVE_PUBLIC_KEY: 'pk_live_example',
     PAGOU_LIVE_TOKEN: randomUUID(),
     PAGOU_LIVE_WEBHOOK_TOKEN: hook,
@@ -123,6 +124,9 @@ test('Pagamento internacional, recuperação, entrega e reembolso com serviços 
   assert.equal(config.includes(process.env.PAGOU_LIVE_TOKEN), false);
   const parsed = JSON.parse(config);
   assert.equal(parsed.catalog.find((c) => c.country === 'CL').local, null);
+  assert.deepEqual(parsed.catalog.find((c) => c.country === 'MX').brands, ['oxxo']);
+  assert.deepEqual(parsed.catalog.find((c) => c.country === 'PT').brands, ['paypal']);
+  assert.deepEqual(parsed.catalog.find((c) => c.country === 'US').brands, []);
   assert.equal(parsed.catalog.find((c) => c.country === 'MX').local.label, 'SPEI');
   assert.match(
     parsed.hotmart,

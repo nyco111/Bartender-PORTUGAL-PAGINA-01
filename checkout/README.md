@@ -45,7 +45,11 @@ Em produção, PAGOU_LIVE_COUNTRIES ativa países para cartão. Configure PAGOU_
 
 Os montantes usam duas casas decimais na API de vouchers, incluindo CLP. O servidor confere base_amount quando há conversão. Uma referência emitida continua pendente. A janela consulta a mesma transação e mostra os dados recebidos pelo servidor, incluindo instruções tardias. A referência da encomenda fica na sessão do separador. Não volte a pagar sem confirmar o estado. A consulta ao banco ou a autorização de um pagamento pode abrir uma página externa. Configure as notificações de pagamento e reembolso para garantir o acesso após a confirmação.
 
-“Mais formas de pagamento” e “Outro país” reutilizam a oferta Hotmart dentro da janela em produção. A Hotmart controla as opções e o preço final desse fluxo, independentemente do seletor da Pagou.ai. OXXO, PayPal e carteiras não são garantidos por este módulo. A prévia e o sandbox nunca carregam o checkout real da Hotmart.
+O seletor apresenta diretamente os métodos de pagamento de cada país. Na [prévia da Colômbia](http://localhost:51793/?country=CO#pagamento), o cartão e o PSE ilustram os fluxos da Pagou.ai. Efecty, Nequi e Addi ilustram a escolha de um método na Hotmart. O ambiente de testes não inicia sessões de pagamento reais.
+
+Na produção a lista adicional começa vazia. Configure HOTMART_METHODS apenas com métodos verificados para a oferta em cada país. Por exemplo, `CO:efecty,CO:nequi,CO:addi,PT:paypal,MX:oxxo`. Os nomes e países permitidos estão em brandLists no servidor. A opção escolhida abre a oferta dentro da janela e indica o método a confirmar no formulário da Hotmart. Os parâmetros públicos de pré-preenchimento não garantem a seleção automática desses métodos. A Hotmart determina a disponibilidade, o preço e a entrega nessa rota. O seletor de país mantém “Outro país” para mercados fora do catálogo.
+
+Os ícones de cartão, notas, banco e carteira são SVG próprios. Marcas de pagamento obtidas nos sites da [Nequi](https://www.nequi.com.co), [Addi](https://co.addi.com), [Worldvectorlogo](https://worldvectorlogo.com/logo/efecty) e na biblioteca de logótipos de pagamento [Jumpseller](https://assets.jumpseller.com/public/payment-logos/paypal.svg).
 
 ## Verificação antes de aceitar pagamentos
 

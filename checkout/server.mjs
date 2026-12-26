@@ -33,7 +33,38 @@ const regional = live
   : Object.keys(vouchers);
 if (regional.some((c) => !enabled.includes(c) || !Object.hasOwn(vouchers, c)))
   throw Error('Mercado de pagamento local inválido');
-const catalog = enabled.map((c) => ({ ...market(c), local: option(c, regional, live ? env : {}) }));
+const brandLists = {
+  CO: ['efecty', 'nequi', 'addi'],
+  MX: ['oxxo', 'paypal'],
+  PT: ['multibanco', 'mbway', 'paypal'],
+  DE: ['paypal'],
+  IT: ['paypal'],
+  FR: ['paypal'],
+  ES: ['paypal'],
+  GB: ['paypal'],
+  US: ['paypal'],
+  PE: ['paypal'],
+  CL: ['paypal'],
+  UY: ['paypal'],
+  CR: ['paypal'],
+  AR: ['paypal'],
+};
+const activeBrands = new Set(
+  (env.HOTMART_METHODS || '')
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean),
+);
+for (const key of activeBrands) {
+  const [country, name] = key.split(':');
+  if (!brandLists[country]?.includes(name) || key !== country + ':' + name)
+    throw Error('Método Hotmart desconhecido');
+}
+const catalog = enabled.map((c) => ({
+  ...market(c),
+  local: option(c, regional, preview ? { PAGOU_CO_ROUTE: 'pse', PAGOU_AR_ROUTE: 'mercadopago' } : env),
+  brands: brandLists[c].filter((name) => preview || (live && activeBrands.has(c + ':' + name))),
+}));
 const instructionsCache = new Map();
 function cacheInstructions(ref, order, payment) {
   if (!order || order.method !== 'voucher') return {};

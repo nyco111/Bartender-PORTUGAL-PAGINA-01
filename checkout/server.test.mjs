@@ -172,6 +172,27 @@ test('A prévia não usa URLs de cobrança nem permite pagar', async (t) => {
   const page = (await request('/'))[1];
   assert.equal(page.match(/class="offer__checkout" href="#pagamento"/g).length, 2);
   assert.doesNotMatch(page, /pay\.hotmart\.com|checkout\.pagou\.ai/);
+  const config = JSON.parse((await request('/api/config'))[1]);
+  assert.equal(config.hotmart, undefined);
+  assert.doesNotMatch(page, /more-methods/);
+  const co = config.catalog.find((c) => c.country === 'CO');
+  assert.equal(co.local.label, 'PSE');
+  assert.deepEqual(co.brands, ['efecty', 'nequi', 'addi']);
+  for (const name of new Set([
+    'card',
+    'cash',
+    'bank',
+    'wallet',
+    'pse',
+    'mercadopago',
+    'webpay',
+    ...config.catalog.flatMap((c) => c.brands),
+  ])) {
+    const [status, svg] = await request('/assets/pay-' + name + '.svg');
+    assert.equal(status, 200);
+    assert.match(svg, /<svg /);
+    assert.doesNotMatch(svg, /<script|<image|<foreignObject|onload=|href="[^#]/i);
+  }
   const ref = randomUUID(),
     country = 'PT';
   assert.equal((await request('/api/pagar', { ref, country }))[0], 404);

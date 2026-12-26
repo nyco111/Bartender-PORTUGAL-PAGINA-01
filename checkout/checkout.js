@@ -1,4 +1,4 @@
-import { alternative, renderLocal, displayVoucher } from './local.js';
+import { closeAlternative, alternative, renderLocal, displayVoucher } from './local.js';
 let local = false,
   checking = false,
   poll;
@@ -154,6 +154,7 @@ function renderFields() {
     }),
   );
 }
+let openOther;
 function render(selected) {
   market = selected;
   local = Boolean(market.local && pending && read(orderKey + '-method') === 'voucher');
@@ -189,7 +190,7 @@ function render(selected) {
   $('#exemplo')
     .querySelectorAll('small')
     .forEach((n, i) => (n.textContent = t.labels[i]));
-  alternative(market.locale, config, mail);
+  openOther = alternative(market, config, mail, showMethod);
   renderLocal(market, preview, live, local);
   apple.ariaLabel = t.demoPay + ' · Apple Pay · ' + price;
   mail.placeholder = live ? 'email@…' : 'test@example.com';
@@ -207,7 +208,7 @@ function render(selected) {
 function showMethod() {
   $('#expresso').hidden = !preview || !!market.local;
   $('#exemplo').hidden = !preview || local;
-  $('.cartao').hidden = preview || local || !!market.local;
+  $('.cartao').hidden = preview || local || !$('#methods').hidden;
   billing.hidden = local;
   for (const input of billing.querySelectorAll('input')) input.disabled = local;
   $('#elemento').hidden = local;
@@ -216,7 +217,12 @@ function showMethod() {
   $('#use-card').setAttribute('aria-pressed', String(!local));
 }
 function switchMethod(value) {
-  if (busy || pending || !market.local || value === local) return;
+  if (busy || pending || (value && !market.local)) return;
+  closeAlternative();
+  if (value === local) {
+    showMethod();
+    return;
+  }
   const from = $(value ? '#bill-name' : '#local-name'),
     to = $(value ? '#local-name' : '#bill-name');
   if (!preview && from.value) to.value = from.value;
@@ -236,8 +242,7 @@ function state() {
   country.disabled = busy;
   for (const field of form.querySelectorAll('input'))
     field.readOnly = busy || (preview && $('#local-payment').contains(field));
-  for (const node of form.querySelectorAll('#methods button,#more-methods,#doc-type'))
-    node.disabled = busy;
+  for (const node of form.querySelectorAll('#methods button,#doc-type')) node.disabled = busy;
   pay.disabled = busy || (!local && (!ready || (!preview && !valid)));
   apple.disabled = busy || !preview || !ready || !!market.local;
   pay.textContent = busy ? t.wait : (preview ? t.demoPay : live ? t.pay : t.testPay) + ' · ' + price;
@@ -333,7 +338,7 @@ country.onchange = () => {
   }
   if (country.value === 'other') {
     country.value = market.country;
-    $('#more-methods').click();
+    openOther();
     return;
   }
   remember(countryKey, country.value);
@@ -545,7 +550,7 @@ $('#voltar').onclick = () => {
 };
 form.onsubmit = async (event) => {
   event.preventDefault();
-  if (busy || pay.disabled || pending) return;
+  if (busy || pay.disabled || pending || !$('#other-checkout').hidden) return;
   const wallet = event.submitter === apple;
   if (wallet && market.local) return;
   if (wallet && !preview) return;
