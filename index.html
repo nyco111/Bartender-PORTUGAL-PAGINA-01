@@ -824,11 +824,46 @@
     }
     #pagamento header button:hover { color: #952719; }
     #pagamento header button:focus-visible { outline: 2px solid var(--heading-brown); outline-offset: -7px; }
+    #pagamento[data-formulario] {
+      --espaco-inferior: max(6px, env(safe-area-inset-bottom, 0px));
+      height: min(94vh, calc(var(--altura, 100vh) - 16px));
+      overflow-anchor: none; scroll-snap-type: y proximity;
+    }
+    [data-formulario] .kit-entrega {
+      width: min(100%, 480px, 54vh); margin-inline: auto;
+      max-width: max(100px, 85dvh - 200px);
+    }
     #hotmart-checkout:not(:empty) {
-      margin: 0 clamp(4px, 1.5vw, 12px) 10px; background: white;
+      margin: 0 clamp(4px, 1.5vw, 12px) var(--espaco-inferior, 10px);
+      background: white;
       border-radius: 15px; box-shadow: 0 2px 12px #743b131a;
     }
     #hotmart-checkout iframe { display: block; width: 100%; border-radius: inherit; }
+    /* A Hotmart fixa a barra de compra ao fundo do iframe e envia a altura
+       de todo o documento. Limitar o iframe à janela mantém a barra à vista. */
+    [data-formulario] #hotmart-checkout {
+      height: calc(100% - var(--barra, 49px) - var(--espaco-inferior));
+      scroll-snap-align: end; scroll-margin-bottom: var(--espaco-inferior);
+    }
+    [data-formulario] #hotmart-checkout iframe {
+      width: calc(100% / var(--escala, 1)) !important;
+      height: calc(var(--visivel, 100%) / var(--escala, 1)) !important;
+      transform-origin: top left; transform: scale(var(--escala, 1));
+      min-width: 0 !important; min-height: 0 !important;
+    }
+    @media (max-width: 600px) {
+      #pagamento[data-formulario] { width: 100vw; max-width: 100vw; }
+      #pagamento[data-formulario] #hotmart-checkout { margin-inline: 0; }
+    }
+    @media (min-width: 360px) and (max-width: 859px) {
+      [data-formulario] #hotmart-checkout iframe { --escala: 1.1; }
+    }
+    @media (min-width: 390px) and (max-width: 859px) {
+      [data-formulario] #hotmart-checkout iframe { --escala: 1.18; }
+    }
+    @media (min-width: 860px) {
+      #pagamento[data-formulario] { width: 832px; }
+    }
     #pagamento[data-email] .kit-entrega,
     #pagamento:not([data-email]) .kit-banner { display: none; }
     .kit-entrega { position: relative; margin: 0 0 10px; opacity: 0; }
@@ -1604,12 +1639,30 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       const status = dialog.querySelector('[role="status"]');
       const form = dialog.querySelector('#email-acesso');
       const banner = dialog.querySelector('.kit-entrega');
+      const painel = dialog.querySelector('#hotmart-checkout');
+      const cabecalho = dialog.querySelector('header');
       const campo = form.querySelector('input');
       const viewport = window.visualViewport;
       const toque = matchMedia('(any-pointer: coarse)');
       const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
       let biblioteca, observador;
       let preparado = false;
+
+      function ajustarFormulario() {
+        if (!dialog.open || !dialog.hasAttribute('data-formulario')) return;
+        const barra = cabecalho.offsetHeight;
+        dialog.style.setProperty('--barra', barra + 'px');
+        const altura = painel.clientHeight;
+        if (!altura) return;
+        const acima = Math.max(0, painel.offsetTop - barra - dialog.scrollTop);
+        // A reserva de espaço deixa o banner deslizar para fora sem deslocar o botão.
+        painel.style.setProperty('--visivel', Math.min(altura, Math.max(110, altura - acima)) + 'px');
+      }
+      dialog.addEventListener('scroll', ajustarFormulario, { passive: true });
+      if ('ResizeObserver' in window) {
+        const tamanho = new ResizeObserver(ajustarFormulario);
+        [dialog, banner, cabecalho, status].forEach(el => tamanho.observe(el));
+      }
 
       function ajustarJanela() {
         if (dialog.hasAttribute('data-saida')) return;
@@ -1621,6 +1674,10 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         dialog.style.setProperty('--altura', util + 'px');
         dialog.toggleAttribute('data-compacto', util < 500);
         dialog.toggleAttribute('data-minimo', util < 310);
+        if (teclado && dialog.open && dialog.hasAttribute('data-formulario')) {
+          dialog.scrollTop = dialog.scrollHeight;
+        }
+        ajustarFormulario();
       }
 
       function fecharJanela(event) {
@@ -1714,6 +1771,7 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         }, 10000);
         function fail() {
           clearTimeout(timeout);
+          dialog.removeAttribute('data-formulario');
           status.hidden = false;
           status.textContent = 'Não foi possível carregar o pagamento. Seleciona «Abrir na Hotmart» para continuar.';
         }
@@ -1723,17 +1781,20 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
             offer,
             locale: 'pt',
             prefilledInfo: { email },
-            onLoad() { clearTimeout(timeout); status.hidden = true; },
+            onLoad() { clearTimeout(timeout); status.hidden = true; ajustarFormulario(); },
             onLoadDataError: fail
           });
           checkout.mount('#hotmart-checkout');
           dialog.querySelector('iframe').title = 'Pagamento seguro na Hotmart';
+          dialog.setAttribute('data-formulario', '');
+          ajustarFormulario();
         }).catch(fail);
       });
       links.forEach(link => link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.href !== url.href) return;
         ajustarJanela();
         dialog.showModal();
+        ajustarFormulario();
         event.preventDefault();
         window.addEventListener('resize', ajustarJanela);
         viewport?.addEventListener('resize', ajustarJanela);
