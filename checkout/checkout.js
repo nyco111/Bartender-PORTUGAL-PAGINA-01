@@ -160,6 +160,9 @@ function render(selected) {
   local = Boolean(market.local && pending && read(orderKey + '-method') === 'voucher');
   t = words[market.locale.slice(0, 2)];
   country.value = market.country;
+  const flag = $('#country-flag');
+  flag.src = country.selectedOptions[0].dataset.flag;
+  flag.hidden = false;
   country.options[country.options.length - 1].textContent =
     {
       pt: 'Outro país',
@@ -184,7 +187,8 @@ function render(selected) {
   for (const [id, label] of Object.entries(copy)) $('#' + id).textContent = label;
   $('#sair').ariaLabel = t.close;
   country.ariaLabel = t.country;
-  $('#billing summary').textContent = t.billing;
+  $('#billing legend').textContent = t.billing;
+  $('#billing p').textContent = t.authHint;
   $('.cartao strong').textContent = t.card;
   $('.separador').textContent = t.or;
   $('#exemplo')
@@ -199,7 +203,7 @@ function render(selected) {
     mail.pattern = String.raw`[a-zA-Z0-9._+\-]+@example\.com`;
     if (!mail.value) mail.value = 'test@example.com';
   }
-  renderFields();
+  $('.fields').replaceChildren();
   showMethod();
   statusBox.textContent = '';
   retry.hidden = true;
@@ -209,8 +213,7 @@ function showMethod() {
   $('#expresso').hidden = !preview || !!market.local;
   $('#exemplo').hidden = !preview || local;
   $('.cartao').hidden = preview || local || !$('#methods').hidden;
-  billing.hidden = local;
-  for (const input of billing.querySelectorAll('input')) input.disabled = local;
+  billing.hidden = billing.disabled = true;
   $('#elemento').hidden = local;
   $('#local-payment').hidden = $('#local-payment').disabled = !local;
   $('#use-local').setAttribute('aria-pressed', String(local));
@@ -225,7 +228,7 @@ function switchMethod(value) {
   }
   const from = $(value ? '#bill-name' : '#local-name'),
     to = $(value ? '#local-name' : '#bill-name');
-  if (!preview && from.value) to.value = from.value;
+  if (!preview && from?.value && to) to.value = from.value;
   local = value;
   showMethod();
   statusBox.textContent = '';
@@ -246,6 +249,7 @@ function state() {
   pay.disabled = busy || (!local && (!ready || (!preview && !valid)));
   apple.disabled = busy || !preview || !ready || !!market.local;
   pay.textContent = busy ? t.wait : (preview ? t.demoPay : live ? t.pay : t.testPay) + ' · ' + price;
+  if (!busy && !preview && !local && billing.disabled) pay.textContent = t.next + ' · ' + price;
   if (local && !busy)
     pay.textContent = (preview ? 'Simular' : live ? market.local.action : 'Probar') + ' · ' + price;
   form.setAttribute('aria-busy', String(busy));
@@ -351,11 +355,13 @@ async function init() {
   preview = config.mode === 'preview';
   live = config.mode === 'production';
   orderKey = 'pagou-pending-' + config.mode;
-  billing.open = live;
   if (!preview) pending = read(orderKey);
   for (const m of config.catalog) {
     const name = new Intl.DisplayNames([m.locale], { type: 'region' }).of(m.country);
-    country.add(new Option(name, m.country));
+    const option = new Option(name, m.country);
+    option.dataset.flag = '/assets/flag-' + m.country.toLowerCase() + '.svg';
+    option.style.setProperty('--flag', 'url("' + option.dataset.flag + '")');
+    country.add(option);
   }
   country.add(new Option('Hotmart', 'other'));
   const manual = byCode(read(countryKey));
@@ -390,13 +396,6 @@ for (const event of ['pointerdown', 'keydown', 'input'])
     },
     { once: true },
   );
-form.addEventListener(
-  'invalid',
-  (event) => {
-    if (billing.contains(event.target)) billing.open = true;
-  },
-  true,
-);
 function openPayment() {
   if (!dialog.open) dialog.showModal();
   resize();
@@ -554,6 +553,18 @@ form.onsubmit = async (event) => {
   const wallet = event.submitter === apple;
   if (wallet && market.local) return;
   if (wallet && !preview) return;
+  // O 3DS usa o comprador enviado na criação da transação. Ainda não há cobrança nesta etapa.
+  if (!preview && !local && billing.disabled) {
+    if (!billing.querySelector('input')) {
+      renderFields();
+      if (market.local && $('#local-name').value) $('#bill-name').value = $('#local-name').value;
+    }
+    billing.hidden = billing.disabled = false;
+    state();
+    billing.scrollIntoView({ block: 'nearest' });
+    $('#bill-name').focus({ preventScroll: true });
+    return;
+  }
   const ref = crypto.randomUUID();
   const { amount, currency, country: code } = market;
   const buyerEmail = mail.value.trim();

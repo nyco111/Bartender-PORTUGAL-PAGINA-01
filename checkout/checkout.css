@@ -188,14 +188,6 @@ html:has(#pagamento[open]) {
   display: block;
   width: 100%;
 }
-#pagamento details {
-  margin: 9px 0 12px;
-}
-#pagamento summary {
-  cursor: pointer;
-  min-height: 25px;
-  line-height: 25px;
-}
 #pagamento .pagar {
   font: 700 16px/1.2 system-ui;
   letter-spacing: -0.025em;
@@ -310,12 +302,14 @@ html:has(#pagamento[open]) {
   max-width: 66%;
   color: #65330e;
 }
-.picker svg {
+#country-flag {
   position: absolute;
-  left: 9px;
+  left: 10px;
   pointer-events: none;
-  width: 17px;
-  height: 17px;
+  width: 24px;
+  height: 18px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #4823001c;
 }
 .picker:after {
   content: '';
@@ -338,9 +332,54 @@ html:has(#pagamento[open]) {
   border-radius: 20px;
   border: 1px solid #e6caad;
   font: 600 16px system-ui;
-  padding: 7px 30px 7px 33px;
+  padding: 7px 30px 7px 42px;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+/* Keep the native mobile picker. Add flags to the list where supported. */
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    #country, #country::picker(select) {
+      appearance: base-select;
+    }
+    #country::picker-icon {
+      display: none;
+    }
+    #country::picker(select) {
+      border: 1px solid #e6caad;
+      border-radius: 14px;
+      background: #fffaf4;
+      color: #542b10;
+      max-height: 45dvh;
+      box-shadow: 0 8px 22px #43210626;
+      padding: 4px;
+    }
+    #country option {
+      font: 500 15px system-ui;
+      border-radius: 9px;
+      padding: 8px;
+      gap: 9px;
+    }
+    #country option[data-flag]::before {
+      content: '';
+      width: 20px;
+      height: 15px;
+      background: var(--flag) center / cover;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px #4823001c;
+    }
+    #country option::checkmark {
+      order: 1;
+      margin-left: auto;
+    }
+    #country option:hover, #country option:focus-visible {
+      background: #fce6d2;
+    }
+    #country option:checked {
+      color: #10662b;
+      background: #e5f5e9;
+    }
+  }
 }
 .total {
   gap: 5px;
@@ -375,26 +414,19 @@ html:has(#pagamento[open]) {
   margin: 5px 0 9px;
 }
 #pagamento #billing {
-  margin: 0 0 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 15px 0 6px;
 }
-#billing summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 600;
-  font-size: 13px;
-  line-height: 1.2;
-  min-height: 32px;
+#billing legend {
+  padding: 0;
+  font: 700 16px/1.3 system-ui;
 }
-#billing summary::-webkit-details-marker {
-  display: none;
-}
-#billing summary:after {
-  content: '+';
-  font: 20px/1 system-ui;
-}
-#billing[open] summary:after {
-  content: '−';
+#billing p {
+  margin: 4px 0 12px;
+  font: 13px/1.4 system-ui;
+  color: #6d5141;
 }
 .fields {
   display: grid;
@@ -464,11 +496,12 @@ html:has(#pagamento[open]) {
     font-size: 12px;
   }
   #country {
-    padding-left: 9px;
+    padding-left: 36px;
     padding-right: 23px;
   }
-  .picker svg {
-    display: none;
+  #country-flag {
+    width: 20px;
+    height: 15px;
   }
   #total {
     font-size: 21px;
@@ -493,9 +526,6 @@ html:has(#pagamento[open]) {
   }
   #pagamento .separador {
     margin: 7px 0;
-  }
-  #pagamento #billing summary {
-    min-height: 28px;
   }
   #pagamento #ambiente {
     margin-bottom: 6px;
@@ -947,11 +977,12 @@ html:has(#pagamento[open]) {
     max-width: 50%;
   }
   .long-price #country {
-    padding-left: 9px;
+    padding-left: 36px;
     padding-right: 22px;
   }
-  .long-price svg {
-    display: none;
+  .long-price #country-flag {
+    width: 20px;
+    height: 15px;
   }
 }
 @media (max-width: 365px) {
@@ -1094,8 +1125,5 @@ html:has(#pagamento[open]) {
   }
   #pagamento #exemplo {
     margin-bottom: 5px;
-  }
-  #pagamento #billing summary {
-    min-height: 25px;
   }
 }

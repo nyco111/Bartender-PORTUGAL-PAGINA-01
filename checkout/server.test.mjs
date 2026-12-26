@@ -175,6 +175,14 @@ test('A prévia não usa URLs de cobrança nem permite pagar', async (t) => {
   const config = JSON.parse((await request('/api/config'))[1]);
   assert.equal(config.hotmart, undefined);
   assert.doesNotMatch(page, /more-methods/);
+  assert.match(page, /<img id="country-flag" alt=""/);
+  assert.match(page, /<fieldset id="billing" hidden disabled>/);
+  for (const {country} of config.catalog) {
+    const [status, svg] = await request('/assets/flag-' + country.toLowerCase() + '.svg');
+    assert.equal(status, 200, country);
+    assert.match(svg, /<svg /);
+    assert.doesNotMatch(svg, /<script|<image|<foreignObject|onload=|href="[^#]/i);
+  }
   const co = config.catalog.find((c) => c.country === 'CO');
   assert.equal(co.local.label, 'PSE');
   assert.deepEqual(co.brands, ['efecty', 'nequi', 'addi']);

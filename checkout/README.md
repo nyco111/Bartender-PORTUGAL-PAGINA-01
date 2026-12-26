@@ -29,6 +29,10 @@ A prévia envia apenas a referência e o país ao simulador local. Use apenas da
 
 ## Métodos locais
 
+As bandeiras são ficheiros locais de [flag-icons 7.10.0](https://github.com/lipis/flag-icons), com [licença MIT](../assets/flag-icons-LICENSE.txt). O seletor nativo em dispositivos móveis mantém a bandeira ao lado do país selecionado.
+
+Na prévia e nos pagamentos locais, o formulário próprio não pede morada. Em sandbox e produção, o cartão começa apenas com o e-mail e o elemento seguro da Pagou.ai. «Continuar» abre os dados de faturação antes de criar a transação. O [guia de autenticação](https://developer.pagou.ai/frontend/payment-element/three-d-secure) pede os dados do comprador nesse momento, antes de se saber se o banco apresentará um desafio. Só o botão final inicia o pagamento. A Hotmart gere os campos do seu próprio formulário.
+
 A opção de cartão usa o Payment Element. A segunda opção usa [pagamentos locais da Pagou.ai](https://developer.pagou.ai/payments/vouchers/accept-payments) com method=voucher, sem token de cartão. Na [prévia do México](http://localhost:51793/?country=MX#pagamento) escolha SPEI e simule a geração de uma referência sem valor. No formulário de teste local, os documentos são fictícios e nunca saem do navegador.
 
 | País | Opção local | Documentos da API |

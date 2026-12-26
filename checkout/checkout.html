@@ -8,7 +8,7 @@
     <form id="dados" method="dialog">
       <div class="market">
         <div class="picker">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+          <img id="country-flag" alt="" width="24" height="18" hidden>
           <select id="country" aria-label="País"></select>
         </div>
         <div class="total"><span id="iso"></span> <strong id="total"></strong></div>
@@ -35,12 +35,13 @@
           <label>Número de documento<input id="doc-number" required minlength="4" maxlength="30" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>
         </div>
       </fieldset>
-      <details id="billing">
-        <summary></summary>
-        <div class="fields"></div>
-      </details>
       <div class="cartao" hidden><strong></strong></div>
       <div id="elemento"></div>
+      <fieldset id="billing" hidden disabled>
+        <legend></legend>
+        <p></p>
+        <div class="fields"></div>
+      </fieldset>
       <div id="exemplo" hidden>
         <div><small></small>Alex Test</div>
         <div><small></small>•••• &nbsp; •••• &nbsp; •••• &nbsp; 0004 <b>VISA</b></div>
