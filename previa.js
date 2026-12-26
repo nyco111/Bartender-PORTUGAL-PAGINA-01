@@ -7,7 +7,7 @@
   const scroll = find('.kit-scroll');
   const pay = find('.kit-pay');
   const back = find('.kit-back');
-  const totalRow = find('.kit-bottom .kit-total');
+  const totalRow = find('.kit-bottom');
   const base = 1999;
   const euros = cents => (cents / 100).toFixed(2).replace('.', ',') + ' €';
   let lastScroll = 0;
@@ -111,8 +111,9 @@
     if (focus.matches('.test-fields input, .kit-email')) {
       const field = focus.getBoundingClientRect();
       const box = scroll.getBoundingClientRect();
-      if (field.bottom > box.bottom - 12 || field.top < box.top + 24)
-        scroll.scrollTop += field.top - box.top - (box.height - field.height) / 2;
+      const bottom = Math.min(box.bottom, totalRow.getBoundingClientRect().top);
+      if (field.bottom > bottom - 12 || field.top < box.top + 24)
+        scroll.scrollTop += field.top - box.top - (bottom - box.top - field.height) / 2;
     }
   }
   window.visualViewport?.addEventListener('resize', fitKeyboard);
@@ -141,9 +142,7 @@
     scroll.scrollTop = 0;
     find('.kit-review h2').focus({ preventScroll: true });
   }
-  modal.querySelectorAll('[data-method]').forEach(button => {
-    button.addEventListener('click', () => showSummary(button));
-  });
+  pay.addEventListener('click', () => showSummary(pay));
 
   function showCart() {
     review.hidden = back.hidden = true;

@@ -770,7 +770,7 @@
     main picture.responsive-art { display: contents; }
 
   </style>
-  <link rel="stylesheet" href="previa.css?v=2">
+  <link rel="stylesheet" href="previa.css?v=3">
 </head>
 <body>
   <main aria-label="Apresentação do Kit Completo Bartender de Respeito">
@@ -1354,12 +1354,11 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
           <button type="button" aria-pressed="false" data-option="Multibanco"><img src="assets/pay-multibanco.svg" alt="Multibanco"></button>
           <button type="button" aria-pressed="false" data-option="MB WAY"><img src="assets/pay-mbway.svg" alt="MB WAY"></button>
           <button type="button" aria-pressed="false" data-option="PayPal"><img src="assets/pay-paypal.svg" alt="PayPal"></button>
+          <button type="button" aria-pressed="false" data-option="Apple Pay" class="kit-apple">Apple Pay</button>
         </div>
         <label class="email-title" for="demo-email">Onde queres receber o kit?</label>
         <input id="demo-email" class="kit-email" type="email" autocomplete="off" spellcheck="false" maxlength="100" value="teste@example.com" placeholder="teste@example.com" required>
         <div class="pay-panel" data-panel="Cartão">
-          <button class="kit-apple" type="button" data-method="Apple Pay" aria-label="Simular com Apple Pay">Apple Pay</button>
-          <div class="or-card">ou pagar com cartão</div>
           <fieldset class="test-fields">
             <legend>Cartão de teste</legend>
             <label>Nome no cartão
@@ -1380,6 +1379,10 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
             <small>Usa apenas os dados fictícios.</small>
             <button type="button" class="reset-demo">Repor dados de teste</button>
           </div>
+        </div>
+        <div class="pay-panel alternative" data-panel="Apple Pay" hidden>
+          <b>Pagamento com Apple Pay</b>
+          <p>Podes escolher os extras abaixo. No fim, simula o pagamento sem usar um cartão real.</p>
         </div>
         <div class="pay-panel alternative" data-panel="Multibanco" hidden>
           <b>Pagamento por Multibanco</b>
@@ -1462,13 +1465,15 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
         <div class="kit-total"><b>Total</b><strong></strong></div>
         <p>Esta demonstração não cobra qualquer valor, não envia e-mails nem dá acesso ao kit.</p>
       </section>
-    </div>
-    <div class="kit-bottom">
-      <div class="kit-total" aria-live="polite" aria-atomic="true"><b>Total · Só o kit</b><button type="button" class="jump">Ver extras ↓</button><strong>19,99 €</strong></div>
-      <button class="kit-pay" type="button" data-method="Cartão">Simular com cartão · 19,99 €</button>
-      <button class="kit-back" type="button" hidden>Voltar à seleção</button>
+      <div class="kit-bottom">
+        <div class="kit-total" aria-live="polite" aria-atomic="true"><b>Total · Só o kit</b><button type="button" class="jump">Ver extras ↓</button><strong>19,99 €</strong></div>
+      </div>
+      <div class="kit-actions">
+        <button class="kit-pay" type="button" data-method="Cartão">Simular com cartão · 19,99 €</button>
+        <button class="kit-back" type="button" hidden>Voltar à seleção</button>
+      </div>
     </div>
   </dialog>
-  <script src="previa.js?v=2"></script>
+  <script src="previa.js?v=3"></script>
 </body>
 </html>

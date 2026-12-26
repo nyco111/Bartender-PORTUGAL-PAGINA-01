@@ -89,9 +89,12 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .extra-action input { accent-color: #137a38; width: 18px; height: 18px; margin: 0; cursor: pointer; }
 .extra-action strong { margin-left: auto; color: #146833; font-weight: 800; font-size: 15px; white-space: nowrap; }
 .kit-total { margin: 8px 0; }
-#pagamento .kit-apple { margin-bottom: 8px; background: #050505; color: white; border-radius: 9px; width: 100%; height: 44px; font-size: 17px; }
-.kit-bottom { border-top: 1px solid #edcfb0; padding: 10px 5% max(15px, env(safe-area-inset-bottom)); }
-#pagamento .kit-bottom > button {
+.kit-bottom {
+  position: sticky; bottom: 0; z-index: 1;
+  border-top: 1px solid #edcfb0; background: #fff9f2; padding: 8px 5%;
+}
+.kit-actions { padding: 0 5% max(15px, env(safe-area-inset-bottom)); }
+#pagamento .kit-actions > button {
   width: 100%; background: linear-gradient(#329144,#096727); border-radius: 25px;
   color: white; min-height: 46px; box-shadow: 0 4px 9px #12522025;
 }
@@ -209,11 +212,9 @@ html:has(#pagamento[open]) { overflow: hidden; }
   .kit-header { padding-block: 7px; }
   .kit-header h2 { font-size: 20px; }
   .kit-header img { max-width: 110px; margin-right: 14px; }
-  .kit-bottom { padding-block: 8px; }
 }
 
-.kit-bottom .kit-total { margin: 0 0 7px; }
-.kit-total[hidden] { display: none; }
+.kit-bottom .kit-total { margin: 0; }
 .art[data-id="PT-BEBIDAS"] img {
   clip-path:polygon(12.05% 3.13%,88.84% 3.13%,89.73% 4.46%,89.73% 95.09%,88.84% 96.43%,12.05% 96.43%,
     11.36% 96.21%,11.36% 95.76%,11.36% 95.31%,11.36% 94.87%,11.36% 94.42%,11.36% 93.97%,
@@ -312,8 +313,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
   inset-block-start: calc(var(--visible-top, 0px) + var(--visible-height, 100dvh) / 2);
   translate: 0 -50%;
 }
-.kit-scroll { scroll-padding-block: 44px 18px; }
-.kit-bottom { flex-shrink: 0; }
+.kit-scroll { scroll-padding-block: 44px 60px; }
 .pay-options button { isolation: isolate; }
 .pay-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 10px 0 12px; }
 #pagamento .pay-options button {
@@ -336,13 +336,14 @@ html:has(#pagamento[open]) { overflow: hidden; }
   border-radius: 50%; color: white; font-size: 12px;
   background: #138342; border: 2px solid #fff9f2;
 }
+#pagamento .pay-options .kit-apple {
+  grid-column: 1 / -1; background: #050505; color: white; font-size: 17px;
+}
 .email-title { display: block; margin-bottom: 5px; font-weight: 700; }
 .kit-email { width: 100%; min-height: 42px; font: inherit; color: inherit; }
 .pay-panel { margin-top: 10px; }
 .alternative { padding: 12px; border: 1px solid #e3c8b2; border-radius: 12px; background: #fff; }
 .alternative p { font-size: 13px; line-height: 1.4; margin: 5px 0 0; }
-.or-card { display: flex; align-items:center; gap:10px; color:#73513a; font-size:12px; margin:1px 0 8px; }
-.or-card::before, .or-card::after { content:""; height:1px; background:#e4c4ab; flex:1; }
 .test-fields { display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin:0; padding:0; border:0; min-width:0; }
 .test-fields legend { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); }
 .test-fields label {
@@ -365,7 +366,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .test-fields input, .kit-email { font-size:16px; }
   #pagamento { width:min(96vw,464px); }
-  .kit-content { padding-inline:4%; }
+  .kit-content, .kit-actions, .kit-bottom { padding-inline:4%; }
 }
 @media (max-width: 345px) {
   .test-fields label { padding-inline:6px; font-size:10px; }
@@ -373,7 +374,6 @@ html:has(#pagamento[open]) { overflow: hidden; }
 }
 @media (max-height: 490px) {
   .kit-bottom { padding: 5px 4%; }
-  .kit-bottom .kit-total { margin-bottom:3px; }
 }
 
 #pagamento .jump {
@@ -391,10 +391,4 @@ html:has(#pagamento[open]) { overflow: hidden; }
 @media(max-width:360px) {
   .kit-bottom .kit-total b, #pagamento .jump { font-size: 11px; }
   .kit-bottom .kit-total strong { font-size: 19px; }
-}
-@media(max-height:400px) {
-  .kit-bottom { display: flex; align-items: center; gap: 8px; }
-  .kit-bottom .kit-total { margin: 0; }
-  .kit-bottom .kit-total b, .kit-bottom .kit-total strong { display: none; }
-  #pagamento .jump { white-space: nowrap; }
 }
