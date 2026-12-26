@@ -810,11 +810,13 @@
       border-radius: 15px; box-shadow: 0 2px 12px #743b131a;
     }
     #hotmart-checkout iframe { display: block; width: 100%; border-radius: inherit; }
-    #pagamento:not([data-email]) .kit-banner {
-      width: min(100%, 470px); margin-inline: auto; padding-block: 12px; min-height: 0;
-    }
-    #pagamento:not([data-email]) .kit-banner::after { display: none; }
-    #pagamento:not([data-email]) .kit-banner img { width: 44%; top: 50%; right: 5%; }
+    #pagamento[data-email] .kit-entrega,
+    #pagamento:not([data-email]) .kit-banner { display: none; }
+    .kit-entrega { position: relative; margin: 0 0 10px; opacity: 0; }
+    .kit-entrega.pronta { opacity: 1; }
+    .kit-entrega img { display: block; width: 100%; height: auto; }
+    /* O ficheiro 09 inclui um selo antigo. Usar a garantia da oferta no mesmo local. */
+    .kit-entrega .kit-selo { position: absolute; width: 16.8%; top: 15.85%; left: 37.95%; }
     .kit-banner {
       position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center;
       padding: 18px var(--pad); min-height: clamp(134px, 35vw, 163px);
@@ -883,9 +885,6 @@
       .kit-banner strong { font-size: clamp(18px, 5vw, 24px); margin: 2px 0; }
       .kit-banner br { display: none; }
       .kit-banner span, .kit-banner b, .kit-banner img { display: none; }
-      #pagamento:not([data-email]) .kit-banner { min-height: 84px; }
-      #pagamento:not([data-email]) .kit-banner br { display: inline; }
-      #pagamento:not([data-email]) .kit-banner img { display: block; width: 115px; right: var(--pad); }
       .kit-form { padding-block: 11px; }
       .kit-form small { font-size: 13px; margin: 4px 0 10px; }
       .kit-form button, .kit-email input { padding-block: 10px; min-height: 46px; }
@@ -1563,6 +1562,16 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         </footer>
       </div>
     </form>
+    <div class="kit-entrega">
+      <picture>
+        <source type="image/avif" srcset="assets/checkout-entrega-kit.avif">
+        <img src="assets/checkout-entrega-kit.webp" width="1211" height="1299" alt="Kit digital com 312 fichas ilustradas de cocktails, 4 bónus e acesso à app. Conclui o pagamento, recebe o acesso por e-mail e começa a usar o kit." loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source type="image/avif" srcset="assets/09-garanzia-480.avif?v=15">
+        <img class="kit-selo" src="assets/09-garanzia.webp?v=15" width="480" height="480" alt="Garantia de reembolso de 15 dias" loading="lazy">
+      </picture>
+    </div>
     <p role="status" hidden>A carregar o pagamento…</p>
     <div id="hotmart-checkout"></div>
   </dialog>
@@ -1587,6 +1596,13 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         status.hidden = false;
         dialog.scrollTop = 0;
         dialog.querySelector('header button').focus({ preventScroll: true });
+        // Apresentar a arte e o selo juntos, sem atrasar o formulário da Hotmart.
+        const banner = dialog.querySelector('.kit-entrega');
+        Promise.all(Array.from(banner.querySelectorAll('img'), img => {
+          img.loading = 'eager';
+          return img.decode();
+        })).then(() => banner.classList.add('pronta'))
+           .catch(() => { banner.hidden = true; });
         const script = document.createElement('script');
         const timeout = setTimeout(() => {
           status.textContent = 'Se o pagamento demorar, seleciona «Abrir na Hotmart».';
