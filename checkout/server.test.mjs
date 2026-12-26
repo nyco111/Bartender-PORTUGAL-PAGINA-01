@@ -1,0 +1,182 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHmac, randomUUID } from 'node:crypto';
+import { openOrders, authenticate } from './orders.mjs';
+import { server } from './server.mjs';
+import { market, transaction, markets } from './markets.mjs';
+
+test('Webhook exige assinatura, corpo original e timestamp recente', () => {
+  const key = randomUUID();
+  const raw = Buffer.from('{"id":"evento","valor":"19,99 €"}');
+  const now = Date.now(),
+    ts = String(Math.floor(now / 1000));
+  const sig = createHmac('sha256', key)
+    .update(ts + '.')
+    .update(raw)
+    .digest('hex');
+  const headers = { 'x-pagou-timestamp': ts, 'x-pagou-signature': 'sha256=' + sig };
+  assert.equal(authenticate(raw, headers, key, now), true);
+  assert.equal(authenticate(raw, {}, key, now), false);
+  assert.equal(authenticate(raw, headers, key, now + 301000), false);
+  assert.equal(authenticate(Buffer.from('outra mensagem'), headers, key, now), false);
+  assert.equal(authenticate(raw, headers, '', now), false);
+});
+
+test('Deduplicação de eventos, reembolso e confirmação atrasada', (t) => {
+  const orders = openOrders(':memory:');
+  t.after(() => orders.close());
+  const ref = randomUUID();
+  const tx = {
+    id: randomUUID(),
+    amount: 1999,
+    currency: 'EUR',
+    method: 'credit_card',
+    status: 'pending',
+  };
+  const notify = (status, overrides = {}) => ({
+    id: randomUUID(),
+    event: 'transaction',
+    data: { ...tx, correlation_id: ref, status, event_type: 'transaction.' + status, ...overrides },
+  });
+  const paid = notify('paid');
+  assert.equal(orders.reserve(ref), true);
+  assert.equal(orders.reserve(ref), false);
+  assert.equal(orders.receive(paid), 503);
+  assert.throws(() => orders.attach(ref, { ...tx, currency: 'USD' }));
+  orders.attach(ref, tx);
+  for (const wrong of [
+    { amount: 10 },
+    { currency: 'USD' },
+    { id: randomUUID() },
+    { method: 'pix' },
+    { status: 'pending' },
+  ]) {
+    assert.equal(orders.receive(notify('paid', wrong)), 422);
+  }
+  assert.equal(orders.get(ref).status, 'pending');
+  assert.equal(orders.receive(paid), 200);
+  assert.equal(orders.get(ref).status, 'paid');
+  assert.equal(orders.receive({ ...notify('refunded'), id: paid.id }), 200);
+  assert.equal(orders.get(ref).status, 'paid');
+  assert.equal(orders.receive(notify('refunded')), 200);
+  assert.equal(orders.receive(notify('paid')), 200);
+  assert.equal(orders.get(ref).status, 'refunded');
+});
+
+const order = (country) => ({
+  ref: randomUUID(),
+  country,
+  token: 'pgct_teste',
+  email: 'demo@example.com',
+  billing: {
+    name: 'Alex Test',
+    street: 'Test',
+    neighborhood: 'Central',
+    number: '1',
+    city: 'Town',
+    state: 'State',
+    zipCode: market(country).zip,
+    phone: '123456789',
+  },
+});
+test('Os sete mercados usam país, moeda, indicativo e montante do catálogo', () => {
+  const expected = {
+    PT: [1999, 'EUR'],
+    ES: [1900, 'EUR'],
+    IT: [1900, 'EUR'],
+    FR: [1900, 'EUR'],
+    DE: [1900, 'EUR'],
+    US: [1799, 'USD'],
+    GB: [1500, 'GBP'],
+  };
+  for (const country of Object.keys(expected)) {
+    const data = transaction({ ...order(country), currency: 'BAD', amount: 1 });
+    assert.deepEqual([data.amount, data.currency], expected[country]);
+    assert.equal(data.buyer.address.country, country);
+    assert.equal(data.products[0].price, data.amount);
+    assert.equal(data.buyer.phone, '+' + market(country).dial + '123456789');
+  }
+  const pt = order('PT');
+  for (const bad of [
+    { country: 'BR' },
+    { country: '__proto__' },
+    { token: 'x' },
+    { email: 'invalid' },
+    { billing: { ...pt.billing, zipCode: 'NY' } },
+  ])
+    assert.throws(() => transaction({ ...pt, ...bad }));
+});
+test('Moedas e totais não se misturam nas confirmações', (t) => {
+  const db = openOrders(':memory:');
+  t.after(() => db.close());
+  for (const c of Object.keys(markets)) {
+    const { amount, currency } = market(c);
+    const ref = randomUUID();
+    db.reserve(ref, c);
+    const data = {
+      id: randomUUID(),
+      amount,
+      currency,
+      method: 'credit_card',
+      status: 'pending',
+      correlation_id: ref,
+    };
+    assert.throws(() => db.attach(ref, { ...data, amount: amount - 1 }));
+    db.attach(ref, data);
+    const event = (status, extra) => ({
+      id: randomUUID(),
+      event: 'transaction',
+      data: { ...data, status, event_type: 'transaction.' + status, ...extra },
+    });
+    assert.equal(db.receive(event('paid', { currency: 'BRL' })), 422);
+    assert.equal(db.receive(event('captured')), 200);
+    assert.equal(db.get(ref).status, 'captured');
+    assert.equal(db.receive(event('chargedback')), 200);
+    db.receive(event('paid'));
+    assert.equal(db.get(ref).status, 'chargedback');
+  }
+});
+test('A prévia não usa URLs de cobrança nem permite pagar', async (t) => {
+  server.listen(0, '127.0.0.1');
+  await new Promise((done) => server.once('listening', done));
+  t.after(() => server.close());
+  const port = server.address().port;
+  const request = async (path, data, origin = 'http://localhost:51793') => {
+    const http = await import('node:http');
+    return new Promise((resolve, reject) => {
+      const r = http.request(
+        {
+          hostname: '127.0.0.1',
+          port,
+          path,
+          method: data ? 'POST' : 'GET',
+          headers: { host: 'localhost:51793', origin, 'content-type': 'application/json' },
+        },
+        (res) => {
+          let value = '';
+          res.on('data', (chunk) => (value += chunk));
+          res.on('end', () => resolve([res.statusCode, value]));
+        },
+      );
+      r.on('error', reject);
+      r.end(data && JSON.stringify(data));
+    });
+  };
+  const page = (await request('/'))[1];
+  assert.equal(page.match(/class="offer__checkout" href="#pagamento"/g).length, 2);
+  assert.doesNotMatch(page, /pay\.hotmart\.com|checkout\.pagou\.ai/);
+  const ref = randomUUID(),
+    country = 'PT';
+  assert.equal((await request('/api/pagar', { ref, country }))[0], 404);
+  assert.equal((await request('/api/simular', { ref }, 'https://example.org'))[0], 403);
+  assert.equal((await request('/api/simular', { ref, country, amount: 1 }))[0], 404);
+  assert.equal((await request('/api/simular', { ref, country: 'BR' }))[0], 400);
+  assert.equal((await request('/server.mjs'))[0], 404);
+  assert.deepEqual(JSON.parse((await request('/api/simular', { ref, country }))[1]), {
+    status: 'simulated',
+    country,
+    currency: 'EUR',
+    amount: 1999,
+    ref,
+  });
+});

@@ -1,0 +1,50 @@
+<dialog id="pagamento" aria-labelledby="kit">
+  <button id="sair" type="button" autofocus aria-label="Fechar">×</button>
+  <header>
+    <div><b id="bundle"></b><h2 id="kit"></h2><span id="bonus"></span></div>
+    <img src="/assets/08-offerta-cutout-480.avif" alt="" width="480" height="329">
+  </header>
+  <section>
+    <form id="dados" method="dialog">
+      <div class="market">
+        <div class="picker">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg>
+          <select id="country" aria-label="País"></select>
+        </div>
+        <div class="total"><span id="iso"></span> <strong id="total"></strong></div>
+      </div>
+      <p id="ambiente">A preparar o pagamento…</p>
+      <label for="mail" id="destination"></label>
+      <input type="email" id="mail" required maxlength="254" autocapitalize="none" spellcheck="false" autocomplete="email">
+      <div id="expresso" hidden>
+        <button id="apple" type="submit" aria-describedby="ambiente" disabled>
+          <span>Apple Pay</span>
+        </button>
+        <div class="separador"></div>
+      </div>
+      <details id="billing">
+        <summary></summary>
+        <div class="fields"></div>
+      </details>
+      <div class="cartao" hidden><strong></strong></div>
+      <div id="elemento"></div>
+      <div id="exemplo" hidden>
+        <div><small></small>Alex Test</div>
+        <div><small></small>•••• &nbsp; •••• &nbsp; •••• &nbsp; 0004 <b>VISA</b></div>
+        <div><small></small>12/34</div>
+        <div><small></small>•••</div>
+      </div>
+      <button class="pagar" disabled type="submit">…</button>
+      <small id="aviso"></small>
+    </form>
+    <div id="resultado" hidden>
+      <h3 tabindex="-1"></h3><p></p>
+      <button class="pagar" id="voltar" type="button"></button>
+    </div>
+    <div id="estado" role="status"></div>
+    <button id="retry" type="button" hidden></button>
+  </section>
+</dialog>
+<script type="module" src="/checkout.js"></script>
+</body>
+</html>

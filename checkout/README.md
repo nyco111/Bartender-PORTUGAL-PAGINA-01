@@ -1,0 +1,44 @@
+# Checkout internacional do Kit Completo
+
+O ficheiro index.html da raiz continua a usar a Hotmart. Este módulo serve uma versão alternativa da mesma página, com a janela de pagamento em seis idiomas para sete mercados. A língua do kit vendido é português. O checkout identifica essa língua antes da compra.
+
+## Prévia local
+
+Na pasta checkout, com Node.js 22.13 ou posterior, execute `node server.mjs`. Abra [a janela de pagamento](http://localhost:51793/#pagamento). Use o seletor de país ou teste, por exemplo, [a Alemanha](http://localhost:51793/?country=DE#pagamento) e [os Estados Unidos](http://localhost:51793/?country=US#pagamento). Execute `node --test server.test.mjs integration.test.mjs` num ambiente sem credenciais. Os testes de integração substituem todas as chamadas externas por respostas locais.
+
+| País | Idioma | Preço fixo |
+| --- | --- | --- |
+| Portugal | Português | 19,99 EUR |
+| Espanha | Espanhol | 19,00 EUR |
+| França | Francês | 19,00 EUR |
+| Itália | Italiano | 19,00 EUR |
+| Alemanha | Alemão | 19,00 EUR |
+| Reino Unido | Inglês britânico | 15,00 GBP |
+| Estados Unidos | Inglês americano | 17,99 USD |
+
+Os preços vêm da oferta existente. Não há conversão automática de moeda. Em prévia, o país indicado no URL tem prioridade inicial, seguido da seleção desta sessão. Sem indicação, tenta-se a localização por IP já usada na página e usa-se a região do navegador ou Portugal como alternativa. O país pode ser corrigido antes do pagamento. Uma resposta de localização tardia não altera o formulário em utilização.
+
+A prévia envia apenas a referência e o país ao simulador local. Use apenas dados fictícios. O Apple Pay é ilustrativo e só aparece nesta prévia. A integração do cartão usa o Payment Element v3 nos dois modos com credenciais. Os campos alojados são traduzidos conforme os idiomas disponíveis no SDK da Pagou.ai.
+
+## Verificação antes de aceitar pagamentos
+
+1. Obter confirmação da Pagou.ai para o cartão em cada moeda, incluindo EUR e GBP, e para o domínio da integração. O suporte a euros no link avulso não comprova suporte em POST /v2/transactions. Este fluxo exige preço final fixo, sem repasse de spread ao comprador. Validar também o tratamento dos impostos, a oferta e as regras de reembolso de cada mercado.
+2. Configurar `CHECKOUT_MODE=sandbox`, `PAGOU_SANDBOX_PUBLIC_KEY`, `PAGOU_SANDBOX_TOKEN` e `PAGOU_SANDBOX_WEBHOOK_TOKEN` no processo de teste. Usar apenas cartões oficiais de teste e endereços de e-mail @example.com. Confirmar a origem permitida para os campos alojados. O servidor local espera localhost e precisa de encaminhamento HTTPS para os webhooks. A base de testes é pedidos-sandbox.sqlite.
+3. Validar uma compra de teste, um desafio 3DS, uma recusa, uma falha de rede e uma reversão para cada mercado. O SDK gere a autenticação do banco. O servidor fixa o valor e valida os eventos. O endpoint de notificações é POST /webhooks/pagou com assinatura ativa. O painel da Hotmart continua independente.
+4. Integrar o serviço de entrega do produto e testar a atribuição e revogação de acesso antes de ativar vendas. Uma venda da Pagou.ai não cria uma compra na Hotmart nem dispara os seus webhooks.
+
+## Servidor para ativação por mercado
+
+Requer processo Node com disco persistente, proxy HTTPS e controlo de frequência de pedidos na entrada. O servidor escuta apenas em 127.0.0.1, na porta CHECKOUT_PORT ou 51793. Encaminhar o domínio com o Host original, sem cache no HTML e nas rotas da API. O proxy deve remover qualquer X-Checkout-Country vindo do cliente e fornecer esse cabeçalho com o código ISO de duas letras em maiúsculas obtido por geolocalização. Se faltar ou não estiver na lista de mercados ativados, é servida a página original da Hotmart. A API só aceita os mercados ativados. A loja original não implementa bloqueio geográfico de vendas no Brasil.
+
+Variáveis de produção, a definir num gestor de segredos fora do repositório:
+
+- CHECKOUT_MODE=production, CHECKOUT_ORIGIN com a origem HTTPS sem barra final e CHECKOUT_DB com caminho absoluto para SQLite persistente fora da raiz pública.
+- PAGOU_LIVE_COUNTRIES com códigos separados por vírgula, apenas após aprovação e teste. PAGOU_LIVE_PUBLIC_KEY, PAGOU_LIVE_TOKEN e PAGOU_LIVE_WEBHOOK_TOKEN separados dos de sandbox.
+- KIT_SUPPORT_URL com a página HTTPS de apoio e reembolsos. KIT_DELIVERY_URL e KIT_DELIVERY_TOKEN para o serviço de entrega HTTPS. Nunca guardar segredos no HTML, no Git ou nas mensagens.
+
+A entrega requer um serviço próprio que aceite POST em JSON com ref, email, country, sku e action. A autenticação usa Bearer. A ação grant entrega acesso, refunded e chargedback tratam reversões e partially_refunded exige conciliação. O serviço deve deduplicar pela Idempotency-Key recebida e responder 2xx apenas após aceitar o evento. O servidor devolve erro à Pagou.ai se a entrega falhar, permitindo nova tentativa. Monitorizar eventos esgotados no painel, reconciliar o estado com a API e verificar pedidos por confirmar antes de qualquer nova cobrança. O registo local guarda referências, estados, preço e moeda, sem dados brutos de cartão ou morada.
+
+O Apple Pay real depende da aprovação do comercial e do procedimento de integração da carteira. Continua indisponível nos modos ligados à Pagou.ai.
+
+[SDK v3](https://developer.pagou.ai/frontend/payment-element/sdk-reference) · [Cartão e 3DS](https://developer.pagou.ai/frontend/payment-element/three-d-secure) · [Transações](https://developer.pagou.ai/api-reference/transactions/create) · [Notificações](https://developer.pagou.ai/webhooks/payment-events) · [Cotações](https://developer.pagou.ai/frontend/payment-element/fx-quotes)

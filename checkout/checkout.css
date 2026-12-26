@@ -1,0 +1,590 @@
+html:has(#pagamento[open]) {
+  overflow: hidden;
+}
+#pagamento {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(94vw, 464px);
+  max-width: none;
+  max-height: calc(100dvh - 20px);
+  padding: 0;
+  border: 0;
+  border-radius: 21px;
+  color: #452713;
+  background: #fff9f2;
+  box-shadow: 0 16px 55px #230d0555;
+  overscroll-behavior: contain;
+  font:
+    15px/1.4 system-ui,
+    sans-serif;
+  scrollbar-width: thin;
+}
+#pagamento::backdrop {
+  background: #22150ccc;
+  backdrop-filter: blur(5px);
+}
+#pagamento header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 13px 32px 13px 5%;
+  background: var(--offer-background);
+  border-bottom: 1px solid #e3b485;
+  font-family: var(--heading-font);
+  color: var(--heading-brown);
+}
+#pagamento header b {
+  color: #992d16;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 14px;
+}
+#pagamento header img {
+  width: 52%;
+  height: auto;
+}
+#pagamento h2 {
+  font-size: clamp(22px, 6.9vw, 33px);
+  line-height: 1.08;
+  margin: 4px 0 6px;
+  font-weight: 400;
+  color: #a35307;
+}
+#pagamento header span {
+  font-size: clamp(13px, 3.6vw, 17px);
+}
+#pagamento button {
+  cursor: pointer;
+}
+#apple {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  font: 600 21px/1 system-ui;
+  letter-spacing: -0.7px;
+  padding: 0;
+}
+#apple:active {
+  background: #242424;
+}
+#apple:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+#apple > * {
+  grid-area: 1/1;
+}
+#expresso .separador {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 11px 0;
+  color: #785c48;
+  font-size: 12px;
+}
+#expresso .separador::before,
+#expresso .separador::after {
+  content: '';
+  height: 1px;
+  background: #e6cfbc;
+  flex: 1;
+}
+#dados:has(#expresso:not([hidden])) #mail {
+  margin-bottom: 12px;
+}
+#dados:has(#expresso:not([hidden])) .cartao {
+  display: none;
+}
+#pagamento #resultado h3:focus {
+  outline: 0;
+}
+@media (max-height: 710px) {
+  #pagamento header {
+    padding-block: 9px;
+  }
+  #pagamento section {
+    padding-block: 10px;
+  }
+  #pagamento #exemplo {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  #pagamento #exemplo div {
+    padding-block: 6px;
+  }
+  #pagamento #expresso .separador {
+    margin: 7px 0;
+  }
+}
+#sair {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 39px;
+  height: 39px;
+  background: radial-gradient(circle, #fff5e8 49%, transparent 51%);
+  border: 0;
+  color: #67320d;
+  font: 23px Arial;
+}
+#pagamento section {
+  padding: 14px 5% 18px;
+}
+#ambiente {
+  font-size: 12px;
+  color: #92421c;
+  margin: 0 0 10px;
+  text-align: center;
+  font-weight: 650;
+}
+#pagamento label,
+.cartao strong {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+#mail {
+  display: block;
+  width: 100%;
+  margin: 7px 0 16px;
+  font: 16px system-ui;
+  color: #2f241d;
+  border: 1px solid #c8b9aa;
+  border-radius: 9px;
+  background: #fff;
+  padding: 11px 12px;
+}
+#pagamento :focus-visible {
+  outline: 2px solid #178545;
+  outline-offset: 1px;
+}
+.cartao,
+#exemplo div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+.cartao span,
+#pagamento small,
+#pagamento details {
+  font-size: 12px;
+  color: #6d5141;
+}
+#elemento {
+  min-height: 94px;
+}
+#elemento:empty {
+  display: none;
+}
+#elemento iframe {
+  display: block;
+  width: 100%;
+}
+#pagamento details {
+  margin: 9px 0 12px;
+}
+#pagamento summary {
+  cursor: pointer;
+  min-height: 25px;
+  line-height: 25px;
+}
+#pagamento .pagar {
+  font: 700 16px/1.2 system-ui;
+  letter-spacing: -0.025em;
+  padding: 14px 6px;
+  border: 1px solid #176e27;
+  border-radius: 30px;
+  width: 100%;
+  color: white;
+  background: linear-gradient(#339144, #086a27);
+  box-shadow: 0 4px 10px #175e2430;
+}
+#pagamento .pagar:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+#aviso,
+#estado,
+#resultado {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+}
+#pagamento [hidden],
+#estado:empty {
+  display: none;
+}
+#estado {
+  color: #8f3114;
+  font-size: 14px;
+}
+#resultado h3 {
+  color: #12692b;
+  font: 400 28px var(--heading-font);
+  margin-bottom: 6px;
+}
+#resultado p {
+  margin: 8px 0 22px;
+}
+#exemplo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+#exemplo div {
+  position: relative;
+  display: block;
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid #d7c7b8;
+  border-radius: 9px;
+  margin: 0;
+  color: #34251b;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+#exemplo div:nth-child(-n + 2) {
+  grid-column: 1/-1;
+}
+#exemplo b {
+  font: bold italic 15px Arial;
+  color: #17398e;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+#exemplo small {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+}
+#pagamento #elemento {
+  margin-bottom: 10px;
+}
+#pagamento #elemento:empty {
+  display: none;
+}
+#pagamento #sair:focus:not(:focus-visible) {
+  outline: 0;
+}
+#pagamento #sair:focus-visible {
+  outline-offset: -6px;
+  border-radius: 50%;
+}
+#pagamento:focus {
+  outline: 0;
+}
+
+#pagamento {
+  bottom: auto;
+  margin: 0 auto;
+  transform: translateY(-50%);
+  top: calc(var(--vtop, 0px) + var(--vh, 100dvh) / 2);
+  max-height: calc(var(--vh, 100dvh) - 16px);
+  overflow: auto;
+  scroll-padding-block: 16px;
+}
+#pagamento .market,
+.picker,
+.total {
+  display: flex;
+  align-items: center;
+}
+#pagamento .market {
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.picker {
+  position: relative;
+  min-width: 0;
+  max-width: 66%;
+  color: #65330e;
+}
+.picker svg {
+  position: absolute;
+  left: 9px;
+  pointer-events: none;
+  width: 17px;
+  height: 17px;
+}
+.picker:after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+#country {
+  appearance: none;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  background: #fff3e6;
+  border-radius: 20px;
+  border: 1px solid #e6caad;
+  font: 600 16px system-ui;
+  padding: 7px 30px 7px 33px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.total {
+  gap: 5px;
+  color: #145f2b;
+  white-space: nowrap;
+}
+#iso {
+  letter-spacing: 0.04em;
+  font-size: 11px;
+  font-weight: 650;
+}
+#total {
+  font: 400 24px var(--heading-font);
+}
+#pagamento #kit {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#pagamento header > div {
+  min-width: 0;
+  flex: 1;
+}
+#pagamento section {
+  padding: 12px 5% 15px;
+}
+#ambiente {
+  font-size: 12px;
+  text-align: left;
+  margin-bottom: 12px;
+}
+#pagamento #mail {
+  margin: 5px 0 9px;
+}
+#pagamento #billing {
+  margin: 0 0 6px;
+}
+#billing summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.2;
+  min-height: 32px;
+}
+#billing summary::-webkit-details-marker {
+  display: none;
+}
+#billing summary:after {
+  content: '+';
+  font: 20px/1 system-ui;
+}
+#billing[open] summary:after {
+  content: '−';
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 4px 0 16px;
+}
+#pagamento .fields label {
+  font-weight: 500;
+}
+.fields input {
+  display: block;
+  width: 100%;
+  border: 1px solid #d7c7b8;
+  background: white;
+  border-radius: 8px;
+  font: 16px system-ui;
+  padding: 8px;
+  color: #302016;
+  margin-top: 3px;
+}
+#pagamento #exemplo {
+  margin-bottom: 12px;
+}
+#pagamento #exemplo small {
+  overflow-wrap: anywhere;
+}
+#pagamento #aviso {
+  font-size: 11px;
+  line-height: 1.35;
+}
+#pagamento #retry {
+  display: block;
+  margin: 8px auto;
+  background: none;
+  border: 0;
+  color: #14652c;
+  text-decoration: underline;
+  font-size: 15px;
+}
+#pagamento [hidden],
+#pagamento #retry[hidden] {
+  display: none !important;
+}
+#pagamento.short header {
+  padding-block: 10px;
+}
+#pagamento.short header :is(img, b, span) {
+  display: none;
+}
+#pagamento.short #kit {
+  white-space: normal;
+  font-size: 21px;
+  margin: 0;
+}
+#pagamento.short #ambiente {
+  margin-bottom: 4px;
+}
+#pagamento.short section {
+  padding-block: 6px;
+}
+@media (max-width: 380px) {
+  #pagamento header img {
+    width: 48%;
+  }
+  #pagamento header b {
+    font-size: 12px;
+  }
+  #country {
+    padding-left: 9px;
+    padding-right: 23px;
+  }
+  .picker svg {
+    display: none;
+  }
+  #total {
+    font-size: 21px;
+  }
+  #pagamento #exemplo div {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}
+@media (max-height: 780px) {
+  #pagamento header img {
+    width: 45%;
+  }
+  #pagamento header {
+    padding-block: 8px;
+  }
+  #pagamento #kit {
+    font-size: clamp(21px, 6vw, 27px);
+  }
+  #pagamento #exemplo div {
+    padding-block: 5px;
+  }
+  #pagamento .separador {
+    margin: 7px 0;
+  }
+  #pagamento #billing summary {
+    min-height: 28px;
+  }
+  #pagamento #ambiente {
+    margin-bottom: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #pagamento[open] {
+    animation: checkout-in 0.2s ease-out;
+  }
+  #pagamento[open]::backdrop {
+    animation: fade-backdrop 0.2s ease-out;
+  }
+  #pagamento[open].leaving {
+    animation: checkout-in 0.16s ease-in reverse both;
+  }
+  #pagamento[open].leaving::backdrop {
+    animation: fade-backdrop 0.16s ease-in reverse both;
+  }
+  @keyframes checkout-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(-50% + 8px)) scale(0.99);
+    }
+  }
+  @keyframes fade-backdrop {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+#pagamento .fields input,
+#pagamento #mail,
+#country {
+  box-sizing: border-box;
+}
+#pagamento #kit {
+  font-size: clamp(21px, 6.6vw, 31px);
+}
+#pagamento #ambiente {
+  font-size: 11px;
+  color: #90501b;
+}
+#pagamento #expresso .separador {
+  margin-block: 6px;
+}
+#pagamento .fields label {
+  display: block;
+  min-width: 0;
+}
+#pagamento .fields input {
+  min-width: 0;
+}
+#pagamento .market {
+  margin-bottom: 3px;
+}
+#pagamento #aviso {
+  font-size: 11px;
+}
+@media (max-width: 365px) {
+  #pagamento header img {
+    width: 44%;
+  }
+  #iso {
+    display: none;
+  }
+  #pagamento .picker {
+    max-width: 72%;
+  }
+}
+@media (max-height: 740px) {
+  #pagamento header img {
+    max-height: 90px;
+    object-fit: contain;
+  }
+  #pagamento header b {
+    font-size: 12px;
+  }
+  #pagamento header span {
+    font-size: 14px;
+  }
+  #pagamento #kit {
+    font-size: 22px;
+    margin-block: 3px;
+  }
+  #pagamento #aviso {
+    margin-top: 7px;
+  }
+  #pagamento section {
+    padding-block: 9px;
+  }
+}
