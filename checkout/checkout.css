@@ -588,3 +588,36 @@ html:has(#pagamento[open]) {
     padding-block: 9px;
   }
 }
+
+/* Em janelas baixas manter o total, o cartão e a ação visíveis. */
+@media (max-height: 660px) {
+  #pagamento:not(.short) header {
+    min-height: 46px;
+    padding: 4px 44px 4px 5%;
+  }
+  #pagamento:not(.short) header img {
+    width: 64px;
+    max-height: 44px;
+  }
+  #pagamento header b, #pagamento header span {
+    display: none;
+  }
+  #pagamento:not(.short) #kit {
+    font-size: clamp(16px, 4.7vw, 22px);
+    white-space: normal;
+  }
+  #pagamento #exemplo div {
+    padding-block: 3px;
+  }
+  #pagamento #exemplo {
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  #pagamento #exemplo b { bottom: 6px; }
+  #pagamento #expresso .separador { margin-block: 3px; }
+  #pagamento #mail { margin-bottom: 6px; }
+  #pagamento #aviso { margin-top: 4px; }
+  #pagamento #billing { margin-bottom: 3px; }
+  #pagamento #ambiente { margin-bottom: 4px; }
+  #pagamento .pagar { padding-block: 11px; }
+}
