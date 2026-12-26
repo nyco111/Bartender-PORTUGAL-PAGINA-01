@@ -42,6 +42,23 @@
   }
 
   form.addEventListener('change', update);
+  form.querySelectorAll('.extra').forEach(extra => {
+    extra.setAttribute('tabindex', '0');
+    extra.setAttribute('role', 'checkbox');
+    const checkbox = extra.querySelector('input[type="checkbox"]');
+    const sync = () => extra.setAttribute('aria-checked', String(checkbox.checked));
+    checkbox.addEventListener('change', sync);
+    sync();
+    extra.addEventListener('click', event => {
+      if (event.target.closest('label, input, button, a')) return;
+      checkbox.click();
+    });
+    extra.addEventListener('keydown', event => {
+      if (event.target !== extra || ![' ', 'Enter'].includes(event.key)) return;
+      event.preventDefault();
+      checkbox.click();
+    });
+  });
 
   const payOptions = [...modal.querySelectorAll('[data-option]')];
   const panels = [...modal.querySelectorAll('[data-panel]')];

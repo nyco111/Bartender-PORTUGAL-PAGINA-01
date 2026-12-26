@@ -69,6 +69,8 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .kit-email, .extra { border: 1px solid #e3c8b2; border-radius: 8px; background: white; }
 .kit-email { padding: 10px 12px; color: #78553a; }
 .extra { margin: 10px 0; overflow: hidden; }
+.extra { cursor: pointer; }
+.extra:focus-visible { outline: 2px solid #14813c; outline-offset: 2px; }
 .extra:has(input:checked) { border-color: #138544; background: #f2faf1; }
 .extra:focus-within { border-color: #138544; }
 .extra-info { display: flex; gap: 10px; padding: 12px; overflow-wrap: anywhere; }
