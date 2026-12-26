@@ -25,13 +25,13 @@ Na pasta checkout, com Node.js 22.13 ou posterior, execute `node server.mjs`. Ab
 
 Os preços vêm da oferta existente. Não há conversão automática de moeda. Em prévia, o país indicado no URL tem prioridade inicial, seguido da seleção desta sessão. Sem indicação, tenta-se a localização por IP já usada na página e usa-se a região do navegador ou Portugal como alternativa. O país pode ser corrigido antes do pagamento. Uma resposta de localização tardia não altera o formulário em utilização.
 
-A prévia envia apenas a referência e o país ao simulador local. Use apenas dados fictícios. O Apple Pay é ilustrativo e só aparece nesta prévia. A integração do cartão usa o Payment Element v3 nos dois modos com credenciais. Os campos alojados são traduzidos conforme os idiomas disponíveis no SDK da Pagou.ai.
+A prévia envia apenas a referência e o país ao simulador local. Use apenas dados fictícios. Por defeito, a [prévia portuguesa](http://localhost:51793/?country=PT#pagamento) só apresenta cartão. O exemplo visual de Apple Pay está separado em [demonstração de carteira](http://localhost:51793/?country=PT&wallet=demo#pagamento) e nunca processa pagamentos. A integração do cartão usa o Payment Element v3 nos dois modos com credenciais. Os campos alojados são traduzidos conforme os idiomas disponíveis no SDK da Pagou.ai.
 
 ## Métodos locais
 
 As bandeiras são ficheiros locais de [flag-icons 7.10.0](https://github.com/lipis/flag-icons), com [licença MIT](../assets/flag-icons-LICENSE.txt). O seletor nativo em dispositivos móveis mantém a bandeira ao lado do país selecionado.
 
-Na prévia e nos pagamentos locais, o formulário próprio não pede morada. Em sandbox e produção, o cartão começa apenas com o e-mail e o elemento seguro da Pagou.ai. «Continuar» abre os dados de faturação antes de criar a transação. O [guia de autenticação](https://developer.pagou.ai/frontend/payment-element/three-d-secure) pede os dados do comprador nesse momento, antes de se saber se o banco apresentará um desafio. Só o botão final inicia o pagamento. A Hotmart gere os campos do seu próprio formulário.
+Na prévia e nos pagamentos locais, o formulário próprio não pede morada. Em sandbox e produção, o cartão começa apenas com o e-mail e o elemento seguro da Pagou.ai. «Continuar» abre os dados de faturação antes de criar a transação. O [guia de autenticação](https://developer.pagou.ai/frontend/payment-element/three-d-secure) pede os dados do comprador nesse momento, antes de se saber se o banco apresentará um desafio. Só o botão final inicia o pagamento.
 
 A opção de cartão usa o Payment Element. A segunda opção usa [pagamentos locais da Pagou.ai](https://developer.pagou.ai/payments/vouchers/accept-payments) com method=voucher, sem token de cartão. Na [prévia do México](http://localhost:51793/?country=MX#pagamento) escolha SPEI e simule a geração de uma referência sem valor. No formulário de teste local, os documentos são fictícios e nunca saem do navegador.
 
@@ -49,9 +49,7 @@ Em produção, PAGOU_LIVE_COUNTRIES ativa países para cartão. Configure PAGOU_
 
 Os montantes usam duas casas decimais na API de vouchers, incluindo CLP. O servidor confere base_amount quando há conversão. Uma referência emitida continua pendente. A janela consulta a mesma transação e mostra os dados recebidos pelo servidor, incluindo instruções tardias. A referência da encomenda fica na sessão do separador. Não volte a pagar sem confirmar o estado. A consulta ao banco ou a autorização de um pagamento pode abrir uma página externa. Configure as notificações de pagamento e reembolso para garantir o acesso após a confirmação.
 
-O seletor apresenta diretamente os métodos de pagamento de cada país. Na [prévia da Colômbia](http://localhost:51793/?country=CO#pagamento), o cartão e o PSE ilustram os fluxos da Pagou.ai. Efecty, Nequi e Addi ilustram a escolha de um método na Hotmart. O ambiente de testes não inicia sessões de pagamento reais.
-
-Na produção a lista adicional começa vazia. Configure HOTMART_METHODS apenas com métodos verificados para a oferta em cada país. Por exemplo, `CO:efecty,CO:nequi,CO:addi,PT:paypal,MX:oxxo`. Os nomes e países permitidos estão em brandLists no servidor. A opção escolhida abre a oferta dentro da janela e indica o método a confirmar no formulário da Hotmart. Os parâmetros públicos de pré-preenchimento não garantem a seleção automática desses métodos. A Hotmart determina a disponibilidade, o preço e a entrega nessa rota. O seletor de país mantém “Outro país” para mercados fora do catálogo.
+O módulo não usa o formulário, os links ou os webhooks da Hotmart. Só apresenta os métodos tratados pela integração própria. Em Portugal, Multibanco, MB WAY e PayPal ficam de fora até haver uma integração confirmada. O teste automático em euros usa respostas locais e não comprova a aceitação de EUR pela conta. Pagamentos reais exigem a validação abaixo.
 
 Os ícones de cartão, notas, banco e carteira são SVG próprios. Marcas de pagamento obtidas nos sites da [Nequi](https://www.nequi.com.co), [Addi](https://co.addi.com), [Worldvectorlogo](https://worldvectorlogo.com/logo/efecty) e na biblioteca de logótipos de pagamento [Jumpseller](https://assets.jumpseller.com/public/payment-logos/paypal.svg).
 
@@ -64,7 +62,7 @@ Os ícones de cartão, notas, banco e carteira são SVG próprios. Marcas de pag
 
 ## Servidor para ativação por mercado
 
-Requer processo Node com disco persistente, proxy HTTPS e controlo de frequência de pedidos na entrada. O servidor escuta apenas em 127.0.0.1, na porta CHECKOUT_PORT ou 51793. Encaminhar o domínio com o Host original, sem cache no HTML e nas rotas da API. O proxy deve remover qualquer X-Checkout-Country vindo do cliente e fornecer esse cabeçalho com o código ISO de duas letras em maiúsculas obtido por geolocalização. Se faltar ou não estiver na lista de mercados ativados, é servida a página original da Hotmart. A API só aceita os mercados ativados. A loja original não implementa bloqueio geográfico de vendas no Brasil.
+Requer processo Node com disco persistente, proxy HTTPS e controlo de frequência de pedidos na entrada. O servidor escuta apenas em 127.0.0.1, na porta CHECKOUT_PORT ou 51793. Encaminhar o domínio com o Host original, sem cache no HTML e nas rotas da API. O proxy deve remover qualquer X-Checkout-Country vindo do cliente e fornecer esse cabeçalho com o código ISO de duas letras em maiúsculas obtido por geolocalização. Se faltar ou não estiver na lista de mercados ativados, o módulo responde com HTTP 403 sem iniciar um pagamento. A API só aceita os mercados ativados. A loja original não implementa bloqueio geográfico de vendas no Brasil.
 
 Variáveis de produção, a definir num gestor de segredos fora do repositório:
 

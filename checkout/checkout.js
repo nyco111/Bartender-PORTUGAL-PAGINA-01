@@ -1,4 +1,4 @@
-import { closeAlternative, alternative, renderLocal, displayVoucher } from './local.js';
+import { renderLocal, displayVoucher } from './local.js';
 let local = false,
   checking = false,
   poll;
@@ -154,7 +154,6 @@ function renderFields() {
     }),
   );
 }
-let openOther;
 function render(selected) {
   market = selected;
   local = Boolean(market.local && pending && read(orderKey + '-method') === 'voucher');
@@ -163,15 +162,6 @@ function render(selected) {
   const flag = $('#country-flag');
   flag.src = country.selectedOptions[0].dataset.flag;
   flag.hidden = false;
-  country.options[country.options.length - 1].textContent =
-    {
-      pt: 'Outro país',
-      es: 'Otro país',
-      en: 'Other country',
-      it: 'Altro paese',
-      fr: 'Autre pays',
-      de: 'Anderes Land',
-    }[market.locale.slice(0, 2)] + ' · Hotmart';
   dialog.lang = market.locale;
   prices();
   const copy = {
@@ -194,7 +184,6 @@ function render(selected) {
   $('#exemplo')
     .querySelectorAll('small')
     .forEach((n, i) => (n.textContent = t.labels[i]));
-  openOther = alternative(market, config, mail, showMethod);
   renderLocal(market, preview, live, local);
   apple.ariaLabel = t.demoPay + ' · Apple Pay · ' + price;
   mail.placeholder = live ? 'email@…' : 'test@example.com';
@@ -210,9 +199,9 @@ function render(selected) {
   state();
 }
 function showMethod() {
-  $('#expresso').hidden = !preview || !!market.local;
+  $('#expresso').hidden = !preview || requested.get('wallet') !== 'demo' || !!market.local;
   $('#exemplo').hidden = !preview || local;
-  $('.cartao').hidden = preview || local || !$('#methods').hidden;
+  $('.cartao').hidden = local || !$('#methods').hidden || !$('#expresso').hidden;
   billing.hidden = billing.disabled = true;
   $('#elemento').hidden = local;
   $('#local-payment').hidden = $('#local-payment').disabled = !local;
@@ -221,11 +210,7 @@ function showMethod() {
 }
 function switchMethod(value) {
   if (busy || pending || (value && !market.local)) return;
-  closeAlternative();
-  if (value === local) {
-    showMethod();
-    return;
-  }
+  if (value === local) return;
   const from = $(value ? '#bill-name' : '#local-name'),
     to = $(value ? '#local-name' : '#bill-name');
   if (!preview && from?.value && to) to.value = from.value;
@@ -247,7 +232,7 @@ function state() {
     field.readOnly = busy || (preview && $('#local-payment').contains(field));
   for (const node of form.querySelectorAll('#methods button,#doc-type')) node.disabled = busy;
   pay.disabled = busy || (!local && (!ready || (!preview && !valid)));
-  apple.disabled = busy || !preview || !ready || !!market.local;
+  apple.disabled = busy || !preview || !ready || $('#expresso').hidden;
   pay.textContent = busy ? t.wait : (preview ? t.demoPay : live ? t.pay : t.testPay) + ' · ' + price;
   if (!busy && !preview && !local && billing.disabled) pay.textContent = t.next + ' · ' + price;
   if (local && !busy)
@@ -273,7 +258,6 @@ function loadSDK() {
 function unavailable() {
   ready = false;
   if (market) state();
-  if (!$('#other-checkout').hidden) return;
   statusBox.textContent = t.error;
   retry.hidden = false;
   retry.textContent = t.retry;
@@ -340,11 +324,6 @@ country.onchange = () => {
     country.value = market.country;
     return;
   }
-  if (country.value === 'other') {
-    country.value = market.country;
-    openOther();
-    return;
-  }
   remember(countryKey, country.value);
   choose(byCode(country.value));
 };
@@ -363,7 +342,6 @@ async function init() {
     option.style.setProperty('--flag', 'url("' + option.dataset.flag + '")');
     country.add(option);
   }
-  country.add(new Option('Hotmart', 'other'));
   const manual = byCode(read(countryKey));
   const pinned =
     (pending && byCode(read(orderKey + '-country'))) ||
@@ -549,10 +527,9 @@ $('#voltar').onclick = () => {
 };
 form.onsubmit = async (event) => {
   event.preventDefault();
-  if (busy || pay.disabled || pending || !$('#other-checkout').hidden) return;
+  if (busy || pay.disabled || pending) return;
   const wallet = event.submitter === apple;
-  if (wallet && market.local) return;
-  if (wallet && !preview) return;
+  if (wallet && (apple.disabled || !preview)) return;
   // O 3DS usa o comprador enviado na criação da transação. Ainda não há cobrança nesta etapa.
   if (!preview && !local && billing.disabled) {
     if (!billing.querySelector('input')) {

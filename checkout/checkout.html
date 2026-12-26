@@ -35,7 +35,7 @@
           <label>Número de documento<input id="doc-number" required minlength="4" maxlength="30" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>
         </div>
       </fieldset>
-      <div class="cartao" hidden><strong></strong></div>
+      <div class="cartao" hidden><img src="/assets/pay-card.svg" alt="" width="27" height="22"><strong></strong></div>
       <div id="elemento"></div>
       <fieldset id="billing" hidden disabled>
         <legend></legend>
@@ -51,10 +51,6 @@
       <button class="pagar" disabled type="submit">…</button>
       <small id="aviso"></small>
     </form>
-    <div id="other-checkout" hidden>
-      <div><strong>Hotmart</strong><button type="button" id="back-other"></button></div>
-      <p></p><div id="other-frame"></div>
-    </div>
     <div id="receipt" hidden>
       <h3 tabindex="-1"></h3><strong></strong>
       <div class="steps"></div>

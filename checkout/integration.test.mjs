@@ -13,7 +13,6 @@ test('Pagamento internacional, recuperação, entrega e reembolso com serviços 
     CHECKOUT_DB: ':memory:',
     PAGOU_LIVE_COUNTRIES: 'PT,US,GB,MX,CL',
     PAGOU_VOUCHER_COUNTRIES: 'MX',
-    HOTMART_METHODS: 'MX:oxxo,PT:paypal',
     PAGOU_LIVE_PUBLIC_KEY: 'pk_live_example',
     PAGOU_LIVE_TOKEN: randomUUID(),
     PAGOU_LIVE_WEBHOOK_TOKEN: hook,
@@ -55,9 +54,10 @@ test('Pagamento internacional, recuperação, entrega e reembolso com serviços 
       transactions.set(data.id, data);
       return Response.json({ data });
     }
-    assert.equal(input.buyer.address.country, 'US');
-    assert.equal(input.amount, 1799);
-    assert.equal(input.currency, 'USD');
+    const pt = input.buyer.address.country === 'PT';
+    assert.equal(input.buyer.address.country, pt ? 'PT' : 'US');
+    assert.equal(input.amount, pt ? 1999 : 1799);
+    assert.equal(input.currency, pt ? 'EUR' : 'USD');
     assert.equal(input.token, 'pgct_example');
     const data = {
       id: randomUUID(),
@@ -118,20 +118,18 @@ test('Pagamento internacional, recuperação, entrega e reembolso com serviços 
       'x-pagou-signature': 'sha256=' + sig,
     });
   };
-  assert.match((await query('/', null, 'ES')).output, /pay\.hotmart\.com/);
+  for (const code of ['ES', '']) {
+    const unavailable = await query('/', null, code);
+    assert.equal(unavailable.code, 403);
+    assert.doesNotMatch(unavailable.output, /hotmart|offer__checkout/i);
+  }
   assert.doesNotMatch((await query('/')).output, /pay\.hotmart\.com|refund\.hotmart\.com/);
   const config = (await query('/api/config')).output;
   assert.equal(config.includes(process.env.PAGOU_LIVE_TOKEN), false);
   const parsed = JSON.parse(config);
   assert.equal(parsed.catalog.find((c) => c.country === 'CL').local, null);
-  assert.deepEqual(parsed.catalog.find((c) => c.country === 'MX').brands, ['oxxo']);
-  assert.deepEqual(parsed.catalog.find((c) => c.country === 'PT').brands, ['paypal']);
-  assert.deepEqual(parsed.catalog.find((c) => c.country === 'US').brands, []);
   assert.equal(parsed.catalog.find((c) => c.country === 'MX').local.label, 'SPEI');
-  assert.match(
-    parsed.hotmart,
-    /^https:\/\/pay\.hotmart\.com\/P109188287W\?off=w3xa0gbq&checkoutMode=10$/,
-  );
+  assert.doesNotMatch(config, /hotmart|brands/i);
   const ref = randomUUID(),
     body = {
       ref,
@@ -219,4 +217,27 @@ test('Pagamento internacional, recuperação, entrega e reembolso com serviços 
   assert.equal(deliveries.length, 4);
   assert.equal(deliveries[3].country, 'MX');
   assert.equal(deliveries[3].action, 'grant');
+  await t.test('Portugal · cartão direto em EUR com processador simulado', async () => {
+    const pt = {
+      ...body, country: 'PT', quote: 'EUR-1999', ref: randomUUID(),
+      billing: {
+        ...body.billing, phone: '910000000', zipCode: '1000-001', city: 'Lisboa', state: 'Lisboa',
+      },
+    };
+    assert.doesNotMatch((await query('/', null, 'PT')).output, /hotmart|other-checkout/i);
+    for (const method of ['multibanco', 'mbway', 'paypal', 'apple_pay', 'voucher'])
+      assert.equal((await query('/api/pagar', { ...pt, method }, 'PT')).code, 400);
+    const response = await query('/api/pagar', pt, 'PT');
+    assert.equal(response.code, 200);
+    const order = transactions.get(JSON.parse(response.output).id);
+    assert.equal(order.status, 'three_ds_required');
+    assert.equal(order.currency, 'EUR');
+    assert.equal(order.amount, 1999);
+    assert.equal(deliveries.length, 4);
+    assert.equal((await notify(order, 'paid')).code, 200);
+    assert.equal((await notify(order, 'paid')).code, 200);
+    assert.equal(deliveries.length, 5);
+    assert.equal(deliveries[4].country, 'PT');
+    assert.equal(deliveries[4].action, 'grant');
+  });
 });

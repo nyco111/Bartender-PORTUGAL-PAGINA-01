@@ -33,37 +33,9 @@ const regional = live
   : Object.keys(vouchers);
 if (regional.some((c) => !enabled.includes(c) || !Object.hasOwn(vouchers, c)))
   throw Error('Mercado de pagamento local inválido');
-const brandLists = {
-  CO: ['efecty', 'nequi', 'addi'],
-  MX: ['oxxo', 'paypal'],
-  PT: ['multibanco', 'mbway', 'paypal'],
-  DE: ['paypal'],
-  IT: ['paypal'],
-  FR: ['paypal'],
-  ES: ['paypal'],
-  GB: ['paypal'],
-  US: ['paypal'],
-  PE: ['paypal'],
-  CL: ['paypal'],
-  UY: ['paypal'],
-  CR: ['paypal'],
-  AR: ['paypal'],
-};
-const activeBrands = new Set(
-  (env.HOTMART_METHODS || '')
-    .split(',')
-    .map((value) => value.trim())
-    .filter(Boolean),
-);
-for (const key of activeBrands) {
-  const [country, name] = key.split(':');
-  if (!brandLists[country]?.includes(name) || key !== country + ':' + name)
-    throw Error('Método Hotmart desconhecido');
-}
 const catalog = enabled.map((c) => ({
   ...market(c),
   local: option(c, regional, preview ? { PAGOU_CO_ROUTE: 'pse', PAGOU_AR_ROUTE: 'mercadopago' } : env),
-  brands: brandLists[c].filter((name) => preview || (live && activeBrands.has(c + ':' + name))),
 }));
 const instructionsCache = new Map();
 function cacheInstructions(ref, order, payment) {
@@ -140,16 +112,12 @@ const page =
     .replace(
       'Pagamento processado pela Hotmart.',
       live
-        ? 'Pagamento processado pela Pagou.ai ou pela Hotmart, consoante a opção escolhida.'
+        ? 'Pagamento processado pela Pagou.ai.'
         : 'Pré-visualização sem cobranças.',
     )
     .replace('</head>', '<link rel="stylesheet" href="/checkout.css"></head>') +
   readFileSync(file('checkout.html'), 'utf8');
 if (/pay\.hotmart\.com|apresentarPrecos\(/.test(page)) throw Error('A página mudou');
-const hotmart = source
-  .match(/<a class="offer__checkout" href="(https:\/\/pay\.hotmart\.com\/[^"]+)"/)?.[1]
-  ?.replaceAll('&amp;', '&');
-if (!hotmart) throw Error('Oferta Hotmart em falta');
 const types = {
   avif: 'image/avif',
   webp: 'image/webp',
@@ -228,10 +196,13 @@ async function serve(req, res) {
   // Em produção o proxy TLS substitui este cabeçalho pela geolocalização do visitante.
   const detected = live ? req.headers['x-checkout-country'] : '';
   if (req.method === 'GET') {
-    if (route === '/')
-      return send(200, live && !enabled.includes(detected) ? source : page, 'text/html');
+    if (route === '/') {
+      if (live && !enabled.includes(detected))
+        return send(403, '<!doctype html><html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pagamento indisponível</title><p>O pagamento ainda não está disponível nesta região.</p></html>', 'text/html');
+      return send(200, page, 'text/html');
+    }
     if (route === '/api/config')
-      return send(200, { mode, publicKey, catalog, detected, ...(live ? { hotmart } : {}) });
+      return send(200, { mode, publicKey, catalog, detected });
     if (/^\/(assets\/[\w.-]+|favicon\.ico|checkout\.(js|css)|(?:languages|local)\.js)$/.test(route)) {
       const type = types[route.split('.').pop()];
       if (type)

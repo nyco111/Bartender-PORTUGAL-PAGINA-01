@@ -172,7 +172,11 @@ html:has(#pagamento[open]) {
   justify-content: space-between;
   margin-bottom: 7px;
 }
-.cartao span,
+.cartao {
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+}
 #pagamento small,
 #pagamento details {
   font-size: 12px;
@@ -695,10 +699,6 @@ html:has(#pagamento[open]) {
     border-color 0.13s,
     box-shadow 0.13s;
 }
-#methods[data-count='5'] button[data-brand],
-#methods[data-count='3'] button {
-  grid-column: span 2;
-}
 #methods button:hover {
   border-color: #b69069;
 }
@@ -733,29 +733,8 @@ html:has(#pagamento[open]) {
 #methods span:empty {
   display: none;
 }
-#methods [data-brand] img,
 #methods #use-local:not([data-logo='']) img {
   width: 82px;
-  height: 40px;
-}
-#methods [data-brand='nequi'] img {
-  width: 71px;
-  height: 24px;
-}
-#methods [data-brand='addi'] img {
-  width: 55px;
-  height: 23px;
-}
-#methods [data-brand='efecty'] img {
-  width: 74px;
-  height: 25px;
-}
-#methods [data-brand='paypal'] img {
-  width: 92px;
-  height: 44px;
-}
-#methods [data-brand='oxxo'] img {
-  width: 74px;
   height: 40px;
 }
 #methods #use-local[data-logo='pse'] img {
@@ -765,35 +744,6 @@ html:has(#pagamento[open]) {
 #methods #use-local[data-logo='mercadopago'] img {
   width: 103px;
   height: 43px;
-}
-#pagamento.brand-preview
-  #dados
-  > :is(
-    #destination,
-    #mail,
-    #expresso,
-    #local-payment,
-    #billing,
-    .cartao,
-    #elemento,
-    #exemplo,
-    .pagar,
-    #aviso
-  ) {
-  display: none;
-}
-#pagamento.brand-preview #other-checkout {
-  background: #fff;
-  border: 1px solid #dfcbb9;
-  padding: 9px 14px;
-  border-radius: 13px;
-}
-#pagamento.brand-preview #other-checkout p {
-  margin: 4px 0;
-}
-#pagamento.brand-preview #other-checkout > div:first-child {
-  justify-content: space-between;
-  gap: 2px;
 }
 @media (max-width: 365px) {
   #methods {
@@ -807,9 +757,6 @@ html:has(#pagamento[open]) {
     width: 24px;
     height: 22px;
   }
-  #methods[data-count='3'] #use-local[data-logo=''] {
-    font-size: 11px;
-  }
 }
 @media (max-height: 670px) {
   #methods {
@@ -821,17 +768,6 @@ html:has(#pagamento[open]) {
   #methods button img {
     max-height: 36px;
   }
-}
-#back-other {
-  background: none;
-  color: #146334;
-  font: 600 13px/1.2 system-ui;
-  border: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  min-height: 35px;
 }
 #local-payment {
   margin: 6px 0 15px;
@@ -884,8 +820,7 @@ html:has(#pagamento[open]) {
   font-size: 21px;
   color: #10662d;
 }
-#receipt p,
-#other-checkout p {
+#receipt p {
   font-size: 14px;
   margin: 12px 0;
 }
@@ -932,36 +867,6 @@ html:has(#pagamento[open]) {
 #receipt .delivery {
   font-size: 13px;
   color: #854411;
-}
-#other-checkout > div:first-child {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-#pagamento.other-active {
-  width: min(100vw, 620px);
-  background: #fffaf3;
-}
-#pagamento.other-active header {
-  display: none;
-}
-#pagamento.other-active section {
-  padding: 0;
-}
-#pagamento.other-active #other-checkout > :not(#other-frame) {
-  padding: 4px 46px 4px 14px;
-  margin: 0;
-}
-#pagamento.other-active #other-checkout p {
-  font-size: 12px;
-}
-#other-frame iframe {
-  display: block;
-  width: 100%;
-  height: calc(var(--vh, 100dvh) - 125px);
-  min-height: 190px;
-  border: none;
-  background: white;
 }
 .long-price #total {
   font-size: 20px;
@@ -1071,45 +976,10 @@ html:has(#pagamento[open]) {
   }
 }
 
-#methods[data-count='3'] #use-local[data-logo=''] {
-  padding-inline: 3px;
-  gap: 4px;
-}
-#methods[data-count='3'] #use-local[data-logo=''] img {
-  width: 25px;
-}
 #methods #use-local[data-logo='pse'] img {
   transform: scale(1.12);
 }
-#methods [data-brand='multibanco'] img {
-  width: 104px;
-  height: 45px;
-}
-@media (max-width: 335px) {
-  #methods[data-count='3'] #use-local[data-logo=''] {
-    flex-direction: column;
-    gap: 1px;
-    font-size: 11px;
-  }
-  #methods[data-count='3'] #use-local[data-logo=''] img {
-    height: 18px;
-  }
-  #methods[data-count='3'] #use-card {
-    font-size: 11px;
-    gap: 2px;
-  }
-}
 @media (max-height: 790px) {
-  #pagamento:has(#expresso:not([hidden])):has(#methods[data-count='4']) header img {
-    max-height: 85px;
-    object-fit: contain;
-  }
-  #pagamento:has(#expresso:not([hidden])):has(#methods[data-count='4']) #kit {
-    font-size: 22px;
-  }
-  #pagamento:has(#expresso:not([hidden])):has(#methods[data-count='4']) header span {
-    font-size: 14px;
-  }
   #pagamento:has(#expresso:not([hidden])) #exemplo div {
     padding-block: 3px;
   }

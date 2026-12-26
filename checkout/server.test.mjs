@@ -185,7 +185,18 @@ test('A prévia não usa URLs de cobrança nem permite pagar', async (t) => {
   }
   const co = config.catalog.find((c) => c.country === 'CO');
   assert.equal(co.local.label, 'PSE');
-  assert.deepEqual(co.brands, ['efecty', 'nequi', 'addi']);
+  assert.doesNotMatch(page, /hotmart|other-checkout/i);
+  assert.equal(config.catalog.find((c) => c.country === 'PT').local, null);
+  assert.doesNotMatch(JSON.stringify(config), /hotmart|brands/i);
+  for (const path of ['/checkout.js', '/local.js']) {
+    const [code, source] = await request(path);
+    assert.equal(code, 200);
+    assert.doesNotMatch(source, /hotmart|other-checkout|other-frame/i);
+  }
+  for (const method of ['multibanco', 'mbway', 'paypal', 'apple_pay']) {
+    const data = { ref: randomUUID(), country: 'PT', method };
+    assert.equal((await request('/api/simular', data))[0], 400);
+  }
   for (const name of new Set([
     'card',
     'cash',
@@ -194,7 +205,6 @@ test('A prévia não usa URLs de cobrança nem permite pagar', async (t) => {
     'pse',
     'mercadopago',
     'webpay',
-    ...config.catalog.flatMap((c) => c.brands),
   ])) {
     const [status, svg] = await request('/assets/pay-' + name + '.svg');
     assert.equal(status, 200);
