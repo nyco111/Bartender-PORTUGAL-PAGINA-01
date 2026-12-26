@@ -2,6 +2,7 @@
 <html lang="pt-PT">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" as="image" type="image/avif" imagesizes="min(100vw, 1058px)" imagesrcset="assets/01-hero-480.avif?v=2 480w, assets/01-hero-800.avif?v=2 800w, assets/01-hero-1058.avif?v=2 1058w" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="assets/anton-latin.woff2" crossorigin>
@@ -769,7 +770,7 @@
     main picture.responsive-art { display: contents; }
 
   </style>
-  <link rel="stylesheet" href="previa.css">
+  <link rel="stylesheet" href="previa.css?v=2">
 </head>
 <body>
   <main aria-label="Apresentação do Kit Completo Bartender de Respeito">
@@ -1347,10 +1348,67 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
       </header>
       <section class="kit-content">
         <div class="kit-market"><b><img src="assets/flag-pt.svg" width="22" alt="">Portugal</b><strong>19,99 €</strong></div>
-        <p id="simulation">Simulação · Sem cobrança · Preços dos extras ilustrativos</p>
-        <h3>Onde queres receber o kit?</h3>
-        <div class="kit-email">teste@example.com</div>
-        <h3>Completa o teu kit <small>· Opcional</small></h3>
+        <p id="simulation">Simulação · Usa dados fictícios · Extras com preços de teste</p>
+        <div class="pay-options" role="group" aria-label="Forma de pagamento">
+          <button type="button" aria-pressed="true" data-option="Cartão"><img src="assets/pay-card.svg" alt="">Cartão</button>
+          <button type="button" aria-pressed="false" data-option="Multibanco"><img src="assets/pay-multibanco.svg" alt="Multibanco"></button>
+          <button type="button" aria-pressed="false" data-option="MB WAY"><img src="assets/pay-mbway.svg" alt="MB WAY"></button>
+          <button type="button" aria-pressed="false" data-option="PayPal"><img src="assets/pay-paypal.svg" alt="PayPal"></button>
+        </div>
+        <label class="email-title" for="demo-email">Onde queres receber o kit?</label>
+        <input id="demo-email" class="kit-email" type="email" autocomplete="off" spellcheck="false" maxlength="100" value="teste@example.com" placeholder="teste@example.com" required>
+        <div class="pay-panel" data-panel="Cartão">
+          <button class="kit-apple" type="button" data-method="Apple Pay" aria-label="Simular com Apple Pay">Apple Pay</button>
+          <div class="or-card">ou pagar com cartão</div>
+          <fieldset class="test-fields">
+            <legend>Cartão de teste</legend>
+            <label>Nome no cartão
+              <input type="text" maxlength="70" autocomplete="off" value="Alex Test" placeholder="Nome de teste" required>
+            </label>
+            <label class="card-number">Número do cartão
+              <input type="text" inputmode="numeric" maxlength="19" autocomplete="off" value="4242 4242 4242 4242" placeholder="4242 4242 4242 4242" data-format="number" required>
+              <i aria-hidden="true">VISA</i>
+            </label>
+            <label>Validade
+              <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" value="12/34" placeholder="MM/AA" data-format="expiry" required>
+            </label>
+            <label>Código de segurança
+              <input type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="123" placeholder="123" data-format="security" required>
+            </label>
+          </fieldset>
+          <div class="test-help">
+            <small>Usa apenas os dados fictícios.</small>
+            <button type="button" class="reset-demo">Repor dados de teste</button>
+          </div>
+        </div>
+        <div class="pay-panel alternative" data-panel="Multibanco" hidden>
+          <b>Pagamento por Multibanco</b>
+          <p>Na compra real, usarias a entidade, a referência e o montante para pagar no banco. Nesta simulação não é emitida uma referência válida.</p>
+        </div>
+        <div class="pay-panel alternative" data-panel="MB WAY" hidden>
+          <b>Pagamento por MB WAY</b>
+          <p>Na compra real, confirmarias o pedido na app MB WAY. Esta simulação não envia notificações.</p>
+        </div>
+        <div class="pay-panel alternative" data-panel="PayPal" hidden>
+          <b>Pagamento por PayPal</b>
+          <p>Na compra real, confirmarias o valor na tua conta PayPal. Nesta simulação não precisas de iniciar sessão.</p>
+        </div>
+        <h3 class="extra-heading" tabindex="-1">Completa o teu kit <small>· Opcional</small></h3>
+        <div class="extra">
+          <div class="extra-info">
+            <label for="PT-NATAL-50" class="art" data-id="PT-NATAL-50"><img src="assets/pt-natal-50.webp" width="224" height="280" alt="" loading="lazy"></label>
+            <div>
+              <label class="extra-title" for="PT-NATAL-50">Oferta Especial de Natal – 50 Cocktails Natalícios</label>
+              <p id="desc-PT-NATAL-50" class="short">Leva a magia das festas para o teu copo! Descobre 50 receitas de cocktails festivos, desde os cremosos eggnog aos spritz frutados. Com sabores da época, como a canela e os arandos, este guia dá-te ideias para brindar às festas com estilo.</p>
+              <button class="read-more" type="button" aria-expanded="false" aria-controls="desc-PT-NATAL-50">Ler mais</button>
+            </div>
+          </div>
+          <label class="extra-action">
+            <input type="checkbox" id="PT-NATAL-50" value="499">
+            <span>Adicionar à compra</span>
+            <strong>+ 4,99 €</strong>
+          </label>
+        </div>
         <div class="extra">
           <div class="extra-info">
             <label for="PT-DECOR-160" class="art" data-id="PT-DECOR-160"><img src="assets/pt-decor-160.webp" width="224" height="224" alt="" loading="lazy"></label>
@@ -1364,6 +1422,21 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
             <input type="checkbox" id="PT-DECOR-160" value="499">
             <span>Adicionar à compra</span>
             <strong>+ 4,99 €</strong>
+          </label>
+        </div>
+        <div class="extra">
+          <div class="extra-info">
+            <label for="PT-BEBIDAS" class="art" data-id="PT-BEBIDAS"><img src="assets/pt-bebidas.webp" width="224" height="224" alt="" loading="lazy"></label>
+            <div>
+              <label class="extra-title" for="PT-BEBIDAS">Bebidas Antirressaca – 60 Receitas e Soluções para o Dia Seguinte</label>
+              <p id="desc-PT-BEBIDAS" class="short">Acordaste de ressaca e não sabes o que fazer? Este guia digital reúne bebidas e sugestões práticas para o dia a seguir a uma festa. Inclui receitas refrescantes com ingredientes fáceis de encontrar e conselhos simples, explicados passo a passo, para saberes o que preparar e como cuidar de ti sem complicações.</p>
+              <button class="read-more" type="button" aria-expanded="false" aria-controls="desc-PT-BEBIDAS">Ler mais</button>
+            </div>
+          </div>
+          <label class="extra-action">
+            <input type="checkbox" id="PT-BEBIDAS" value="399">
+            <span>Adicionar à compra</span>
+            <strong>+ 3,99 €</strong>
           </label>
         </div>
         <div class="extra">
@@ -1391,12 +1464,11 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
       </section>
     </div>
     <div class="kit-bottom">
-      <div class="kit-total" aria-live="polite" aria-atomic="true"><b>Total · Só o kit</b><strong>19,99 €</strong></div>
-      <button class="kit-apple" type="button" data-method="Apple Pay" aria-label="Simular com Apple Pay">Apple Pay</button>
+      <div class="kit-total" aria-live="polite" aria-atomic="true"><b>Total · Só o kit</b><button type="button" class="jump">Ver extras ↓</button><strong>19,99 €</strong></div>
       <button class="kit-pay" type="button" data-method="Cartão">Simular com cartão · 19,99 €</button>
       <button class="kit-back" type="button" hidden>Voltar à seleção</button>
     </div>
   </dialog>
-  <script src="previa.js"></script>
+  <script src="previa.js?v=2"></script>
 </body>
 </html>
