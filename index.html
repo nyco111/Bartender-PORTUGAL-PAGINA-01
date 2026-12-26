@@ -772,21 +772,30 @@
     html:has(#pagamento[open]) { overflow: hidden; }
     #pagamento {
       --pad: clamp(18px, 6vw, 30px);
-      width: min(560px, 96vw); max-width: 96vw; max-height: 94vh; max-height: 94dvh; margin: auto;
+      width: min(560px, 96vw); max-width: 96vw; margin: auto;
+      position: fixed; top: var(--inicio, 0px);
+      bottom: calc(100% - var(--inicio, 0px) - var(--altura, 100%));
+      max-height: min(94vh, calc(var(--altura, 100vh) - 16px)); overflow: auto;
       border: 0; border-radius: 21px; padding: 0; overscroll-behavior: contain;
       background: #ffe5ce var(--offer-background); color: #5d3d2a;
       box-shadow: 0 24px 80px #13080166; font: 15px/1.4 system-ui, sans-serif;
       scrollbar-width: thin; scrollbar-color: #bd875a transparent; scroll-padding-top: 52px;
     }
-    #pagamento::backdrop { background: rgb(21 14 9 / .72); backdrop-filter: blur(4px); }
+    #pagamento::backdrop { background: rgb(21 14 9 / .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
     @media (prefers-reduced-motion: no-preference) {
       #pagamento[open] { animation: abrir-pagamento 260ms cubic-bezier(.2,.8,.25,1); }
       #pagamento[open]::backdrop { animation: revelar-fundo 210ms ease-out; }
+      #pagamento[data-saida] { animation: fechar-pagamento 180ms ease-in both; }
+      #pagamento[data-saida]::backdrop { animation: ocultar-fundo 180ms ease-in both; }
       @keyframes abrir-pagamento {
         from { opacity: 0; transform: translateY(10px) scale(.985); }
         to { opacity: 1; transform: none; }
       }
       @keyframes revelar-fundo { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes ocultar-fundo { to { opacity: 0; } }
+      @keyframes fechar-pagamento {
+        to { opacity: 0; transform: translateY(8px) scale(.985); }
+      }
     }
     #pagamento header {
       position: sticky; top: 0; z-index: 1; background: #ffe5ce var(--offer-background);
@@ -804,7 +813,7 @@
     #pagamento header a:hover { text-decoration: underline; }
     #pagamento header svg { color: #096d29; flex: none; }
     #pagamento p { text-align: center; padding: 16px; margin: 0; }
-    #pagamento[data-email] { width: min(470px, 92vw); max-height: 92vh; max-height: 92dvh; }
+    #pagamento[data-email] { width: min(470px, 92vw); }
     #pagamento[data-email] header { display: contents; }
     #pagamento[data-email] header strong, #pagamento[data-email] header a { display: none; }
     #pagamento[data-email] header button { position: absolute; top: 2px; right: 2px; z-index: 1; }
@@ -814,6 +823,7 @@
       background: radial-gradient(circle, #fff4e4cc 44%, transparent 47%);
     }
     #pagamento header button:hover { color: #952719; }
+    #pagamento header button:focus-visible { outline: 2px solid var(--heading-brown); outline-offset: -7px; }
     #hotmart-checkout:not(:empty) {
       margin: 0 clamp(4px, 1.5vw, 12px) 10px; background: white;
       border-radius: 15px; box-shadow: 0 2px 12px #743b131a;
@@ -886,16 +896,17 @@
       #hotmart-checkout:not(:empty) { margin-inline: 0; }
       #hotmart-checkout iframe { min-width: 0 !important; }
     }
-    @media (max-height: 470px) {
-      .kit-banner { min-height: 0; padding-block: 10px; }
-      .kit-banner strong { font-size: clamp(18px, 5vw, 24px); margin: 2px 0; }
-      .kit-banner br { display: none; }
-      .kit-banner span, .kit-banner b, .kit-banner img { display: none; }
-      .kit-form { padding-block: 11px; }
-      .kit-form small { font-size: 13px; margin: 4px 0 10px; }
-      .kit-form button, .kit-email input { padding-block: 10px; min-height: 46px; }
-      .kit-form button, .kit-form footer { margin-top: 10px; }
-    }
+    /* O teclado pode reduzir apenas a área visível, sem alterar as media queries. */
+    [data-compacto] .kit-banner { min-height: 0; padding-block: 10px; }
+    [data-compacto] .kit-banner strong { font-size: clamp(18px, 5vw, 24px); margin: 2px 0; }
+    [data-compacto] .kit-banner :is(br, span, b, img) { display: none; }
+    [data-compacto] .kit-form { padding-block: 11px; }
+    [data-compacto] .kit-form small { font-size: 13px; margin: 4px 0 10px; }
+    [data-compacto] :is(.kit-form button, .kit-email input) { padding-block: 10px; min-height: 46px; }
+    [data-compacto] .kit-form :is(button, footer) { margin-top: 10px; }
+    [data-minimo] .kit-banner, [data-minimo] .kit-form :is(small, footer) { display: none; }
+    [data-minimo] .kit-form label { display: block; margin: 0 26px 8px 0; }
+    [data-minimo] .kit-form { padding-block: 8px; }
   </style>
 </head>
 <body>
@@ -1558,7 +1569,7 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         <small id="aviso-email">Só tens de escrever o e-mail uma vez. A Hotmart envia-te o acesso ao kit.</small>
         <div class="kit-email">
           <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
-          <input id="email-kit" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" autofocus placeholder="O teu e-mail" aria-describedby="aviso-email">
+          <input id="email-kit" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="O teu e-mail" aria-describedby="aviso-email">
         </div>
         <button type="submit">Continuar para o pagamento<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         <footer>
@@ -1593,8 +1604,49 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       const status = dialog.querySelector('[role="status"]');
       const form = dialog.querySelector('#email-acesso');
       const banner = dialog.querySelector('.kit-entrega');
+      const campo = form.querySelector('input');
+      const viewport = window.visualViewport;
+      const toque = matchMedia('(any-pointer: coarse)');
+      const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
       let biblioteca, observador;
       let preparado = false;
+
+      function ajustarJanela() {
+        if (dialog.hasAttribute('data-saida')) return;
+        const altura = viewport?.height ?? window.innerHeight;
+        const teclado = window.innerHeight - altura > 100 && viewport?.scale === 1;
+        // Deixar espaço para a barra de sugestões do teclado no iPhone.
+        const util = altura - (teclado && altura > 260 ? 48 : 0);
+        dialog.style.setProperty('--inicio', (viewport?.offsetTop ?? 0) + 'px');
+        dialog.style.setProperty('--altura', util + 'px');
+        dialog.toggleAttribute('data-compacto', util < 500);
+        dialog.toggleAttribute('data-minimo', util < 310);
+      }
+
+      function fecharJanela(event) {
+        event.preventDefault();
+        if (!dialog.open || dialog.hasAttribute('data-saida')) return;
+        if (reduzirMovimento.matches) return dialog.close();
+        dialog.setAttribute('data-saida', '');
+        const fim = () => {
+          clearTimeout(limite);
+          dialog.removeEventListener('animationend', aoTerminar);
+          dialog.close();
+          dialog.removeAttribute('data-saida');
+        };
+        const aoTerminar = e => {
+          if (e.animationName === 'fechar-pagamento') fim();
+        };
+        const limite = setTimeout(fim, 250);
+        dialog.addEventListener('animationend', aoTerminar);
+      }
+      dialog.querySelector('form[method="dialog"]').addEventListener('submit', fecharJanela);
+      dialog.addEventListener('cancel', fecharJanela);
+      dialog.addEventListener('close', () => {
+        window.removeEventListener('resize', ajustarJanela);
+        viewport?.removeEventListener('resize', ajustarJanela);
+        viewport?.removeEventListener('scroll', ajustarJanela);
+      });
 
       function carregarHotmart(prioridade) {
         if (biblioteca) return biblioteca;
@@ -1643,8 +1695,8 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
 
       form.addEventListener('submit', event => {
         event.preventDefault();
-        if (form.hidden) return;
-        const email = form.querySelector('input').value.trim();
+        if (form.hidden || dialog.hasAttribute('data-saida')) return;
+        const email = campo.value.trim();
         dialog.removeAttribute('data-email');
         form.hidden = true;
         form.reset();
@@ -1680,9 +1732,16 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       });
       links.forEach(link => link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.href !== url.href) return;
+        ajustarJanela();
         dialog.showModal();
         event.preventDefault();
-        if (!form.hidden) prepararCheckout();
+        window.addEventListener('resize', ajustarJanela);
+        viewport?.addEventListener('resize', ajustarJanela);
+        viewport?.addEventListener('scroll', ajustarJanela);
+        if (!form.hidden) {
+          prepararCheckout();
+          if (!toque.matches && !navigator.maxTouchPoints) campo.focus({ preventScroll: true });
+        }
       }));
     })();
   </script>
