@@ -778,9 +778,17 @@
       position: sticky; top: 0; z-index: 1; background: white; padding: 6px 14px;
       display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eee;
     }
-    #pagamento button { background: transparent; border: 0; color: inherit; font-size: 28px; width: 44px; height: 44px; cursor: pointer; }
+    #pagamento header button { background: transparent; border: 0; color: inherit; font-size: 28px; width: 44px; height: 44px; cursor: pointer; }
     #pagamento a { color: #70411b; font-size: 13px; text-decoration: underline; }
     #pagamento p { text-align: center; padding: 20px; }
+    #email-acesso { padding: 24px 20px; background: #fff8ef; }
+    #email-acesso label { font-size: 18px; font-weight: bold; }
+    #email-acesso input, #email-acesso button {
+      display: block; width: 100%; border-radius: 10px; font: inherit; font-size: 16px;
+      padding: 13px; margin-top: 14px; border: 1px solid #bea791;
+    }
+    #email-acesso small { display: block; margin-top: 8px; color: #614f40; font-size: 13px; }
+    #email-acesso button { color: white; font-weight: bold; border: none; background: #11653b; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -1428,9 +1436,15 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
     <header>
       <strong id="pagamento-titulo">Finalizar compra</strong>
       <a target="_top" rel="noopener noreferrer">Abrir na Hotmart</a>
-      <form method="dialog"><button aria-label="Fechar" autofocus>×</button></form>
+      <form method="dialog"><button aria-label="Fechar">×</button></form>
     </header>
-    <p role="status">A carregar o pagamento…</p>
+    <form id="email-acesso">
+      <label for="email-kit">Onde queres receber o teu kit?</label>
+      <input id="email-kit" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" autofocus placeholder="O teu e-mail" aria-describedby="aviso-email">
+      <small id="aviso-email">Confere o endereço antes de continuar. A Hotmart vai usá-lo para preencher os dados da compra e enviar o acesso ao kit.</small>
+      <button type="submit">Continuar para o pagamento</button>
+    </form>
+    <p role="status" hidden>A carregar o pagamento…</p>
     <div id="hotmart-checkout"></div>
   </dialog>
   <script>
@@ -1443,9 +1457,15 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       if (!offer) return;
       dialog.querySelector('a').href = url.href;
       const status = dialog.querySelector('[role="status"]');
-      let started = false;
-      function loadCheckout() {
-        started = true;
+      const form = dialog.querySelector('#email-acesso');
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (form.hidden) return;
+        const email = form.querySelector('input').value.trim();
+        form.hidden = true;
+        form.reset();
+        status.hidden = false;
+        dialog.querySelector('header button').focus();
         const script = document.createElement('script');
         const timeout = setTimeout(() => {
           status.textContent = 'Se o pagamento demorar, seleciona «Abrir na Hotmart».';
@@ -1461,6 +1481,7 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
             const checkout = window.checkoutElements.init('inlineCheckout', {
               offer,
               locale: 'pt',
+              prefilledInfo: { email },
               onLoad() { clearTimeout(timeout); status.hidden = true; },
               onLoadDataError: fail
             });
@@ -1470,12 +1491,11 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         };
         script.src = 'https://checkout.hotmart.com/lib/hotmart-checkout-elements.js';
         document.head.append(script);
-      }
+      });
       links.forEach(link => link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.href !== url.href) return;
         dialog.showModal();
         event.preventDefault();
-        if (!started) loadCheckout();
       }));
     })();
   </script>
