@@ -808,8 +808,14 @@
       content: ""; position: absolute; inset: auto var(--pad) 0; height: 1px;
       background: var(--offer-join-tint);
     }
-    .kit-banner b { display: block; color: #9b231a; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
-    .kit-banner b::before { content: ""; display: inline-block; vertical-align: middle; width: 20px; height: 2px; margin-right: 8px; background: currentColor; }
+    .kit-banner b {
+      display: flex; align-items: center; gap: .5em; color: #9b231a;
+      font: 400 clamp(13px, 3.7vw, 17px)/1.2 var(--heading-font);
+      letter-spacing: .075em; text-transform: uppercase;
+    }
+    .kit-banner b::before, .kit-banner b::after {
+      content: ""; flex: 1; height: 1.5px; background: currentColor;
+    }
     .kit-banner strong { display: block; margin: 7px 0; font: 400 clamp(23px, 6.7vw, 32px)/1.11 var(--heading-font); }
     @supports (background-clip: text) {
       .kit-banner strong { background: var(--heading-amber); background-clip: text; color: transparent; }
@@ -817,7 +823,10 @@
     @media (forced-colors: active) {
       .kit-banner strong { color: CanvasText; }
     }
-    .kit-banner span { font-size: clamp(12px, 3.2vw, 14px); color: #5d3d2a; }
+    .kit-banner span {
+      display: block; color: var(--heading-brown);
+      font: 400 clamp(13px, 3.7vw, 17px)/1.25 var(--heading-font); letter-spacing: .015em;
+    }
     .kit-banner img { position: absolute; width: 46%; height: auto; right: 8%; top: 51%; transform: translateY(-50%); }
     .kit-form { padding: 23px var(--pad) 20px; }
     .kit-form label { display: block; color: var(--heading-brown); font-size: clamp(17px, 4.8vw, 21px); font-weight: 700; letter-spacing: -.035em; line-height: 1.28; }
