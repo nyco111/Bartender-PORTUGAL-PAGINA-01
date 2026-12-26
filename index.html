@@ -770,7 +770,7 @@
     main picture.responsive-art { display: contents; }
 
   </style>
-  <link rel="stylesheet" href="previa.css?v=9">
+  <link rel="stylesheet" href="previa.css?v=10">
 </head>
 <body>
   <main aria-label="Apresentação do Kit Completo Bartender de Respeito">
@@ -1347,7 +1347,7 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
         <img src="assets/08-offerta-cutout-480.avif?v=kit-completo" width="480" height="329" alt="" loading="lazy">
       </header>
       <section class="kit-content">
-        <div class="kit-market"><b><img src="assets/flag-pt.svg" width="22" alt="">Portugal</b><strong>19,99 €</strong></div>
+        <div class="kit-market"><label class="country-picker" for="buyer-country"><span class="country-flag" aria-hidden="true">🇵🇹</span><select id="buyer-country" aria-label="País do comprador"><option value="PT">Portugal</option></select></label><strong>19,99 €</strong></div><p class="country-note" hidden>Prévia em euros. Os métodos e preços locais deste país aguardam configuração.</p>
         <label class="email-title" for="demo-email">Onde queres receber o kit?</label>
         <input id="demo-email" class="kit-email" type="email" autocomplete="off" spellcheck="false" maxlength="100" value="sofia@example.com" placeholder="O teu e-mail" required>
         <h3 id="payment-options-title">Forma de pagamento</h3>
@@ -1532,6 +1532,6 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
       </div>
     </div>
   </dialog>
-  <script src="previa.js?v=8"></script>
+  <script src="previa.js?v=10"></script>
 </body>
 </html>

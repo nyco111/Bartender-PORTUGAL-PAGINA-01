@@ -8,6 +8,15 @@
   const pay = find('.kit-pay');
   const back = find('.kit-back');
   const totalRow = find('.kit-bottom');
+  const country = find('#buyer-country');
+  const flag = find('.country-flag');
+  const countryNote = find('.country-note');
+  const countries = 'AD,AE,AF,AG,AI,AL,AM,AO,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GT,GU,GW,GY,HK,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,UM,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,XK,YE,YT,ZA,ZM,ZW'.split(',');
+  const names = new Intl.DisplayNames(['pt-PT'], { type: 'region' });
+  country.replaceChildren(...countries.map(code => new Option(names.of(code), code, false, code === 'PT')).sort((a, b) => a.text.localeCompare(b.text, 'pt-PT')));
+  country.value = 'PT';
+  const countryName = () => names.of(country.value);
+  const countryFlag = code => [...code].map(letter => String.fromCodePoint(127397 + letter.charCodeAt(0))).join('');
   const base = 1999;
   const euros = cents => (cents / 100).toFixed(2).replace('.', ',') + ' €';
   let lastScroll = 0;
@@ -49,6 +58,16 @@
     update();
   }
   payOptions.forEach(button => button.addEventListener('click', () => setMethod(button)));
+  country.addEventListener('change', () => {
+    const portugal = country.value === 'PT';
+    flag.textContent = countryFlag(country.value);
+    countryNote.hidden = portugal;
+    payOptions.forEach(button => {
+      button.hidden = !portugal && button.dataset.option !== 'Cartão';
+    });
+    if (!portugal || payOptions.find(button => button.getAttribute('aria-pressed') === 'true')?.hidden)
+      setMethod(payOptions.find(button => button.dataset.option === 'Cartão'));
+  });
 
   const jump = find('.jump');
   const heading = find('.extra-heading');
@@ -142,7 +161,7 @@
       return li;
     }));
     const method = button.dataset.method;
-    find('.kit-method').textContent = method + ' · Portugal';
+    find('.kit-method').textContent = method + ' · ' + countryName();
     review.querySelectorAll('[data-detail]').forEach(panel => panel.hidden = panel.dataset.detail !== method);
     const source = find('.wallet:not([hidden]) select');
     if (source) find('[data-detail]:not([hidden]) b').textContent = source.value;

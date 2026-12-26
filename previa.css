@@ -318,6 +318,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
 }
 .kit-scroll { scroll-padding-block: 44px 70px; }
 .pay-options button { isolation: isolate; }
+#pagamento .pay-options button[hidden] { display: none; }
 .pay-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 10px 0 12px; }
 #pagamento .pay-options button {
   display: flex; align-items: center; justify-content: center; gap: 7px;
@@ -456,3 +457,8 @@ html:has(#pagamento[open]) { overflow: hidden; }
   #pagamento .jump { font-size: 13px; gap: 5px; padding-inline: 5px; }
   .kit-bottom .kit-total strong { font-size: 19px; }
 }
+
+.country-picker { display:flex; align-items:center; gap:7px; min-width:0; padding:4px 7px; border:1px solid #e3c8b2; border-radius:7px; background:#fff9f2; }
+.country-flag { font:20px system-ui; line-height:1; }
+#pagamento .country-picker select { width:min(40vw,190px); min-width:0; border:0; background:transparent; color:#442814; font:700 14px system-ui; cursor:pointer; }
+.country-note { margin:3px 0 8px; font-size:11px; color:#8b4d15; }
