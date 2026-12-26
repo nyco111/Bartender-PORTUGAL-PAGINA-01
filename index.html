@@ -766,6 +766,22 @@
     main picture.responsive-art { display: contents; }
 
   </style>
+  <style>
+    html:has(#pagamento[open]) { overflow: hidden; }
+    #pagamento {
+      width: min(540px, 96vw); max-width: 96vw; max-height: 92dvh; margin: auto;
+      border: 0; border-radius: 16px; padding: 0; background: white; color: #30251e;
+      font: 15px/1.4 Arial, sans-serif; overscroll-behavior: contain;
+    }
+    #pagamento::backdrop { background: rgb(21 14 9 / .72); }
+    #pagamento header {
+      position: sticky; top: 0; z-index: 1; background: white; padding: 6px 14px;
+      display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eee;
+    }
+    #pagamento button { background: transparent; border: 0; color: inherit; font-size: 28px; width: 44px; height: 44px; cursor: pointer; }
+    #pagamento a { color: #70411b; font-size: 13px; text-decoration: underline; }
+    #pagamento p { text-align: center; padding: 20px; }
+  </style>
 </head>
 <body>
   <main aria-label="Apresentação do Kit Completo Bartender de Respeito">
@@ -1408,5 +1424,60 @@ function iniciarData(){
 
 apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
 </script>
+  <dialog id="pagamento" aria-labelledby="pagamento-titulo">
+    <header>
+      <strong id="pagamento-titulo">Finalizar compra</strong>
+      <a target="_top" rel="noopener noreferrer">Abrir na Hotmart</a>
+      <form method="dialog"><button aria-label="Fechar" autofocus>×</button></form>
+    </header>
+    <p role="status">A carregar o pagamento…</p>
+    <div id="hotmart-checkout"></div>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.querySelector('#pagamento');
+      const links = document.querySelectorAll('a.offer__checkout');
+      if (!dialog.showModal || !links.length) return;
+      const url = new URL(links[0].href);
+      const offer = url.searchParams.get('off');
+      if (!offer) return;
+      dialog.querySelector('a').href = url.href;
+      const status = dialog.querySelector('[role="status"]');
+      let started = false;
+      function loadCheckout() {
+        started = true;
+        const script = document.createElement('script');
+        const timeout = setTimeout(() => {
+          status.textContent = 'Se o pagamento demorar, seleciona «Abrir na Hotmart».';
+        }, 10000);
+        function fail() {
+          clearTimeout(timeout);
+          status.hidden = false;
+          status.textContent = 'Não foi possível carregar o pagamento. Seleciona «Abrir na Hotmart» para continuar.';
+        }
+        script.onerror = fail;
+        script.onload = () => {
+          try {
+            const checkout = window.checkoutElements.init('inlineCheckout', {
+              offer,
+              locale: 'pt',
+              onLoad() { clearTimeout(timeout); status.hidden = true; },
+              onLoadDataError: fail
+            });
+            checkout.mount('#hotmart-checkout');
+            dialog.querySelector('iframe').title = 'Pagamento seguro na Hotmart';
+          } catch { fail(); }
+        };
+        script.src = 'https://checkout.hotmart.com/lib/hotmart-checkout-elements.js';
+        document.head.append(script);
+      }
+      links.forEach(link => link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.href !== url.href) return;
+        dialog.showModal();
+        event.preventDefault();
+        if (!started) loadCheckout();
+      }));
+    })();
+  </script>
 </body>
 </html>
