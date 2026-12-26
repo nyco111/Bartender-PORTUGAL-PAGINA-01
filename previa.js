@@ -33,13 +33,6 @@
   }
 
   form.addEventListener('change', update);
-  form.querySelectorAll('.read-more').forEach(button => {
-    button.addEventListener('click', () => {
-      const collapsed = button.previousElementSibling.classList.toggle('short');
-      button.setAttribute('aria-expanded', String(!collapsed));
-      button.textContent = collapsed ? 'Ler mais' : 'Ler menos';
-    });
-  });
 
   const payOptions = [...modal.querySelectorAll('[data-option]')];
   const panels = [...modal.querySelectorAll('[data-panel]')];

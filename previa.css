@@ -71,14 +71,12 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .extra { margin: 10px 0; overflow: hidden; }
 .extra:has(input:checked) { border-color: #138544; background: #f2faf1; }
 .extra:focus-within { border-color: #138544; }
-.extra-info { display: flex; gap: 6px; padding: 12px 12px 6px 5px; }
+.extra-info { display: flow-root; padding: 12px; overflow-wrap: anywhere; }
 .extra label { cursor: pointer; }
 .extra-title { display: block; font-weight: 700; line-height: 1.27; }
 .extra-info p { color: #655043; margin: 5px 0 0; font-size: 12.5px; line-height: 1.38; }
-.extra-info .short { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.art { flex: none; width: clamp(77px, 22vw, 98px); filter: drop-shadow(0 2px 2px #48251335); }
+.art { float: left; margin: 0 9px 5px -6px; width: clamp(77px, 22vw, 98px); filter: drop-shadow(0 2px 2px #48251335); }
 .art img { display: block; width: 100%; height: auto; }
-#pagamento .read-more { color: #864004; font-size: 12px; text-decoration: underline; text-underline-offset: 2px; min-height: 30px; padding: 2px 0; }
 .extra-action {
   display: flex; gap: 8px; align-items: center;
   min-height: 44px; padding: 8px 13px; background: #fff4e8;
@@ -103,7 +101,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .kit-review p { font-size: 13px; }
 @media (max-width: 360px) {
   .extra-action { font-size: 12px; padding: 8px; }
-  .extra-info { padding-right: 8px; gap: 4px; }
+  .extra-info { padding-inline: 9px; }
   .extra-title { font-size: 13px; }
   .kit-header { font-size: 13px; }
 }
@@ -204,7 +202,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
   .kit-content { padding-top: 8px; }
   .kit-content h3 { margin-top: 8px; }
   .extra { margin: 7px 0; }
-  .extra-info { padding-top: 9px; padding-bottom: 3px; }
+  .extra-info { padding-block: 10px; }
   .kit-email { padding-block: 8px; }
 }
 @media (max-height: 680px) {
@@ -440,7 +438,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .kit-bottom .kit-total { gap: 3px; }
 .kit-bottom .kit-total strong { white-space: nowrap; }
 .extra-heading:focus { outline: none; }
-.art[data-id="PT-NATAL-50"] { width: clamp(65px,18vw,79px); margin-inline: 6px; }
+.art[data-id="PT-NATAL-50"] { width: clamp(65px,18vw,79px); margin-inline: 0 12px; }
 @media(max-width:360px) {
   .kit-bottom .kit-total b, #pagamento .jump { font-size: 11px; }
   .kit-bottom .kit-total strong { font-size: 19px; }
