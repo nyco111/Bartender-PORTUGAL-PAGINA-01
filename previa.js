@@ -60,7 +60,16 @@
   payOptions.forEach(button => button.addEventListener('click', () => setMethod(button)));
   country.addEventListener('change', () => {
     const portugal = country.value === 'PT';
-    flag.textContent = countryFlag(country.value);
+    flag.replaceChildren();
+    if (portugal) {
+      const image = document.createElement('img');
+      image.src = 'assets/flag-pt.svg';
+      image.width = 22;
+      image.alt = '';
+      flag.append(image);
+    } else {
+      flag.textContent = countryFlag(country.value);
+    }
     countryNote.hidden = portugal;
     payOptions.forEach(button => {
       button.hidden = !portugal && button.dataset.option !== 'Cartão';

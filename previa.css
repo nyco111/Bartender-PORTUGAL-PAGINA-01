@@ -71,12 +71,12 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .extra { margin: 10px 0; overflow: hidden; }
 .extra:has(input:checked) { border-color: #138544; background: #f2faf1; }
 .extra:focus-within { border-color: #138544; }
-.extra-info { display: flex; gap: 9px; padding: 12px; overflow-wrap: anywhere; }
+.extra-info { display: flex; gap: 10px; padding: 12px; overflow-wrap: anywhere; }
 .extra-info > div { flex: 1; min-width: 0; }
 .extra label { cursor: pointer; }
 .extra-title { display: block; font-weight: 700; line-height: 1.27; }
 .extra-info p { color: #655043; margin: 5px 0 0; font-size: 12.5px; line-height: 1.38; }
-.art { flex: none; width: clamp(77px, 22vw, 98px); filter: drop-shadow(0 2px 2px #48251335); }
+.art { flex: 0 0 82px; width: 82px; filter: drop-shadow(0 2px 2px #48251335); }
 .art img { display: block; width: 100%; height: auto; }
 .extra-action {
   display: flex; gap: 8px; align-items: center;
@@ -451,14 +451,16 @@ html:has(#pagamento[open]) { overflow: hidden; }
 }
 #pagamento .jump[data-step="edit"] svg { transform: rotate(180deg); }
 .extra-heading:focus { outline: none; }
-.art[data-id="PT-NATAL-50"] { width: clamp(65px,18vw,79px); }
+.art[data-id="PT-NATAL-50"] { width: 82px; }
 @media(max-width:360px) {
   .kit-bottom .kit-total b { font-size: 11px; }
   #pagamento .jump { font-size: 13px; gap: 5px; padding-inline: 5px; }
   .kit-bottom .kit-total strong { font-size: 19px; }
 }
 
-.country-picker { display:flex; align-items:center; gap:7px; min-width:0; padding:4px 7px; border:1px solid #e3c8b2; border-radius:7px; background:#fff9f2; }
-.country-flag { font:20px system-ui; line-height:1; }
-#pagamento .country-picker select { width:min(40vw,190px); min-width:0; border:0; background:transparent; color:#442814; font:700 14px system-ui; cursor:pointer; }
+.country-picker { display:flex; align-items:center; gap:8px; min-width:0; cursor:pointer; }
+.country-flag { display:flex; align-items:center; flex:none; }
+.country-flag img { width:22px; height:auto; border-radius:3px; }
+#pagamento .country-picker select { width:min(37vw,168px); min-width:0; padding:0; border:0; appearance:none; background:transparent; color:#442814; font:700 14px system-ui; cursor:pointer; }
+.country-chevron { margin-left:-5px; font:700 20px/1 system-ui; color:#7a3d16; pointer-events:none; }
 .country-note { margin:3px 0 8px; font-size:11px; color:#8b4d15; }
