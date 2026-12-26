@@ -861,21 +861,25 @@
     .kit-espera .kit-entrega {
       width: min(100%, 480px, 64vh); margin: 0 auto auto; flex: none;
     }
-    /* O formulário tem a sua própria rolagem. O banner nunca disputa
-       espaço com os campos ou com a barra de compra da Hotmart. */
+    /* Uma única área de deslocamento para o formulário e o resumo da compra. */
     #hotmart-checkout { grid-area: 2 / 1; min-height: 0; overflow: hidden; }
     #hotmart-checkout[inert] { visibility: hidden; }
+    #pagamento[open][data-lento] { grid-template-rows: auto auto minmax(0, 1fr); }
+    #pagamento[data-lento] #hotmart-checkout { grid-row: 3; }
+    #pagamento[data-lento] .kit-espera {
+      flex-direction: row; justify-content: center; padding-block: 5px;
+      gap: 4px; font-size: 13px;
+    }
+    #pagamento[data-lento] .kit-entrega { display: none; }
+    #pagamento[data-lento] .kit-espera button { padding: 9px 12px; font-size: 13px; }
     #hotmart-checkout:not(:empty) {
       margin-inline: clamp(4px, 1.5vw, 12px);
       background: white;
       border-radius: 15px; box-shadow: 0 2px 12px #743b131a;
     }
     #hotmart-checkout iframe {
-      display: block; border-radius: inherit;
-      /* A Hotmart calcula a altura da página inteira. Usar a janela visível
-         à escala natural mantém o botão fixo e os campos à largura real. */
-      width: 100% !important; height: 100% !important;
-      min-width: 0 !important; min-height: 0 !important;
+      display: block; border: 0; border-radius: inherit;
+      width: 100%; height: 100%;
     }
     @media (max-width: 600px), (max-height: 500px) and (max-width: 932px) {
       #pagamento[open][data-formulario] {
@@ -1655,8 +1659,7 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       const links = document.querySelectorAll('a.offer__checkout');
       if (!dialog.showModal || !links.length) return;
       const url = new URL(links[0].href);
-      const offer = url.searchParams.get('off');
-      if (!offer) return;
+      if (url.origin !== 'https://pay.hotmart.com' || !url.searchParams.has('off')) return;
       dialog.querySelectorAll('a').forEach(link => { link.href = url.href; });
       const status = dialog.querySelector('[role="status"]');
       const form = dialog.querySelector('#email-acesso');
@@ -1670,7 +1673,7 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       const viewport = window.visualViewport;
       const toque = matchMedia('(any-pointer: coarse)');
       const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
-      let biblioteca, observador;
+      let observador;
       let preparado = false;
 
       function ajustarJanela() {
@@ -1711,28 +1714,6 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         viewport?.removeEventListener('scroll', ajustarJanela);
       });
 
-      function carregarHotmart(prioridade) {
-        if (window.checkoutElements?.init) return Promise.resolve(window.checkoutElements);
-        if (biblioteca) return biblioteca;
-        biblioteca = new Promise((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src = 'https://checkout.hotmart.com/lib/hotmart-checkout-elements.js';
-          script.async = true;
-          script.fetchPriority = prioridade;
-          const limite = setTimeout(() => { script.remove(); reject(); }, 12000);
-          script.onload = () => {
-            clearTimeout(limite);
-            window.checkoutElements?.init ? resolve(window.checkoutElements) : reject();
-          };
-          script.onerror = () => { clearTimeout(limite); script.remove(); reject(); };
-          document.head.append(script);
-        }).catch(() => {
-          biblioteca = null; // Permitir nova tentativa se a ligação falhar antes do envio.
-          return null;
-        });
-        return biblioteca;
-      }
-
       // Preparar os recursos sem abrir uma sessão de pagamento nem enviar o e-mail.
       function prepararCheckout() {
         if (preparado) return;
@@ -1742,7 +1723,6 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         ligacaoPagamento.rel = 'preconnect';
         ligacaoPagamento.href = url.origin;
         document.head.append(ligacaoPagamento);
-        carregarHotmart('low');
         dialog.querySelectorAll('img').forEach(img => {
           img.fetchPriority = 'low';
           img.loading = 'eager';
@@ -1775,14 +1755,24 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         painel.setAttribute('aria-busy', 'true');
         fechar.focus({ preventScroll: true });
         let pendente = true;
+        // Recursos secundários da Hotmart podem atrasar o evento load mesmo
+        // com os campos disponíveis. Não apagar um formulário em utilização.
         const aviso = setTimeout(() => {
-          status.textContent = 'A Hotmart ainda está a carregar. Podes aguardar ou selecionar «Abrir na Hotmart».';
-        }, 6000);
-        const limite = setTimeout(fail, 20000);
+          dialog.setAttribute('data-lento', '');
+          status.textContent = 'A carregar a Hotmart…';
+          painel.removeAttribute('inert');
+        }, 4000);
+        const limite = setTimeout(() => {
+          status.textContent = 'Se não abrir, tenta de novo.';
+          repetir.hidden = false;
+        }, 15000);
         function terminar() {
           pendente = false;
           clearTimeout(aviso);
           clearTimeout(limite);
+          checkout.removeEventListener('focus', apresentar);
+          dialog.removeAttribute('data-lento');
+          repetir.hidden = true;
           espera.removeAttribute('data-carregar');
           painel.removeAttribute('aria-busy');
         }
@@ -1790,33 +1780,40 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
           if (!pendente) return;
           terminar();
           painel.replaceChildren();
+          painel.setAttribute('inert', '');
           status.textContent = 'Não foi possível carregar o pagamento. Tenta novamente ou seleciona «Abrir na Hotmart».';
           repetir.hidden = false;
           espera.scrollTop = 0;
         }
-        carregarHotmart('high').then(elements => {
+        function apresentar() {
           if (!pendente) return;
-          if (!elements) return fail();
-          const checkout = elements.init('inlineCheckout', {
-            offer,
-            locale: 'pt',
-            prefilledInfo: { email: campo.value.trim() },
-            // O evento do SDK indica que o formulário está pronto, ao contrário do load do iframe.
-            onLoad() {
-              if (!pendente) return;
-              terminar();
-              form.reset();
-              status.hidden = true;
-              mostrarKit(false);
-              verKit.hidden = !banner.classList.contains('pronta');
-            },
-            onLoadDataError: fail
-          });
-          checkout.mount('#hotmart-checkout');
-          painel.querySelector('iframe').title = 'Pagamento seguro na Hotmart';
-        }).catch(fail);
+          terminar();
+          repetir.onclick = null;
+          form.reset();
+          status.hidden = true;
+          mostrarKit(false);
+          verKit.hidden = !banner.classList.contains('pronta');
+        }
+        // A página da oferta (checkoutMode=10) coloca o botão à largura
+        // dos campos, logo abaixo do total. A Hotmart processa a compra.
+        const destino = new URL(url);
+        destino.searchParams.set('email', campo.value.trim());
+        const checkout = document.createElement('iframe');
+        checkout.title = 'Pagamento seguro na Hotmart';
+        checkout.allow = 'clipboard-write; payment *';
+        checkout.referrerPolicy = 'strict-origin-when-cross-origin';
+        repetir.onclick = () => {
+          if (pendente) terminar();
+          painel.setAttribute('inert', '');
+          iniciarPagamento();
+        };
+        if (!navigator.onLine) return fail();
+        checkout.addEventListener('error', fail, { once: true });
+        checkout.addEventListener('focus', apresentar, { once: true });
+        checkout.addEventListener('load', apresentar, { once: true });
+        checkout.src = destino.href;
+        painel.replaceChildren(checkout);
       }
-      repetir.addEventListener('click', iniciarPagamento);
       form.addEventListener('submit', event => {
         event.preventDefault();
         if (form.hidden || dialog.hasAttribute('data-saida')) return;
