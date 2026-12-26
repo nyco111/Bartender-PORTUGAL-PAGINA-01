@@ -94,6 +94,8 @@ html:has(#pagamento[open]) { overflow: hidden; }
   border-top: 1px solid #edcfb0; background: #fff9f2; padding: 8px 5%;
 }
 .kit-actions { padding: 0 5% max(15px, env(safe-area-inset-bottom)); }
+#demo-note { display: block; margin-top: 8px; text-align: center; color: #79482c; font-size: 12px; }
+.kit-pay[hidden] + #demo-note { display: none; }
 #pagamento .kit-actions > button {
   width: 100%; background: linear-gradient(#329144,#096727); border-radius: 25px;
   color: white; min-height: 46px; box-shadow: 0 4px 9px #12522025;
@@ -339,7 +341,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
 #pagamento .pay-options .kit-apple {
   grid-column: 1 / -1; background: #050505; color: white; font-size: 17px;
 }
-.email-title { display: block; margin-bottom: 5px; font-weight: 700; }
+.email-title { display: block; margin: 10px 0 5px; font-weight: 700; }
 .kit-email { width: 100%; min-height: 42px; font: inherit; color: inherit; }
 .pay-panel { margin-top: 10px; }
 .alternative { padding: 12px; border: 1px solid #e3c8b2; border-radius: 12px; background: #fff; }

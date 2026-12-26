@@ -26,7 +26,7 @@
     const { extras, total } = cart();
     find('.kit-bottom .kit-total b').textContent = extras.length ? 'Total · Kit + ' + extras.length + (extras.length === 1 ? ' extra' : ' extras') : 'Total · Só o kit';
     find('.kit-bottom .kit-total strong').textContent = total;
-    pay.textContent = 'Simular com ' + (pay.dataset.method === 'Cartão' ? 'cartão' : pay.dataset.method) + ' · ' + total;
+    pay.textContent = 'Comprar agora · ' + total;
   }
 
   form.addEventListener('change', update);
