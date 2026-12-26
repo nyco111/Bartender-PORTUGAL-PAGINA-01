@@ -199,7 +199,7 @@ function render(selected) {
   state();
 }
 function showMethod() {
-  $('#expresso').hidden = !preview || requested.get('wallet') !== 'demo' || !!market.local;
+  $('#expresso').hidden = !preview || local;
   $('#exemplo').hidden = !preview || local;
   $('.cartao').hidden = local || !$('#methods').hidden || !$('#expresso').hidden;
   billing.hidden = billing.disabled = true;
@@ -554,9 +554,10 @@ form.onsubmit = async (event) => {
       const data = await post('simular', {
         ref,
         country: code,
-        ...(local ? { method: 'voucher' } : {}),
+        ...(wallet ? { method: 'apple_pay' } : local ? { method: 'voucher' } : {}),
       });
-      if (data.status !== 'simulated' || data.amount !== amount || data.currency !== currency)
+      if (data.status !== 'simulated' || data.amount !== amount || data.currency !== currency ||
+          data.country !== code || data.ref !== ref || (wallet && data.method !== 'apple_pay'))
         throw Error();
       if (local) return showReference(data.voucher);
       return result(t.done, (wallet ? 'Apple Pay' : t.card) + ' · ' + price + ' · ' + t.demoNote);

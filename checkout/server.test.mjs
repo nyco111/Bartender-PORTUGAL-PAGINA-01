@@ -193,7 +193,7 @@ test('A prévia não usa URLs de cobrança nem permite pagar', async (t) => {
     assert.equal(code, 200);
     assert.doesNotMatch(source, /hotmart|other-checkout|other-frame/i);
   }
-  for (const method of ['multibanco', 'mbway', 'paypal', 'apple_pay']) {
+  for (const method of ['multibanco', 'mbway', 'paypal']) {
     const data = { ref: randomUUID(), country: 'PT', method };
     assert.equal((await request('/api/simular', data))[0], 400);
   }
@@ -213,6 +213,14 @@ test('A prévia não usa URLs de cobrança nem permite pagar', async (t) => {
   }
   const ref = randomUUID(),
     country = 'PT';
+  await t.test('Apple Pay local usa a oferta portuguesa e não aceita cobrança nem dados da carteira', async () => {
+    const data = { ref, country, method: 'apple_pay' };
+    const [code, reply] = await request('/api/simular', data);
+    assert.equal(code, 200);
+    assert.deepEqual(JSON.parse(reply), { ...data, status: 'simulated', currency: 'EUR', amount: 1999 });
+    assert.equal((await request('/api/simular', { ...data, token: 'test' }))[0], 400);
+    assert.equal((await request('/api/pagar', data))[0], 400);
+  });
   assert.equal((await request('/api/pagar', { ref, country }))[0], 404);
   assert.equal((await request('/api/simular', { ref }, 'https://example.org'))[0], 403);
   assert.equal((await request('/api/simular', { ref, country, amount: 1 }))[0], 404);

@@ -25,7 +25,7 @@ Na pasta checkout, com Node.js 22.13 ou posterior, execute `node server.mjs`. Ab
 
 Os preços vêm da oferta existente. Não há conversão automática de moeda. Em prévia, o país indicado no URL tem prioridade inicial, seguido da seleção desta sessão. Sem indicação, tenta-se a localização por IP já usada na página e usa-se a região do navegador ou Portugal como alternativa. O país pode ser corrigido antes do pagamento. Uma resposta de localização tardia não altera o formulário em utilização.
 
-A prévia envia apenas a referência e o país ao simulador local. Use apenas dados fictícios. Por defeito, a [prévia portuguesa](http://localhost:51793/?country=PT#pagamento) só apresenta cartão. O exemplo visual de Apple Pay está separado em [demonstração de carteira](http://localhost:51793/?country=PT&wallet=demo#pagamento) e nunca processa pagamentos. A integração do cartão usa o Payment Element v3 nos dois modos com credenciais. Os campos alojados são traduzidos conforme os idiomas disponíveis no SDK da Pagou.ai.
+A prévia envia apenas a referência e o país ao simulador local. Use apenas dados fictícios. A [prévia portuguesa](http://localhost:51793/?country=PT#pagamento) mostra a simulação de Apple Pay e cartão. A simulação de Apple Pay envia apenas o nome do método, o país e a referência ao servidor local. Não abre a Carteira nem aceita tokens ou pagamentos. A integração do cartão usa o Payment Element v3 nos dois modos com credenciais. Os campos alojados são traduzidos conforme os idiomas disponíveis no SDK da Pagou.ai.
 
 ## Métodos locais
 

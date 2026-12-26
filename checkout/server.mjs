@@ -305,6 +305,11 @@ async function serve(req, res) {
   }
   if (!enabled.includes(country) || (live && !enabled.includes(detected))) return send(400, {});
   const method = body.method === undefined ? 'credit_card' : body.method;
+  if (route === '/api/simular' && preview && method === 'apple_pay') {
+    if (Object.keys(body).length !== 3) return send(400, {});
+    const { currency, amount } = market(country);
+    return send(200, { status: 'simulated', method, country, currency, amount, ref });
+  }
   if (method !== 'credit_card' && (method !== 'voucher' || !regional.includes(country)))
     return send(400, {});
   const offer = { ...market(country), method };
