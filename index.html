@@ -824,42 +824,61 @@
     }
     #pagamento header button:hover { color: #952719; }
     #pagamento header button:focus-visible { outline: 2px solid var(--heading-brown); outline-offset: -7px; }
-    #pagamento[data-formulario] {
-      --espaco-inferior: max(6px, env(safe-area-inset-bottom, 0px));
+    #pagamento[open][data-formulario] {
+      display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
       height: min(94vh, calc(var(--altura, 100vh) - 16px));
-      overflow-anchor: none; scroll-snap-type: y proximity;
+      overflow: hidden; padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
     }
-    [data-formulario] .kit-entrega {
-      width: min(100%, 480px, 54vh); margin-inline: auto;
-      max-width: max(100px, 85dvh - 200px);
+    #pagamento header #ver-kit {
+      width: auto; padding: 0 7px; font: 600 12px system-ui, sans-serif;
+      background: none; text-decoration: underline; text-underline-offset: 3px;
     }
+    #pagamento[data-email] #ver-kit, #pagamento[data-email] .kit-espera { display: none; }
+    .kit-espera:not([hidden]) {
+      grid-area: 2 / 1; overflow: auto; overscroll-behavior: contain;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      padding-block: 14px;
+    }
+    #pagamento .kit-espera p:not([hidden]) {
+      display: flex; gap: 12px; align-items: center; justify-content: center;
+      padding: 0 18px; max-width: 420px; font-weight: 600; color: var(--heading-brown);
+    }
+    #pagamento .kit-espera [role="status"] { margin-top: auto; }
+    .kit-espera[data-carregar] p::before {
+      content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%;
+      border: 3px solid #096d2930; border-top-color: #096d29;
+    }
+    .kit-espera button {
+      background: #10663c; color: white; cursor: pointer; border: none;
+      padding: 13px 24px; font: 700 15px system-ui, sans-serif; border-radius: 24px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .kit-espera[data-carregar] p::before { animation: rodar .8s linear infinite; }
+      @keyframes rodar { to { transform: rotate(360deg); } }
+      #hotmart-checkout:not([inert]) { animation: revelar-fundo 160ms ease-out; }
+    }
+    .kit-espera .kit-entrega {
+      width: min(100%, 480px, 64vh); margin: 0 auto auto; flex: none;
+    }
+    /* O formulário tem a sua própria rolagem. O banner nunca disputa
+       espaço com os campos ou com a barra de compra da Hotmart. */
+    #hotmart-checkout { grid-area: 2 / 1; min-height: 0; overflow: hidden; }
+    #hotmart-checkout[inert] { visibility: hidden; }
     #hotmart-checkout:not(:empty) {
-      margin: 0 clamp(4px, 1.5vw, 12px) var(--espaco-inferior, 10px);
+      margin-inline: clamp(4px, 1.5vw, 12px);
       background: white;
       border-radius: 15px; box-shadow: 0 2px 12px #743b131a;
     }
-    #hotmart-checkout iframe { display: block; width: 100%; border-radius: inherit; }
-    /* A Hotmart fixa a barra de compra ao fundo do iframe e envia a altura
-       de todo o documento. Limitar o iframe à janela mantém a barra à vista. */
-    [data-formulario] #hotmart-checkout {
-      height: calc(100% - var(--barra, 49px) - var(--espaco-inferior));
-      scroll-snap-align: end; scroll-margin-bottom: var(--espaco-inferior);
-    }
-    [data-formulario] #hotmart-checkout iframe {
+    #hotmart-checkout iframe {
+      display: block; border-radius: inherit;
       width: calc(100% / var(--escala, 1)) !important;
-      height: calc(var(--visivel, 100%) / var(--escala, 1)) !important;
+      height: calc(100% / var(--escala, 1)) !important;
       transform-origin: top left; transform: scale(var(--escala, 1));
       min-width: 0 !important; min-height: 0 !important;
     }
     @media (max-width: 600px) {
       #pagamento[data-formulario] { width: 100vw; max-width: 100vw; }
       #pagamento[data-formulario] #hotmart-checkout { margin-inline: 0; }
-    }
-    @media (min-width: 360px) and (max-width: 859px) {
-      [data-formulario] #hotmart-checkout iframe { --escala: 1.1; }
-    }
-    @media (min-width: 390px) and (max-width: 859px) {
-      [data-formulario] #hotmart-checkout iframe { --escala: 1.18; }
     }
     @media (min-width: 860px) {
       #pagamento[data-formulario] { width: 832px; }
@@ -1587,7 +1606,8 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
 </script>
   <dialog id="pagamento" data-email aria-labelledby="pagamento-titulo">
     <header>
-      <strong id="pagamento-titulo"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>Finalizar compra</strong>
+      <strong id="pagamento-titulo"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>Pagamento</strong>
+      <button type="button" id="ver-kit" aria-controls="resumo-kit" aria-expanded="false" hidden>Ver kit</button>
       <a target="_top" rel="noopener noreferrer">Abrir na Hotmart<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
       <form method="dialog"><button aria-label="Fechar">×</button></form>
     </header>
@@ -1614,18 +1634,21 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         </footer>
       </div>
     </form>
-    <div class="kit-entrega">
-      <picture>
-        <source type="image/avif" srcset="assets/checkout-entrega-kit.avif">
-        <img src="assets/checkout-entrega-kit.webp" width="1211" height="1299" alt="Kit digital com 312 fichas ilustradas de cocktails, 4 bónus e acesso à app. Conclui o pagamento, recebe o acesso por e-mail e começa a usar o kit." loading="lazy" decoding="async">
-      </picture>
-      <picture>
-        <source type="image/avif" srcset="assets/09-garanzia-480.avif?v=15">
-        <img class="kit-selo" src="assets/09-garanzia.webp?v=15" width="480" height="480" alt="Garantia de reembolso de 15 dias" loading="lazy">
-      </picture>
+    <div id="resumo-kit" class="kit-espera" hidden>
+      <p role="status"></p>
+      <button type="button" id="repetir" hidden>Tentar novamente</button>
+      <div class="kit-entrega">
+        <picture>
+          <source type="image/avif" srcset="assets/checkout-entrega-kit.avif">
+          <img src="assets/checkout-entrega-kit.webp" width="1211" height="1299" alt="Kit digital com 312 fichas ilustradas de cocktails, 4 bónus e acesso à app. Conclui o pagamento, recebe o acesso por e-mail e começa a usar o kit." loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="assets/09-garanzia-480.avif?v=15">
+          <img class="kit-selo" src="assets/09-garanzia.webp?v=15" width="480" height="480" alt="Garantia de reembolso de 15 dias" loading="lazy">
+        </picture>
+      </div>
     </div>
-    <p role="status" hidden>A carregar o pagamento…</p>
-    <div id="hotmart-checkout"></div>
+    <div id="hotmart-checkout" inert></div>
   </dialog>
   <script>
     (() => {
@@ -1640,7 +1663,10 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       const form = dialog.querySelector('#email-acesso');
       const banner = dialog.querySelector('.kit-entrega');
       const painel = dialog.querySelector('#hotmart-checkout');
-      const cabecalho = dialog.querySelector('header');
+      const espera = dialog.querySelector('.kit-espera');
+      const repetir = dialog.querySelector('#repetir');
+      const verKit = dialog.querySelector('#ver-kit');
+      const fechar = dialog.querySelector('header form button');
       const campo = form.querySelector('input');
       const viewport = window.visualViewport;
       const toque = matchMedia('(any-pointer: coarse)');
@@ -1648,20 +1674,14 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       let biblioteca, observador;
       let preparado = false;
 
-      function ajustarFormulario() {
-        if (!dialog.open || !dialog.hasAttribute('data-formulario')) return;
-        const barra = cabecalho.offsetHeight;
-        dialog.style.setProperty('--barra', barra + 'px');
-        const altura = painel.clientHeight;
-        if (!altura) return;
-        const acima = Math.max(0, painel.offsetTop - barra - dialog.scrollTop);
-        // A reserva de espaço deixa o banner deslizar para fora sem deslocar o botão.
-        painel.style.setProperty('--visivel', Math.min(altura, Math.max(110, altura - acima)) + 'px');
-      }
-      dialog.addEventListener('scroll', ajustarFormulario, { passive: true });
+      // Aproveitar a largura sem reduzir o formulário abaixo dos 320 px da Hotmart.
       if ('ResizeObserver' in window) {
-        const tamanho = new ResizeObserver(ajustarFormulario);
-        [dialog, banner, cabecalho, status].forEach(el => tamanho.observe(el));
+        new ResizeObserver(([entry]) => {
+          const largura = entry.contentRect.width;
+          if (!largura) return;
+          const escala = largura >= 768 ? 1 : Math.max(1, Math.min(1.25, largura / 320));
+          painel.style.setProperty('--escala', escala);
+        }).observe(painel);
       }
 
       function ajustarJanela() {
@@ -1674,10 +1694,6 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         dialog.style.setProperty('--altura', util + 'px');
         dialog.toggleAttribute('data-compacto', util < 500);
         dialog.toggleAttribute('data-minimo', util < 310);
-        if (teclado && dialog.open && dialog.hasAttribute('data-formulario')) {
-          dialog.scrollTop = dialog.scrollHeight;
-        }
-        ajustarFormulario();
       }
 
       function fecharJanela(event) {
@@ -1700,20 +1716,26 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       dialog.querySelector('form[method="dialog"]').addEventListener('submit', fecharJanela);
       dialog.addEventListener('cancel', fecharJanela);
       dialog.addEventListener('close', () => {
+        if (verKit.getAttribute('aria-expanded') === 'true') mostrarKit(false);
         window.removeEventListener('resize', ajustarJanela);
         viewport?.removeEventListener('resize', ajustarJanela);
         viewport?.removeEventListener('scroll', ajustarJanela);
       });
 
       function carregarHotmart(prioridade) {
+        if (window.checkoutElements?.init) return Promise.resolve(window.checkoutElements);
         if (biblioteca) return biblioteca;
         biblioteca = new Promise((resolve, reject) => {
           const script = document.createElement('script');
           script.src = 'https://checkout.hotmart.com/lib/hotmart-checkout-elements.js';
           script.async = true;
           script.fetchPriority = prioridade;
-          script.onload = () => window.checkoutElements?.init ? resolve(window.checkoutElements) : reject();
-          script.onerror = () => { script.remove(); reject(); };
+          const limite = setTimeout(() => { script.remove(); reject(); }, 12000);
+          script.onload = () => {
+            clearTimeout(limite);
+            window.checkoutElements?.init ? resolve(window.checkoutElements) : reject();
+          };
+          script.onerror = () => { clearTimeout(limite); script.remove(); reject(); };
           document.head.append(script);
         }).catch(() => {
           biblioteca = null; // Permitir nova tentativa se a ligação falhar antes do envio.
@@ -1727,6 +1749,10 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         if (preparado) return;
         preparado = true;
         observador?.disconnect();
+        const ligacaoPagamento = document.createElement('link');
+        ligacaoPagamento.rel = 'preconnect';
+        ligacaoPagamento.href = url.origin;
+        document.head.append(ligacaoPagamento);
         carregarHotmart('low');
         dialog.querySelectorAll('img').forEach(img => {
           img.fetchPriority = 'low';
@@ -1742,59 +1768,84 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         document.querySelectorAll('[data-carousel], .offer').forEach(section => observador.observe(section));
       }
 
-      // Negociar a ligação ao servidor de pagamento enquanto o cliente escreve.
-      form.addEventListener('focusin', () => {
-        const ligacaoPagamento = document.createElement('link');
-        ligacaoPagamento.rel = 'preconnect';
-        ligacaoPagamento.href = url.origin;
-        document.head.append(ligacaoPagamento);
-      }, { once: true });
+      function mostrarKit(abrir) {
+        espera.hidden = !abrir;
+        painel.toggleAttribute('inert', abrir);
+        verKit.setAttribute('aria-expanded', String(abrir));
+        verKit.textContent = abrir ? 'Voltar' : 'Ver kit';
+        espera.scrollTop = 0;
+      }
+      verKit.addEventListener('click', () => mostrarKit(espera.hidden));
 
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        if (form.hidden || dialog.hasAttribute('data-saida')) return;
-        const email = campo.value.trim();
-        dialog.removeAttribute('data-email');
-        form.hidden = true;
-        form.reset();
-        status.hidden = false;
-        dialog.scrollTop = 0;
-        dialog.querySelector('header button').focus({ preventScroll: true });
-        // Apresentar a arte e o selo juntos, sem atrasar o formulário da Hotmart.
-        Promise.all(Array.from(banner.querySelectorAll('img'), img => {
-          img.fetchPriority = 'high';
-          return img.decode();
-        })).then(() => banner.classList.add('pronta'))
-           .catch(() => { banner.hidden = true; });
-        const timeout = setTimeout(() => {
-          status.textContent = 'Se o pagamento demorar, seleciona «Abrir na Hotmart».';
-        }, 10000);
+      function iniciarPagamento() {
+        repetir.hidden = true;
+        espera.hidden = false;
+        espera.scrollTop = 0;
+        espera.setAttribute('data-carregar', '');
+        status.textContent = 'A preparar o pagamento seguro…';
+        painel.setAttribute('aria-busy', 'true');
+        fechar.focus({ preventScroll: true });
+        let pendente = true;
+        const aviso = setTimeout(() => {
+          status.textContent = 'A Hotmart ainda está a carregar. Podes aguardar ou selecionar «Abrir na Hotmart».';
+        }, 6000);
+        const limite = setTimeout(fail, 20000);
+        function terminar() {
+          pendente = false;
+          clearTimeout(aviso);
+          clearTimeout(limite);
+          espera.removeAttribute('data-carregar');
+          painel.removeAttribute('aria-busy');
+        }
         function fail() {
-          clearTimeout(timeout);
-          dialog.removeAttribute('data-formulario');
-          status.hidden = false;
-          status.textContent = 'Não foi possível carregar o pagamento. Seleciona «Abrir na Hotmart» para continuar.';
+          if (!pendente) return;
+          terminar();
+          painel.replaceChildren();
+          status.textContent = 'Não foi possível carregar o pagamento. Tenta novamente ou seleciona «Abrir na Hotmart».';
+          repetir.hidden = false;
+          espera.scrollTop = 0;
         }
         carregarHotmart('high').then(elements => {
+          if (!pendente) return;
           if (!elements) return fail();
           const checkout = elements.init('inlineCheckout', {
             offer,
             locale: 'pt',
-            prefilledInfo: { email },
-            onLoad() { clearTimeout(timeout); status.hidden = true; ajustarFormulario(); },
+            prefilledInfo: { email: campo.value.trim() },
+            // O evento do SDK indica que o formulário está pronto, ao contrário do load do iframe.
+            onLoad() {
+              if (!pendente) return;
+              terminar();
+              form.reset();
+              status.hidden = true;
+              mostrarKit(false);
+              verKit.hidden = !banner.classList.contains('pronta');
+            },
             onLoadDataError: fail
           });
           checkout.mount('#hotmart-checkout');
-          dialog.querySelector('iframe').title = 'Pagamento seguro na Hotmart';
-          dialog.setAttribute('data-formulario', '');
-          ajustarFormulario();
+          painel.querySelector('iframe').title = 'Pagamento seguro na Hotmart';
         }).catch(fail);
+      }
+      repetir.addEventListener('click', iniciarPagamento);
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (form.hidden || dialog.hasAttribute('data-saida')) return;
+        dialog.removeAttribute('data-email');
+        dialog.setAttribute('data-formulario', '');
+        form.hidden = true;
+        iniciarPagamento();
+        Promise.all(Array.from(banner.querySelectorAll('img'), img => img.decode()))
+          .then(() => {
+            banner.classList.add('pronta');
+            if (status.hidden) verKit.hidden = false;
+          })
+          .catch(() => { banner.hidden = true; });
       });
       links.forEach(link => link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.href !== url.href) return;
         ajustarJanela();
         dialog.showModal();
-        ajustarFormulario();
         event.preventDefault();
         window.addEventListener('resize', ajustarJanela);
         viewport?.addEventListener('resize', ajustarJanela);
