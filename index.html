@@ -779,6 +779,15 @@
       scrollbar-width: thin; scrollbar-color: #bd875a transparent; scroll-padding-top: 52px;
     }
     #pagamento::backdrop { background: rgb(21 14 9 / .72); backdrop-filter: blur(4px); }
+    @media (prefers-reduced-motion: no-preference) {
+      #pagamento[open] { animation: abrir-pagamento 260ms cubic-bezier(.2,.8,.25,1); }
+      #pagamento[open]::backdrop { animation: revelar-fundo 210ms ease-out; }
+      @keyframes abrir-pagamento {
+        from { opacity: 0; transform: translateY(10px) scale(.985); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes revelar-fundo { from { opacity: 0; } to { opacity: 1; } }
+    }
     #pagamento header {
       position: sticky; top: 0; z-index: 1; background: #ffe5ce var(--offer-background);
       padding: 2px 4px 2px clamp(12px, 4vw, 22px); border-bottom: 1px solid var(--offer-join-tint);
@@ -827,12 +836,9 @@
       background: var(--offer-join-tint);
     }
     .kit-banner b {
-      display: flex; align-items: center; gap: .5em; color: #9b231a;
+      display: block; color: #9b231a;
       font: 400 clamp(13px, 3.7vw, 17px)/1.2 var(--heading-font);
       letter-spacing: .075em; text-transform: uppercase;
-    }
-    .kit-banner b::before, .kit-banner b::after {
-      content: ""; flex: 1; height: 1.5px; background: currentColor;
     }
     .kit-banner strong { display: block; margin: 7px 0; font: 400 clamp(23px, 6.7vw, 32px)/1.11 var(--heading-font); }
     @supports (background-clip: text) {
@@ -1586,6 +1592,55 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       dialog.querySelectorAll('a').forEach(link => { link.href = url.href; });
       const status = dialog.querySelector('[role="status"]');
       const form = dialog.querySelector('#email-acesso');
+      const banner = dialog.querySelector('.kit-entrega');
+      let biblioteca, observador;
+      let preparado = false;
+
+      function carregarHotmart(prioridade) {
+        if (biblioteca) return biblioteca;
+        biblioteca = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://checkout.hotmart.com/lib/hotmart-checkout-elements.js';
+          script.async = true;
+          script.fetchPriority = prioridade;
+          script.onload = () => window.checkoutElements?.init ? resolve(window.checkoutElements) : reject();
+          script.onerror = () => { script.remove(); reject(); };
+          document.head.append(script);
+        }).catch(() => {
+          biblioteca = null; // Permitir nova tentativa se a ligação falhar antes do envio.
+          return null;
+        });
+        return biblioteca;
+      }
+
+      // Preparar os recursos sem abrir uma sessão de pagamento nem enviar o e-mail.
+      function prepararCheckout() {
+        if (preparado) return;
+        preparado = true;
+        observador?.disconnect();
+        carregarHotmart('low');
+        dialog.querySelectorAll('img').forEach(img => {
+          img.fetchPriority = 'low';
+          img.loading = 'eager';
+          img.decode?.().catch(() => {});
+        });
+      }
+      const ligacao = navigator.connection;
+      if ('IntersectionObserver' in window && !ligacao?.saveData && !/2g$/.test(ligacao?.effectiveType)) {
+        observador = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) prepararCheckout();
+        });
+        document.querySelectorAll('[data-carousel], .offer').forEach(section => observador.observe(section));
+      }
+
+      // Negociar a ligação ao servidor de pagamento enquanto o cliente escreve.
+      form.addEventListener('focusin', () => {
+        const ligacaoPagamento = document.createElement('link');
+        ligacaoPagamento.rel = 'preconnect';
+        ligacaoPagamento.href = url.origin;
+        document.head.append(ligacaoPagamento);
+      }, { once: true });
+
       form.addEventListener('submit', event => {
         event.preventDefault();
         if (form.hidden) return;
@@ -1597,13 +1652,11 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
         dialog.scrollTop = 0;
         dialog.querySelector('header button').focus({ preventScroll: true });
         // Apresentar a arte e o selo juntos, sem atrasar o formulário da Hotmart.
-        const banner = dialog.querySelector('.kit-entrega');
         Promise.all(Array.from(banner.querySelectorAll('img'), img => {
-          img.loading = 'eager';
+          img.fetchPriority = 'high';
           return img.decode();
         })).then(() => banner.classList.add('pronta'))
            .catch(() => { banner.hidden = true; });
-        const script = document.createElement('script');
         const timeout = setTimeout(() => {
           status.textContent = 'Se o pagamento demorar, seleciona «Abrir na Hotmart».';
         }, 10000);
@@ -1612,27 +1665,24 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
           status.hidden = false;
           status.textContent = 'Não foi possível carregar o pagamento. Seleciona «Abrir na Hotmart» para continuar.';
         }
-        script.onerror = fail;
-        script.onload = () => {
-          try {
-            const checkout = window.checkoutElements.init('inlineCheckout', {
-              offer,
-              locale: 'pt',
-              prefilledInfo: { email },
-              onLoad() { clearTimeout(timeout); status.hidden = true; },
-              onLoadDataError: fail
-            });
-            checkout.mount('#hotmart-checkout');
-            dialog.querySelector('iframe').title = 'Pagamento seguro na Hotmart';
-          } catch { fail(); }
-        };
-        script.src = 'https://checkout.hotmart.com/lib/hotmart-checkout-elements.js';
-        document.head.append(script);
+        carregarHotmart('high').then(elements => {
+          if (!elements) return fail();
+          const checkout = elements.init('inlineCheckout', {
+            offer,
+            locale: 'pt',
+            prefilledInfo: { email },
+            onLoad() { clearTimeout(timeout); status.hidden = true; },
+            onLoadDataError: fail
+          });
+          checkout.mount('#hotmart-checkout');
+          dialog.querySelector('iframe').title = 'Pagamento seguro na Hotmart';
+        }).catch(fail);
       });
       links.forEach(link => link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || link.href !== url.href) return;
         dialog.showModal();
         event.preventDefault();
+        if (!form.hidden) prepararCheckout();
       }));
     })();
   </script>
