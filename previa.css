@@ -88,7 +88,9 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .kit-total { margin: 8px 0; }
 .kit-bottom {
   position: sticky; bottom: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
   border-top: 1px solid #edcfb0; background: #fff9f2; padding: 8px 5%;
+  box-shadow: 0 -4px 12px #58320c0a;
 }
 .kit-actions { padding: 0 5% max(15px, env(safe-area-inset-bottom)); }
 #pagamento .kit-actions > button {
@@ -211,7 +213,11 @@ html:has(#pagamento[open]) { overflow: hidden; }
   .kit-header img { max-width: 110px; margin-right: 14px; }
 }
 
-.kit-bottom .kit-total { margin: 0; }
+.kit-bottom .kit-total {
+  margin: 0; flex-direction: column; align-items: flex-start; gap: 2px;
+  font-size: 12px; line-height: 1.2;
+}
+.kit-bottom .kit-total strong { white-space: nowrap; line-height: 1.25; }
 .art[data-id="PT-BEBIDAS"] img {
   clip-path:polygon(12.05% 3.13%,88.84% 3.13%,89.73% 4.46%,89.73% 95.09%,88.84% 96.43%,12.05% 96.43%,
     11.36% 96.21%,11.36% 95.76%,11.36% 95.31%,11.36% 94.87%,11.36% 94.42%,11.36% 93.97%,
@@ -309,7 +315,7 @@ html:has(#pagamento[open]) { overflow: hidden; }
   inset-block-start: calc(var(--visible-top, 0px) + var(--visible-height, 100dvh) / 2);
   translate: 0 -50%;
 }
-.kit-scroll { scroll-padding-block: 44px 60px; }
+.kit-scroll { scroll-padding-block: 44px 70px; }
 .pay-options button { isolation: isolate; }
 .pay-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 10px 0 12px; }
 #pagamento .pay-options button {
@@ -428,18 +434,24 @@ html:has(#pagamento[open]) { overflow: hidden; }
 }
 
 #pagamento .jump {
-  font-size: 12px;
-  min-height: 32px;
-  color: #14592d;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  padding: 0 3px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  flex: 0 1 62%; min-height: 48px; padding: 6px 10px; border-radius: 7px;
+  background: linear-gradient(#27883d, #096727); color: white;
+  font: 700 15px/1.25 system-ui, sans-serif;
+  box-shadow: 0 2px 5px #1252201a;
 }
-.kit-bottom .kit-total { gap: 3px; }
-.kit-bottom .kit-total strong { white-space: nowrap; }
+#pagamento .jump svg { flex: none; }
+#pagamento .jump:active { filter: brightness(.92); }
+#pagamento .jump[data-step="edit"] {
+  flex-basis: auto; padding-inline: 2px; font-size: 13px;
+  background: none; color: #14592d; box-shadow: none;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+#pagamento .jump[data-step="edit"] svg { transform: rotate(180deg); }
 .extra-heading:focus { outline: none; }
 .art[data-id="PT-NATAL-50"] { width: clamp(65px,18vw,79px); margin-inline: 0 12px; }
 @media(max-width:360px) {
-  .kit-bottom .kit-total b, #pagamento .jump { font-size: 11px; }
+  .kit-bottom .kit-total b { font-size: 11px; }
+  #pagamento .jump { font-size: 13px; gap: 5px; padding-inline: 5px; }
   .kit-bottom .kit-total strong { font-size: 19px; }
 }

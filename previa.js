@@ -52,20 +52,34 @@
 
   const jump = find('.jump');
   const heading = find('.extra-heading');
-  const inExtras = () =>
-    heading.getBoundingClientRect().top <= scroll.getBoundingClientRect().top + 60 ||
-    (scroll.scrollTop > 0 && scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 2);
+  const jumpLabels = {
+    extras: 'Continuar a compra',
+    payment: 'Ir para o pagamento',
+    edit: 'Alterar pagamento'
+  };
   function showJumpLabel() {
-    const label = inExtras() ? 'Pagamento ↑' : 'Ver extras ↓';
-    if (jump.textContent !== label) jump.textContent = label;
+    if (!modal.open || form.hidden) return;
+    const box = scroll.getBoundingClientRect();
+    const button = pay.getBoundingClientRect();
+    const atPayment = button.top + button.height / 2 <= box.bottom;
+    const atExtras = heading.getBoundingClientRect().top <= box.top + 60;
+    const step = atPayment ? 'edit' : atExtras ? 'payment' : 'extras';
+    if (jump.dataset.step === step) return;
+    jump.dataset.step = step;
+    jump.querySelector('span').textContent = jumpLabels[step];
   }
   scroll.addEventListener('scroll', showJumpLabel, { passive: true });
+  const layout = new ResizeObserver(showJumpLabel);
+  layout.observe(scroll);
+  layout.observe(form);
   jump.addEventListener('click', () => {
-    const goingBack = inExtras();
-    const target = goingBack ? find('.pay-options [aria-pressed=true]') : heading;
+    const step = jump.dataset.step;
+    const target = step === 'edit' ? find('.pay-options [aria-pressed=true]') :
+      step === 'payment' ? pay : heading;
     target.focus({ preventScroll: true });
-    const top = heading.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
-    scroll.scrollTo({ top: goingBack ? 0 : top - 4,
+    const top = step === 'payment' ? scroll.scrollHeight :
+      step === 'edit' ? 0 : heading.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop - 4;
+    scroll.scrollTo({ top,
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
 
