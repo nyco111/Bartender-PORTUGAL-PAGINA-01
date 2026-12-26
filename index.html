@@ -16,18 +16,6 @@ const legendas = [
 
   <meta charset="utf-8">
 <script>
-const checkoutPortugal = "";
-function configurarCompra(){
-  for (const link of document.querySelectorAll('.offer__checkout')) {
-    if (checkoutPortugal) link.href = checkoutPortugal;
-    else link.addEventListener('click', event => {
-      event.preventDefault();
-      window.alert('O pagamento ainda não está disponível em Portugal.');
-    });
-  }
-}
-</script>
-<script>
 function apresentarPrecos(){
     (async () => {
       const prices = {
@@ -1331,7 +1319,7 @@ function iniciarData(){
       <p class="offer__today">Oferta especial de hoje <time data-offer-date hidden></time></p>
       <p class="offer__price" data-offer-price><span class="offer__currency" data-price-prefix>EUR </span><span data-price-major>19</span><span class="offer__cents" data-price-minor>,99</span><span class="offer__currency offer__currency--suffix" data-price-suffix> €</span></p>
       <div class="offer__action">
-        <a class="offer__checkout" href="#oferta" target="_top" rel="noopener noreferrer">
+        <a class="offer__checkout" href="https://pay.hotmart.com/P109188287W?off=w3xa0gbq&amp;checkoutMode=10" target="_top" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M2 3h3l3 12h11l2-8H6"/>
             <circle cx="9" cy="20" r="1"/>
@@ -1380,7 +1368,7 @@ function iniciarData(){
       <p class="offer__today">Oferta especial de hoje <time data-offer-date hidden></time></p>
       <p class="offer__price" data-offer-price><span class="offer__currency" data-price-prefix>EUR </span><span data-price-major>19</span><span class="offer__cents" data-price-minor>,99</span><span class="offer__currency offer__currency--suffix" data-price-suffix> €</span></p>
       <div class="offer__action">
-        <a class="offer__checkout" href="#oferta" target="_top" rel="noopener noreferrer">
+        <a class="offer__checkout" href="https://pay.hotmart.com/P109188287W?off=w3xa0gbq&amp;checkoutMode=10" target="_top" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M2 3h3l3 12h11l2-8H6"/>
             <circle cx="9" cy="20" r="1"/>
@@ -1395,7 +1383,7 @@ function iniciarData(){
     <p><strong>Bartender de Respeito</strong> Produto digital. Pagamento processado pela Hotmart.</p>
   </footer>
   <script>
-apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData(); configurarCompra();
+apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
 </script>
 </body>
 </html>
