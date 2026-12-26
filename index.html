@@ -770,7 +770,7 @@
     main picture.responsive-art { display: contents; }
 
   </style>
-  <link rel="stylesheet" href="previa.css?v=4">
+  <link rel="stylesheet" href="previa.css?v=5">
 </head>
 <body>
   <main aria-label="Apresentação do Kit Completo Bartender de Respeito">
@@ -1335,7 +1335,7 @@ function iniciarData(){
 
 iniciarCarrosseis(); iniciarApp(); iniciarData();
 </script>
-  <dialog id="pagamento" aria-labelledby="kit-title" aria-describedby="simulation">
+  <dialog id="pagamento" aria-labelledby="kit-title">
     <button class="close-kit" type="button" aria-label="Fechar" autofocus>×</button>
     <div class="kit-scroll">
       <header class="kit-header">
@@ -1348,9 +1348,8 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
       </header>
       <section class="kit-content">
         <div class="kit-market"><b><img src="assets/flag-pt.svg" width="22" alt="">Portugal</b><strong>19,99 €</strong></div>
-        <p id="simulation">Simulação · Usa dados fictícios · Extras com preços de teste</p>
         <label class="email-title" for="demo-email">Onde queres receber o kit?</label>
-        <input id="demo-email" class="kit-email" type="email" autocomplete="off" spellcheck="false" maxlength="100" value="teste@example.com" placeholder="teste@example.com" required>
+        <input id="demo-email" class="kit-email" type="email" autocomplete="off" spellcheck="false" maxlength="100" value="sofia@example.com" placeholder="O teu e-mail" required>
         <h3 id="payment-options-title">Forma de pagamento</h3>
         <div class="pay-options" role="group" aria-labelledby="payment-options-title">
           <button type="button" aria-pressed="true" data-option="Cartão"><img src="assets/pay-card.svg" alt="">Cartão</button>
@@ -1360,42 +1359,67 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
           <button type="button" aria-pressed="false" data-option="Apple Pay" class="kit-apple">Apple Pay</button>
         </div>
         <div class="pay-panel" data-panel="Cartão">
-          <fieldset class="test-fields">
-            <legend>Cartão de teste</legend>
+          <fieldset class="card-fields">
+            <legend>Cartão de débito ou crédito</legend>
             <label>Nome no cartão
-              <input type="text" maxlength="70" autocomplete="off" value="Alex Test" placeholder="Nome de teste" required>
+              <input type="text" maxlength="70" autocomplete="off" value="Sofia Costa" placeholder="Nome do titular" required>
             </label>
             <label class="card-number">Número do cartão
-              <input type="text" inputmode="numeric" maxlength="19" autocomplete="off" value="4242 4242 4242 4242" placeholder="4242 4242 4242 4242" data-format="number" required>
+              <input type="text" readonly value="••••  ••••  ••••  4242">
               <i aria-hidden="true">VISA</i>
             </label>
             <label>Validade
-              <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" value="12/34" placeholder="MM/AA" data-format="expiry" required>
+              <input type="text" readonly value="12/34">
             </label>
             <label>Código de segurança
-              <input type="text" inputmode="numeric" maxlength="3" autocomplete="off" value="123" placeholder="123" data-format="security" required>
+              <input type="text" readonly value="•••">
             </label>
           </fieldset>
-          <div class="test-help">
-            <small>Usa apenas os dados fictícios.</small>
-            <button type="button" class="reset-demo">Repor dados de teste</button>
+        </div>
+        <div class="pay-panel wallet" data-panel="Apple Pay" hidden>
+          <svg class="wallet-art" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#171719"/>
+            <rect x="8" y="9" width="32" height="18" rx="4" fill="#f8b541"/>
+            <rect x="8" y="14" width="32" height="17" rx="4" fill="#5ac38e"/>
+            <rect x="8" y="19" width="32" height="17" rx="4" fill="#59aaee"/>
+            <path d="M7 24h10q7 9 14 0h10v10q0 5-5 5H12q-5 0-5-5z" fill="#444449" stroke="#171719" stroke-width="1.5"/>
+          </svg>
+          <div>
+            <label for="apple-source">Cartão na Carteira</label>
+            <select id="apple-source">
+              <option>Visa •••• 4242</option>
+              <option>Mastercard •••• 4444</option>
+            </select>
+            <p>Confirma com Face ID, Touch ID ou código.</p>
           </div>
         </div>
-        <div class="pay-panel alternative" data-panel="Apple Pay" hidden>
-          <b>Pagamento com Apple Pay</b>
-          <p>Podes escolher os extras abaixo. No fim, simula o pagamento sem usar um cartão real.</p>
+        <div class="pay-panel bank" data-panel="Multibanco" hidden>
+          <b>Pagamento por referência</b>
+          <p>Após fazeres o pedido, usa estes dados na app do teu banco ou numa caixa Multibanco.</p>
+          <dl class="bank-details">
+            <div><dt>Entidade</dt><dd>•••••</dd></div>
+            <div><dt>Referência</dt><dd>••• ••• •••</dd></div>
+            <div><dt>Montante</dt><dd data-amount></dd></div>
+          </dl>
         </div>
-        <div class="pay-panel alternative" data-panel="Multibanco" hidden>
-          <b>Pagamento por Multibanco</b>
-          <p>Na compra real, usarias a entidade, a referência e o montante para pagar no banco. Nesta simulação não é emitida uma referência válida.</p>
+        <div class="pay-panel mobile-pay" data-panel="MB WAY" hidden>
+          <label for="mobile">Telemóvel associado ao MB WAY</label>
+          <div class="phone-field">
+            <span><img src="assets/flag-pt.svg" width="21" alt="Portugal">+351</span>
+            <input id="mobile" type="tel" inputmode="tel" autocomplete="off" maxlength="16" placeholder="9XX XXX XXX" pattern="9[0-9]{2} [0-9]{3} [0-9]{3}" aria-describedby="mobile-info">
+          </div>
+          <p id="mobile-info">Confirma o pagamento na app MB WAY.</p>
         </div>
-        <div class="pay-panel alternative" data-panel="MB WAY" hidden>
-          <b>Pagamento por MB WAY</b>
-          <p>Na compra real, confirmarias o pedido na app MB WAY. Esta simulação não envia notificações.</p>
-        </div>
-        <div class="pay-panel alternative" data-panel="PayPal" hidden>
-          <b>Pagamento por PayPal</b>
-          <p>Na compra real, confirmarias o valor na tua conta PayPal. Nesta simulação não precisas de iniciar sessão.</p>
+        <div class="pay-panel wallet" data-panel="PayPal" hidden>
+          <span class="paypal-art"><img src="assets/pay-paypal.svg" alt=""></span>
+          <div>
+            <label for="paypal-source">Pagar com PayPal</label>
+            <select id="paypal-source">
+              <option>Saldo PayPal</option>
+              <option>Visa •••• 4242</option>
+            </select>
+            <p>Confirma a compra na tua conta PayPal.</p>
+          </div>
         </div>
         <h3 class="extra-heading" tabindex="-1">Completa o teu kit <small>· Opcional</small></h3>
         <div class="extra">
@@ -1460,22 +1484,46 @@ iniciarCarrosseis(); iniciarApp(); iniciarData();
         </div>
       </section>
       <section class="kit-review" hidden>
-        <h2 tabindex="-1">Resumo da simulação</h2>
+        <h2 tabindex="-1">Resumo do pedido</h2>
         <p class="kit-method"></p>
+        <div class="method-detail">
+          <div data-detail="Cartão" hidden>
+            <b>Visa •••• 4242</b>
+            <p>O teu banco pode pedir a confirmação da compra.</p>
+          </div>
+          <div data-detail="Multibanco" hidden>
+            <dl class="bank-details">
+              <div><dt>Entidade</dt><dd>•••••</dd></div>
+              <div><dt>Referência</dt><dd>••• ••• •••</dd></div>
+              <div><dt>Montante</dt><dd data-amount></dd></div>
+            </dl>
+            <p>Na app do teu banco, escolhe «Pagamento de serviços».</p>
+          </div>
+          <div data-detail="MB WAY" hidden>
+            <b>Confirmação na app MB WAY</b>
+            <p id="phone-summary"></p>
+          </div>
+          <div data-detail="PayPal" hidden>
+            <b></b>
+            <p>Confirma o montante na tua conta PayPal.</p>
+          </div>
+          <div data-detail="Apple Pay" hidden>
+            <b></b>
+            <p>Confirma o pagamento no teu dispositivo Apple.</p>
+          </div>
+        </div>
         <ul></ul>
         <div class="kit-total"><b>Total</b><strong></strong></div>
-        <p>Esta demonstração não cobra qualquer valor, não envia e-mails nem dá acesso ao kit.</p>
       </section>
       <div class="kit-bottom">
         <div class="kit-total" aria-live="polite" aria-atomic="true"><b>Total · Só o kit</b><button type="button" class="jump">Ver extras ↓</button><strong>19,99 €</strong></div>
       </div>
       <div class="kit-actions">
-        <button class="kit-pay" type="button" data-method="Cartão" aria-describedby="demo-note">Comprar agora · 19,99 €</button>
-        <small id="demo-note">Simulação sem cobrança</small>
+        <button class="kit-pay" type="button" data-method="Cartão">Comprar agora · 19,99 €</button>
         <button class="kit-back" type="button" hidden>Voltar à seleção</button>
       </div>
     </div>
   </dialog>
-  <script src="previa.js?v=4"></script>
+  <script src="previa.js?v=5"></script>
 </body>
 </html>

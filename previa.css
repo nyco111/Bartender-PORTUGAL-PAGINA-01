@@ -64,7 +64,6 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .kit-market b { display: flex; gap: 8px; align-items: center; }
 .kit-market img { border-radius: 3px; }
 .kit-total strong, .kit-market strong { font: 22px var(--heading-font); color: #11672b; }
-#simulation { margin: 4px 0; color: #964411; font-size: 11px; font-weight: 600; }
 .kit-content h3 { font-size: 14px; margin: 12px 0 6px; }
 .kit-content small { font-size: 12px; font-weight: 400; }
 .kit-email, .extra { border: 1px solid #e3c8b2; border-radius: 12px; background: white; }
@@ -94,8 +93,6 @@ html:has(#pagamento[open]) { overflow: hidden; }
   border-top: 1px solid #edcfb0; background: #fff9f2; padding: 8px 5%;
 }
 .kit-actions { padding: 0 5% max(15px, env(safe-area-inset-bottom)); }
-#demo-note { display: block; margin-top: 8px; text-align: center; color: #79482c; font-size: 12px; }
-.kit-pay[hidden] + #demo-note { display: none; }
 #pagamento .kit-actions > button {
   width: 100%; background: linear-gradient(#329144,#096727); border-radius: 25px;
   color: white; min-height: 46px; box-shadow: 0 4px 9px #12522025;
@@ -307,7 +304,6 @@ html:has(#pagamento[open]) { overflow: hidden; }
   transform:scale(1);
 }
 
-/* Seleção de pagamento e dados fictícios da prévia. */
 #pagamento [hidden] { display: none; }
 #pagamento {
   max-height: calc(var(--visible-height, 100dvh) - 20px);
@@ -344,35 +340,65 @@ html:has(#pagamento[open]) { overflow: hidden; }
 .email-title { display: block; margin: 10px 0 5px; font-weight: 700; }
 .kit-email { width: 100%; min-height: 42px; font: inherit; color: inherit; }
 .pay-panel { margin-top: 10px; }
-.alternative { padding: 12px; border: 1px solid #e3c8b2; border-radius: 12px; background: #fff; }
-.alternative p { font-size: 13px; line-height: 1.4; margin: 5px 0 0; }
-.test-fields { display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin:0; padding:0; border:0; min-width:0; }
-.test-fields legend { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); }
-.test-fields label {
+.pay-panel p, .method-detail p { font-size: 13px; line-height: 1.42; margin: 4px 0 0; color: #684c39; }
+.wallet, .bank, .method-detail {
+  background: white; border: 1px solid #e3c8b2; border-radius: 12px; padding: 12px;
+}
+.wallet { display: flex; align-items: center; gap: 12px; }
+.wallet-art, .paypal-art { flex: none; width: 42px; height: 42px; }
+.paypal-art { overflow: hidden; background: #eef6ff; border-radius: 12px; isolation: isolate; }
+.paypal-art img { width: 142px; max-width: none; height: auto; transform: translate(-1px,-21px); mix-blend-mode: multiply; }
+.bank-details { display: flex; justify-content: space-between; margin: 0; gap: 6px; flex-wrap: wrap; }
+.bank .bank-details { margin-top: 10px; padding-top: 8px; border-top: 1px solid #f1e1d4; }
+.bank-details dt { font-size: 11px; color: #78553a; }
+.bank-details dd { margin: 2px 0 0; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bank-details dd[data-amount] { color: #11672b; }
+.mobile-pay label { display: block; font-size: 13px; font-weight: 650; margin-bottom: 6px; }
+.phone-field, .phone-field span { display: flex; align-items: center; }
+.phone-field { border: 1px solid #e3c8b2; background: white; border-radius: 11px; padding: 0 12px; min-height: 46px; }
+.phone-field span { gap: 7px; padding-right: 10px; border-right: 1px solid #e3c8b2; }
+.phone-field img { border-radius: 3px; }
+#pagamento #mobile { border: none; outline: none; font: 16px system-ui; width: 100%; min-width: 0; color: inherit; padding: 8px 0 8px 12px; }
+.phone-field:focus-within { outline: 2px solid #188043; }
+.wallet > div { flex: 1; min-width: 0; }
+.wallet label { display: block; font-weight: 700; }
+.wallet select {
+  width: 100%; margin: 5px 0 2px; min-height: 42px; padding: 0 7px;
+  font: 16px system-ui; color: inherit; background: #fffaf4; cursor: pointer;
+  border: 1px solid #e3c8b2; border-radius: 9px;
+}
+.wallet select:focus-visible { outline: 2px solid #188043; }
+.wallet p { font-size: 12px; }
+@media (max-width: 355px) {
+  .wallet { gap: 6px; padding: 8px; }
+  .wallet select { padding-inline: 2px; }
+}
+#pagamento .kit-pay[data-method="PayPal"] { background: #ffc439; color: #102d63; box-shadow: 0 4px 9px #8d5b0020; }
+#pagamento .kit-pay[data-method="Apple Pay"] { background: #080808; }
+.card-fields { display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin:0; padding:0; border:0; min-width:0; }
+.card-fields legend { position:absolute; height:1px; width:1px; overflow:hidden; clip-path:inset(50%); }
+.card-fields label {
   position:relative; padding:5px 10px 3px; min-width:0;
   background:#fff; color:#75412b; font-size:11px; border:1px solid #e3c8b2; border-radius:9px;
 }
-.test-fields label:nth-of-type(-n+2) { grid-column: 1 / -1; }
-.test-fields input {
+.card-fields label:nth-of-type(-n+2) { grid-column: 1 / -1; }
+.card-fields input {
   display:block; width:100%; min-width:0; border:none; background:transparent; padding:0;
   color:#38291f; font: 15px/1.55 system-ui; font-variant-numeric:tabular-nums;
 }
-.test-fields .card-number input { padding-right:40px; }
-.test-fields .card-number i { position:absolute; bottom:5px; right:10px; font-size:14px; color:#153d90; font-weight:900; }
-.test-fields label:focus-within, .kit-email:focus { outline:2px solid #188043; outline-offset:0; }
-#pagamento .test-fields input:focus-visible { outline:0; }
-.test-help { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#795341; }
-#pagamento .test-help :is(small,button) { font-size:11px; }
-#pagamento .test-help button { text-decoration:underline; color:#135b2b; min-height:32px; padding:0; }
+.card-fields .card-number input { padding-right:40px; }
+.card-fields .card-number i { position:absolute; bottom:5px; right:10px; font-size:14px; color:#153d90; font-weight:900; }
+.card-fields label:focus-within, .kit-email:focus { outline:2px solid #188043; outline-offset:0; }
+#pagamento .card-fields input:focus-visible { outline:0; }
 .kit-content .extra-heading { margin-top:8px; border-top:1px solid #e7cdb9; padding-top:10px; }
 @media (max-width: 600px) {
-  .test-fields input, .kit-email { font-size:16px; }
+  .card-fields input, .kit-email { font-size:16px; }
   #pagamento { width:min(96vw,464px); }
   .kit-content, .kit-actions, .kit-bottom { padding-inline:4%; }
 }
 @media (max-width: 345px) {
-  .test-fields label { padding-inline:6px; font-size:10px; }
-  .test-fields .card-number i { right:6px; font-size:12px; }
+  .card-fields label { padding-inline:6px; font-size:10px; }
+  .card-fields .card-number i { right:6px; font-size:12px; }
 }
 @media (max-height: 490px) {
   .kit-bottom { padding: 5px 4%; }

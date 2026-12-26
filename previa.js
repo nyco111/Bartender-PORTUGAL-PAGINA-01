@@ -26,6 +26,7 @@
     const { extras, total } = cart();
     find('.kit-bottom .kit-total b').textContent = extras.length ? 'Total · Kit + ' + extras.length + (extras.length === 1 ? ' extra' : ' extras') : 'Total · Só o kit';
     find('.kit-bottom .kit-total strong').textContent = total;
+    modal.querySelectorAll('[data-amount]').forEach(el => el.textContent = total);
     pay.textContent = 'Comprar agora · ' + total;
   }
 
@@ -40,8 +41,7 @@
 
   const payOptions = [...modal.querySelectorAll('[data-option]')];
   const panels = [...modal.querySelectorAll('[data-panel]')];
-  const card = find('.test-fields');
-  const demo = [...card.querySelectorAll('input')];
+  const card = find('.card-fields');
   const mail = find('#demo-email');
   function setMethod(button) {
     payOptions.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
@@ -71,34 +71,28 @@
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
 
-  function resetTestData() {
-    for (const field of [mail, ...demo]) {
+  const mobile = find('#mobile');
+  mobile.addEventListener('input', () => {
+    const digits = mobile.value.replace(/\D/g, '').replace(/^351/, '').slice(0, 9);
+    mobile.value = digits.match(/.{1,3}/g)?.join(' ') || '';
+    mobile.setCustomValidity('');
+  });
+
+  function resetFields() {
+    for (const field of [mail, ...card.querySelectorAll('input'), mobile]) {
       field.value = field.defaultValue;
       field.setCustomValidity('');
     }
-  }
-  find('.reset-demo').addEventListener('click', resetTestData);
-  for (const field of [mail, ...demo]) {
-    field.addEventListener('input', () => {
-      field.setCustomValidity('');
-      const kind = field.dataset.format;
-      if (!kind) return;
-      const digits = field.value.replace(/\D/g, '');
-      if (kind === 'number') field.value = digits.slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
-      if (kind === 'expiry') field.value = digits.slice(0, 4).replace(/^(\d\d)(\d)/, '$1/$2');
-      if (kind === 'security') field.value = digits.slice(0, 3);
-    });
+    form.querySelectorAll('.wallet select').forEach(select => select.selectedIndex = 0);
   }
 
-  function validTestInput(method) {
+  function validInput(method) {
     if (!mail.reportValidity()) return false;
-    if (method !== 'Cartão') return true;
-    for (const field of demo) {
-      const invalid = field.dataset.format && field.value !== field.defaultValue;
-      field.setCustomValidity(invalid ? 'Usa o valor de teste ' + field.defaultValue + ' ou repõe os dados.' : '');
-      if (!field.reportValidity()) return false;
+    if (method === 'MB WAY') {
+      mobile.setCustomValidity(mobile.validity.patternMismatch ? 'Indica um número português com nove algarismos.' : '');
+      return mobile.reportValidity();
     }
-    return true;
+    return method !== 'Cartão' || card.querySelector('input').reportValidity();
   }
 
   // Manter o campo ativo ao alcance quando o teclado ocupar parte do ecrã.
@@ -108,7 +102,7 @@
     modal.style.setProperty('--visible-height', (viewport?.height || innerHeight) + 'px');
     modal.style.setProperty('--visible-top', (viewport?.offsetTop || 0) + 'px');
     const focus = document.activeElement;
-    if (focus.matches('.test-fields input, .kit-email')) {
+    if (focus.matches('.card-fields input, .kit-email, #mobile')) {
       const field = focus.getBoundingClientRect();
       const box = scroll.getBoundingClientRect();
       const bottom = Math.min(box.bottom, totalRow.getBoundingClientRect().top);
@@ -120,10 +114,10 @@
   window.visualViewport?.addEventListener('scroll', fitKeyboard);
   window.addEventListener('resize', fitKeyboard);
   modal.addEventListener('focusin', () => requestAnimationFrame(fitKeyboard));
-  modal.addEventListener('close', resetTestData);
+  modal.addEventListener('close', resetFields);
 
   function showSummary(button) {
-    if (!validTestInput(button.dataset.method)) return;
+    if (!validInput(button.dataset.method)) return;
     const { extras, total } = cart();
     lastScroll = scroll.scrollTop;
     lastButton = button;
@@ -135,7 +129,13 @@
       li.append(item.title, price);
       return li;
     }));
-    find('.kit-method').textContent = (button.dataset.method === 'Cartão' ? 'Cartão de teste ···· 4242' : button.dataset.method) + ' · Portugal';
+    const method = button.dataset.method;
+    find('.kit-method').textContent = method + ' · Portugal';
+    review.querySelectorAll('[data-detail]').forEach(panel => panel.hidden = panel.dataset.detail !== method);
+    const source = find('.wallet:not([hidden]) select');
+    if (source) find('[data-detail]:not([hidden]) b').textContent = source.value;
+    const suffix = mobile.value.slice(-3) || '•••';
+    find('#phone-summary').textContent = 'Telemóvel associado · +351 9•• ••• ' + suffix;
     find('.kit-review strong').textContent = total;
     form.hidden = totalRow.hidden = pay.hidden = true;
     review.hidden = back.hidden = false;
