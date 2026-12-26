@@ -774,6 +774,7 @@
       font: 15px/1.4 Arial, sans-serif; overscroll-behavior: contain;
     }
     #pagamento::backdrop { background: rgb(21 14 9 / .72); }
+    #pagamento[data-email]::backdrop { backdrop-filter: blur(4px); }
     #pagamento header {
       position: sticky; top: 0; z-index: 1; background: white; padding: 6px 14px;
       display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eee;
@@ -781,14 +782,79 @@
     #pagamento header button { background: transparent; border: 0; color: inherit; font-size: 28px; width: 44px; height: 44px; cursor: pointer; }
     #pagamento a { color: #70411b; font-size: 13px; text-decoration: underline; }
     #pagamento p { text-align: center; padding: 20px; }
-    #email-acesso { padding: 24px 20px; background: #fff8ef; }
-    #email-acesso label { font-size: 18px; font-weight: bold; }
-    #email-acesso input, #email-acesso button {
-      display: block; width: 100%; border-radius: 10px; font: inherit; font-size: 16px;
-      padding: 13px; margin-top: 14px; border: 1px solid #bea791;
+    #pagamento[data-email] {
+      --pad: clamp(18px, 6vw, 30px);
+      width: min(470px, 92vw); max-height: 92vh; max-height: 92dvh;
+      background: #fffcf7; color: #2c1b12; border-radius: 21px;
+      box-shadow: 0 24px 80px #13080166;
+      font-family: system-ui, sans-serif;
     }
-    #email-acesso small { display: block; margin-top: 8px; color: #614f40; font-size: 13px; }
-    #email-acesso button { color: white; font-weight: bold; border: none; background: #11653b; cursor: pointer; }
+    #pagamento[data-email] header { display: contents; }
+    #pagamento[data-email] header strong, #pagamento[data-email] header a { display: none; }
+    #pagamento[data-email] header button {
+      position: absolute; top: 2px; right: 2px; z-index: 1;
+      color: white; font: 22px/1 Arial, sans-serif; border-radius: 50%;
+      background: radial-gradient(circle, #1c0e08aa 44%, transparent 47%);
+    }
+    #pagamento[data-email] header button:hover { color: #ffda94; }
+    .kit-banner {
+      position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center;
+      padding: 18px var(--pad); min-height: clamp(134px, 35vw, 163px);
+      background: radial-gradient(ellipse 58% 135% at 75% 83%, #a75313, transparent 75%),
+        linear-gradient(115deg, #20130f, #4d240e 72%, #25130b);
+      border-bottom: 3px solid #e4ac51; color: white;
+    }
+    .kit-banner::before, .kit-banner::after {
+      content: ""; position: absolute; z-index: -1; border-radius: 50%;
+      inset: -25% -5% -110% 45%; border: 1px solid #ffd79042;
+    }
+    .kit-banner::after { inset: -42% -10% -126% 41%; }
+    .kit-banner b { display: block; color: #ffd18a; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .kit-banner b::before { content: ""; display: inline-block; vertical-align: middle; width: 20px; height: 2px; margin-right: 8px; background: currentColor; }
+    .kit-banner strong { display: block; margin: 7px 0; font: 400 clamp(23px, 6.7vw, 32px)/1.11 var(--heading-font); }
+    .kit-banner span { font-size: clamp(12px, 3.2vw, 14px); color: #ffe4c3; }
+    .kit-banner img { position: absolute; width: 46%; height: auto; right: 8%; top: 54%; transform: translateY(-50%); filter: drop-shadow(0 5px 5px #1c090680); }
+    .kit-form { padding: 23px var(--pad) 20px; }
+    .kit-form label { display: block; font-size: clamp(17px, 4.8vw, 21px); font-weight: 700; letter-spacing: -.035em; line-height: 1.28; }
+    .kit-form small { display: block; margin: 7px 0 17px; color: #67584d; font-size: 14px; line-height: 1.45; }
+    .kit-form svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .kit-email { position: relative; color: #83776d; }
+    .kit-email svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .kit-email:focus-within { color: #12633f; }
+    .kit-email input, .kit-form button {
+      width: 100%; border-radius: 12px; font: inherit; font-size: 16px;
+      padding: 14px 12px; min-height: 54px; border: 1px solid #cebcaa;
+    }
+    .kit-email input { background: white; color: #2c1b12; padding-left: 48px; }
+    .kit-email input:focus { outline: 3px solid #14734b20; border-color: #14734b; }
+    .kit-email input:user-invalid { border-color: #b2381a; outline-color: #b2381a25; }
+    .kit-form button {
+      display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px;
+      color: white; font-weight: 700; letter-spacing: -.02em; border: none; cursor: pointer;
+      background: linear-gradient(#14794c, #0b603c); box-shadow: 0 4px 10px #05522b22;
+    }
+    .kit-form button:hover { background: #0a5535; }
+    .kit-form footer {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 6px; font-size: 12px; margin-top: 17px; color: #695a50;
+    }
+    .kit-form footer svg { color: #12633f; }
+    #email-acesso footer a { display: inline-flex; align-items: center; gap: 3px; padding-left: 10px; margin-left: 4px; border-left: 1px solid #d6c7bb; color: #12633f; font-size: inherit; font-weight: 600; text-decoration: none; }
+    #email-acesso footer a:hover { text-decoration: underline; }
+    @media (max-width: 365px) {
+      .kit-form button { font-size: 14px; gap: 5px; }
+      .kit-form footer { font-size: 11px; }
+    }
+    @media (max-height: 470px) {
+      .kit-banner { min-height: 0; padding-block: 10px; }
+      .kit-banner strong { font-size: clamp(18px, 5vw, 24px); margin: 2px 0; }
+      .kit-banner br { display: none; }
+      .kit-banner span, .kit-banner b, .kit-banner img { display: none; }
+      .kit-form { padding-block: 11px; }
+      .kit-form small { font-size: 13px; margin: 4px 0 10px; }
+      .kit-form button, .kit-email input { padding-block: 10px; min-height: 46px; }
+      .kit-form button, .kit-form footer { margin-top: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -1432,17 +1498,34 @@ function iniciarData(){
 
 apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
 </script>
-  <dialog id="pagamento" aria-labelledby="pagamento-titulo">
+  <dialog id="pagamento" data-email aria-labelledby="pagamento-titulo">
     <header>
       <strong id="pagamento-titulo">Finalizar compra</strong>
       <a target="_top" rel="noopener noreferrer">Abrir na Hotmart</a>
       <form method="dialog"><button aria-label="Fechar">×</button></form>
     </header>
     <form id="email-acesso">
-      <label for="email-kit">Onde queres receber o teu kit?</label>
-      <input id="email-kit" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" autofocus placeholder="O teu e-mail" aria-describedby="aviso-email">
-      <small id="aviso-email">Confere o endereço antes de continuar. A Hotmart vai usá-lo para preencher os dados da compra e enviar o acesso ao kit.</small>
-      <button type="submit">Continuar para o pagamento</button>
+      <div class="kit-banner">
+        <div><b>Kit completo</b><strong>312 fichas <br>de cocktails</strong><span>App + 4 guias extra</span></div>
+        <picture>
+          <source type="image/avif" sizes="min(100vw, 1058px)" srcset="assets/08-offerta-cutout-480.avif?v=kit-completo 480w, assets/08-offerta-cutout-800.avif?v=kit-completo 800w, assets/08-offerta-cutout-1058.avif?v=kit-completo 1058w">
+          <img src="assets/08-offerta-cutout.webp?v=kit-completo" width="1058" height="725" alt="" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="kit-form">
+        <label for="email-kit">Onde queres receber o teu kit?</label>
+        <small id="aviso-email">Só tens de escrever o e-mail uma vez. A Hotmart envia-te o acesso ao kit.</small>
+        <div class="kit-email">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+          <input id="email-kit" type="email" required autocomplete="email" autocapitalize="none" spellcheck="false" autofocus placeholder="O teu e-mail" aria-describedby="aviso-email">
+        </div>
+        <button type="submit">Continuar para o pagamento<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <footer>
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+          Pagamento seguro
+          <a target="_top" rel="noopener noreferrer">Abrir na Hotmart<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        </footer>
+      </div>
     </form>
     <p role="status" hidden>A carregar o pagamento…</p>
     <div id="hotmart-checkout"></div>
@@ -1455,13 +1538,14 @@ apresentarPrecos(); iniciarCarrosseis(); iniciarApp(); iniciarData();
       const url = new URL(links[0].href);
       const offer = url.searchParams.get('off');
       if (!offer) return;
-      dialog.querySelector('a').href = url.href;
+      dialog.querySelectorAll('a').forEach(link => { link.href = url.href; });
       const status = dialog.querySelector('[role="status"]');
       const form = dialog.querySelector('#email-acesso');
       form.addEventListener('submit', event => {
         event.preventDefault();
         if (form.hidden) return;
         const email = form.querySelector('input').value.trim();
+        dialog.removeAttribute('data-email');
         form.hidden = true;
         form.reset();
         status.hidden = false;
